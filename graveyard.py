@@ -1033,98 +1033,469 @@ def cmd_tombstone(args: argparse.Namespace) -> int:
 HTML_CSS = """
 * { box-sizing: border-box; }
 :root {
-  --paper: #F3EDE0;
-  --ink: #221E19;
-  --seal: #A63A28;
-  --amber: #A97B1F;
-  --stone: #6E675C;
-  --hairline: #D9CFBB;
+  --night-0: #05070F;
+  --paper: #EFE7D3;
+  --paper-dim: #C9C2AE;
+  --muted: #8E96AB;
+  --amber: #E8B34B;
+  --candle: #FFC978;
+  --seal: #D05545;
   --serif: "Songti SC", "Noto Serif CJK SC", "STSong", serif;
   --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.7; }
-:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
-.masthead { max-width: 880px; margin: 0 auto; padding: 56px 24px 0; }
-.masthead-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; border-top: 3px solid var(--ink); padding-top: 22px; }
-.masthead h1 { font-family: var(--serif); font-size: 3rem; line-height: 1.15; margin: 0; letter-spacing: .06em; font-weight: 700; }
-.masthead .sub { font-family: var(--serif); font-size: 1.05rem; color: var(--stone); margin: 12px 0 0; }
-.seal { flex: none; width: 84px; height: 84px; border: 3px solid var(--seal); border-radius: 6px; color: var(--seal); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 3rem; font-weight: 700; transform: rotate(-4deg); margin-top: 4px; animation: stamp .5s ease-out both; }
-@keyframes stamp { from { opacity: 0; transform: rotate(-4deg) scale(1.14); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
-.notice { max-width: 880px; margin: 30px auto 0; padding: 0 24px; }
-.today-banner { border-left: 3px solid var(--seal); padding: 2px 0 2px 14px; font-family: var(--serif); font-size: 1.05rem; margin: 0; }
-.today-banner.anniversary { border-left-color: var(--amber); }
-.stats { max-width: 880px; margin: 12px auto 0; padding: 0 24px; color: var(--stone); font-size: .95rem; }
-.controls { max-width: 880px; margin: 26px auto 0; padding: 0 24px 18px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; border-bottom: 1px solid var(--hairline); }
-.search-wrap { flex: 1 1 260px; }
-.search-wrap label { display: block; font-size: .85rem; color: var(--stone); margin-bottom: 2px; }
-#search { width: 100%; border: none; border-bottom: 1px solid var(--ink); background: transparent; color: var(--ink); font-family: var(--serif); font-size: 1.1rem; padding: 6px 2px; outline: none; border-radius: 0; }
-#search:focus { border-bottom-color: var(--seal); }
-#search::placeholder { color: #A39A89; }
-.filters { display: flex; gap: 20px; flex-wrap: wrap; padding-bottom: 8px; }
-.filter-btn { background: none; border: none; padding: 0 0 2px; font-family: var(--serif); font-size: 1.05rem; color: var(--stone); cursor: pointer; border-bottom: 2px solid transparent; }
-.filter-btn:hover { color: var(--ink); }
-.filter-btn.active { color: var(--seal); border-bottom-color: var(--seal); }
-#register { max-width: 880px; margin: 0 auto; padding: 0 24px 40px; }
-.grave { display: grid; grid-template-columns: 230px 1fr; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid var(--hairline); transition: opacity .25s ease; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night-0); color: var(--paper); font-family: var(--sans); line-height: 1.7; overflow-x: hidden; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 天空层：渐变夜空 + 星空画布 + 月亮 + 暗角 ---------- */
+.backdrop { position: fixed; inset: 0; z-index: 0; background: linear-gradient(180deg, #0A1030 0%, #0C1434 30%, #0E1B30 52%, #0C241A 76%, #081A10 100%); pointer-events: none; }
+#sky { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.moon { position: fixed; top: 54px; right: 6%; width: 96px; height: 96px; z-index: 1; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #FFFBEF 0%, #F6EED6 42%, #E4D6B0 68%, #CDBD93 100%); box-shadow: 0 0 24px 6px rgba(246, 238, 214, .28), 0 0 90px 30px rgba(190, 200, 255, .14); pointer-events: none; }
+.moon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 62% 58%, rgba(160, 145, 105, .5) 0 9%, transparent 10%), radial-gradient(circle at 30% 62%, rgba(160, 145, 105, .45) 0 7%, transparent 8%), radial-gradient(circle at 55% 28%, rgba(160, 145, 105, .4) 0 5%, transparent 6%); }
+.moon::after { content: ""; position: absolute; inset: -70px; border-radius: 50%; background: radial-gradient(circle, rgba(246, 238, 214, .12) 0%, transparent 62%); }
+.vignette { position: fixed; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(2, 4, 10, .55) 100%); }
+header.masthead, .notice, .stats, .controls, #register, #empty, footer { position: relative; z-index: 4; }
+
+/* ---------- 园门：标题、印章、守墓人 ---------- */
+.masthead { max-width: 960px; margin: 0 auto; padding: 84px 20px 0; text-align: center; }
+.masthead-top { display: flex; justify-content: center; align-items: flex-start; gap: 28px; }
+.masthead h1 { font-family: var(--serif); font-size: 3.4rem; line-height: 1.15; margin: 0; letter-spacing: .14em; font-weight: 700; color: #F6EFDB; text-shadow: 0 0 32px rgba(246, 238, 214, .35), 0 2px 0 rgba(0, 0, 0, .45); }
+.masthead .sub { font-family: var(--serif); font-size: 1.08rem; color: var(--paper-dim); margin: 14px 0 0; }
+.keeper { font-family: var(--serif); font-size: .98rem; color: var(--amber); margin: 10px 0 0; }
+.keeper::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--candle); box-shadow: 0 0 10px 2px rgba(255, 201, 120, .85); margin-right: 9px; vertical-align: 1px; animation: flicker 2.4s ease-in-out infinite; }
+.seal { flex: none; width: 76px; height: 76px; border: 3px solid var(--seal); border-radius: 6px; color: var(--seal); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 2.6rem; font-weight: 700; transform: rotate(-4deg); margin-top: 6px; animation: stamp .6s ease-out both; box-shadow: 0 0 26px rgba(208, 85, 69, .28); }
+@keyframes stamp { from { opacity: 0; transform: rotate(-4deg) scale(1.18); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 45% { opacity: .5; } 60% { opacity: .92; } 75% { opacity: .62; } }
+
+/* ---------- 今日忌日讣告条 + 统计 ---------- */
+.notice { max-width: 720px; margin: 30px auto 0; padding: 0 20px; }
+.today-banner { border: 1px solid rgba(232, 179, 75, .42); background: rgba(232, 179, 75, .08); border-radius: 12px; padding: 11px 18px; font-family: var(--serif); font-size: 1.06rem; margin: 0; text-align: center; box-shadow: inset 0 0 26px rgba(232, 179, 75, .1), 0 0 30px rgba(232, 179, 75, .08); }
+.today-banner.anniversary { border-color: rgba(232, 179, 75, .65); background: rgba(232, 179, 75, .13); box-shadow: inset 0 0 30px rgba(232, 179, 75, .16), 0 0 40px rgba(232, 179, 75, .16); }
+.stats { max-width: 720px; margin: 14px auto 0; padding: 0 20px; color: var(--muted); font-size: .92rem; text-align: center; }
+
+/* ---------- 控制条：搜索 + 墓区筛选（吸顶毛玻璃） ---------- */
+.controls { position: sticky; top: 0; z-index: 20; background: rgba(5, 7, 15, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, .09); margin-top: 26px; padding: 12px 20px; }
+.controls-inner { max-width: 1080px; margin: 0 auto; display: flex; gap: 10px 20px; flex-wrap: wrap; align-items: center; justify-content: center; }
+.search-wrap { position: relative; flex: 1 1 260px; max-width: 400px; }
+.search-wrap::before { content: ""; position: absolute; left: 16px; top: 50%; width: 11px; height: 11px; border: 2px solid var(--muted); border-radius: 50%; transform: translateY(-70%); pointer-events: none; }
+.search-wrap::after { content: ""; position: absolute; left: 26px; top: 50%; width: 2px; height: 8px; background: var(--muted); transform: translateY(-10%) rotate(-45deg); pointer-events: none; }
+#search { width: 100%; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; color: var(--paper); font-family: var(--serif); font-size: 1rem; padding: 10px 18px 10px 40px; outline: none; }
+#search:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(232, 179, 75, .22); }
+#search::placeholder { color: #7C8296; }
+.filters { display: flex; gap: 4px; flex-wrap: wrap; }
+.filter-btn { background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 8px 14px; font-family: var(--serif); font-size: 1rem; color: var(--muted); cursor: pointer; }
+.filter-btn .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--zc, var(--amber)); margin-right: 7px; vertical-align: 1px; box-shadow: 0 0 8px var(--zc, var(--amber)); }
+.filter-btn:hover { color: var(--paper); }
+.filter-btn.active { color: #0A0E1C; background: var(--amber); font-weight: 700; }
+.filter-btn.active .dot { background: #0A0E1C; box-shadow: none; }
+#result-count { color: var(--muted); font-size: .9rem; min-width: 0; }
+
+/* ---------- 墓区山丘 ---------- */
+#register { max-width: 1080px; margin: 0 auto; padding: 8px 20px 30px; }
+.zone-plot { margin: 46px 0; border-radius: 26px; background: linear-gradient(180deg, rgba(23, 61, 38, .88), rgba(10, 31, 20, .94)); border: 1px solid rgba(255, 255, 255, .07); box-shadow: 0 24px 60px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .08); overflow: hidden; position: relative; scroll-margin-top: 96px; transition: opacity .3s ease, filter .3s ease; }
+.zone-plot::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 130px; background: radial-gradient(60% 100% at 50% 0%, rgba(190, 220, 255, .1), transparent 70%); pointer-events: none; }
+.zone-plot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(46, 110, 66, .55) 14px 15px, transparent 15px 27px); -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000); pointer-events: none; }
+.zone-plot.hide { display: none; }
+.zone-head { padding: 26px 26px 0; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; position: relative; }
+.zone-head h2 { font-family: var(--serif); font-size: 1.7rem; margin: 0; color: var(--zc); text-shadow: 0 0 20px var(--zc); }
+.zone-count { color: var(--muted); font-size: .95rem; }
+.zone-flavor { font-family: var(--serif); color: var(--paper-dim); margin: 8px 26px 0; font-size: 1rem; position: relative; }
+.stones { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 22px 14px; padding: 24px 22px 32px; perspective: 1100px; position: relative; }
+
+/* ---------- 墓碑 ---------- */
+.grave { margin: 0; opacity: 0; transform: translateY(26px) rotate(var(--tilt, 0deg)) translateZ(var(--z, 0px)); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0ms); }
+.grave.in { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)) translateZ(var(--z, 0px)); }
 .grave.hide { display: none; }
-.grave.fading { opacity: 0; }
-.grave h2 { font-family: var(--serif); font-size: 1.6rem; line-height: 1.3; margin: 0 0 4px; font-weight: 700; }
-.grave h2 .mark { display: inline-block; width: 10px; height: 10px; margin-right: 9px; vertical-align: 2px; }
-.grave h2 .mark.martyr { background: var(--seal); }
-.grave h2 .mark.cenotaph { border: 1.5px solid var(--seal); background: transparent; }
-.grave .en { color: var(--stone); font-size: .85rem; margin: 0 0 6px; }
-.grave .dates { font-family: var(--serif); font-size: .98rem; margin: 0 0 6px; }
-.grave .tags { font-size: .85rem; color: var(--stone); margin: 0; }
-.grave .epitaph { font-family: var(--serif); font-size: 1.25rem; line-height: 1.7; margin: 2px 0 10px; }
-.grave .cause { margin: 0 0 8px; font-size: .98rem; }
-.grave .rival { margin: 0 0 8px; font-size: .98rem; }
-.grave .lbl { color: var(--seal); font-family: var(--serif); }
-.grave .wayback { margin: 0; }
-.grave .wayback a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-size: .92rem; }
-.grave .wayback a:hover { color: var(--seal); }
-.grave details { margin-top: 12px; font-size: .95rem; }
-.grave summary { cursor: pointer; font-family: var(--serif); color: var(--seal); }
-.grave details ul { margin: 8px 0; padding-left: 20px; }
-.grave details p { margin: 8px 0; }
-#empty { display: none; max-width: 880px; margin: 0 auto; padding: 44px 24px; font-family: var(--serif); font-size: 1.1rem; color: var(--stone); }
+.grave.dim { opacity: .2; filter: grayscale(.7) blur(.4px); }
+.stone { -webkit-appearance: none; appearance: none; position: relative; width: 100%; min-height: 138px; border: 1px solid rgba(0, 0, 0, .35); border-radius: 46% 46% 8px 8px / 30% 30% 8px 8px; background: linear-gradient(180deg, #D8D2BE, #A9A28C 70%, #7E7767); color: #2A2418; padding: 20px 8px 12px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; cursor: pointer; box-shadow: 0 10px 22px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .5); transition: transform .35s ease, box-shadow .35s ease, filter .35s ease; }
+.stone::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: -9px; height: 10px; background: radial-gradient(50% 100% at 50% 0, rgba(0, 0, 0, .55), transparent 70%); pointer-events: none; }
+.stone:hover, .stone:focus-visible { transform: translateY(-10px) scale(1.05); box-shadow: 0 22px 34px rgba(0, 0, 0, .65), 0 0 34px rgba(255, 201, 120, .45), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.stone.open { outline: 2px solid var(--amber); outline-offset: 2px; box-shadow: 0 0 0 3px rgba(232, 179, 75, .45), 0 0 42px rgba(255, 201, 120, .55), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.stone.martyr { min-height: 164px; background: linear-gradient(180deg, #E9E2CC, #B8AF94 68%, #8A8271); box-shadow: 0 14px 30px rgba(0, 0, 0, .6), 0 0 0 1px rgba(232, 179, 75, .35), 0 0 26px rgba(232, 179, 75, .22), inset 0 1px 0 rgba(255, 255, 255, .55); }
+.stone.cenotaph { border-style: dashed; opacity: .94; }
+.stone .mark { display: block; width: 10px; height: 10px; margin: 0 auto 7px; }
+.stone .mark.martyr { border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px 3px rgba(232, 179, 75, .85); animation: flicker 2.2s ease-in-out infinite; }
+.stone .mark.cenotaph { border: 1.5px solid var(--amber); background: transparent; }
+.stone .s-name { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; line-height: 1.35; display: block; }
+.stone .s-years { font-size: .8rem; color: #5C5546; display: block; margin-top: 4px; }
+.grave.hit .stone { box-shadow: 0 0 0 2px var(--amber), 0 0 28px rgba(255, 201, 120, .55), 0 10px 22px rgba(0, 0, 0, .55); }
+.grave-detail { display: none; }
+
+#empty { display: none; max-width: 720px; margin: 0 auto; padding: 60px 20px; font-family: var(--serif); font-size: 1.15rem; color: var(--muted); text-align: center; }
 #empty.show { display: block; }
-footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(--stone); font-size: .85rem; border-top: 3px solid var(--ink); }
+footer { max-width: 1080px; margin: 0 auto; padding: 20px 20px 56px; color: var(--muted); font-size: .85rem; text-align: center; border-top: 1px solid rgba(255, 255, 255, .08); }
+
+/* ---------- 详情卷轴（点碑开卷） ---------- */
+#sheet-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(2, 4, 10, .62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+#sheet-backdrop[hidden], #sheet[hidden] { display: none; }
+#sheet { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; pointer-events: none; }
+.sheet-card { pointer-events: auto; position: relative; width: min(680px, 100%); max-height: 86vh; overflow-y: auto; background: linear-gradient(180deg, #1A2138, #0D1322 70%); border: 1px solid rgba(255, 255, 255, .12); border-bottom: none; border-radius: 22px 22px 0 0; padding: 28px 26px 20px; box-shadow: 0 -18px 60px rgba(0, 0, 0, .6), 0 0 0 1px rgba(232, 179, 75, .15); animation: sheetUp .38s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes sheetUp { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: translateY(0); } }
+#sheet-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--paper); border: 1px solid rgba(255, 255, 255, .2); font-size: 1.3rem; line-height: 1; cursor: pointer; z-index: 2; }
+#sheet-close:hover { border-color: var(--amber); color: var(--candle); }
+#sheet-body h2 { font-family: var(--serif); font-size: 1.9rem; line-height: 1.3; margin: 0 0 2px; padding-right: 44px; }
+#sheet-body h2 .mark { display: inline-block; width: 10px; height: 10px; margin-right: 9px; vertical-align: 2px; }
+#sheet-body h2 .mark.martyr { background: var(--amber); box-shadow: 0 0 10px 2px rgba(232, 179, 75, .8); }
+#sheet-body h2 .mark.cenotaph { border: 1.5px solid var(--amber); background: transparent; }
+#sheet-body .en { color: var(--muted); font-size: .88rem; margin: 0 0 6px; }
+#sheet-body .dates { font-family: var(--serif); font-size: 1rem; margin: 0 0 6px; color: var(--paper-dim); }
+#sheet-body .tags { font-size: .86rem; color: var(--muted); margin: 0; }
+#sheet-body .epitaph { font-family: var(--serif); font-size: 1.35rem; line-height: 1.8; margin: 18px 0 12px; padding-left: 14px; border-left: 3px solid var(--amber); color: #F4EDD8; text-shadow: 0 0 24px rgba(255, 201, 120, .25); }
+#sheet-body .cause, #sheet-body .rival { margin: 0 0 8px; font-size: .98rem; }
+#sheet-body .lbl { color: var(--amber); font-family: var(--serif); }
+#sheet-body .wayback { margin: 0 0 4px; }
+#sheet-body .wayback a { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; font-size: .92rem; }
+#sheet-body .wayback a:hover { color: var(--candle); }
+#sheet-body details { margin-top: 12px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; padding: 10px 14px; font-size: .95rem; }
+#sheet-body summary { cursor: pointer; font-family: var(--serif); color: var(--amber); }
+#sheet-body details ul { margin: 8px 0; padding-left: 20px; }
+#sheet-body details p { margin: 8px 0; }
+.sheet-foot { display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.sheet-foot button { position: relative; background: rgba(255, 255, 255, .07); color: var(--paper); border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; padding: 9px 16px; font-size: .95rem; cursor: pointer; }
+.sheet-foot button:hover { border-color: var(--amber); color: var(--candle); }
+#incense-btn .flame-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--candle); box-shadow: 0 0 10px 2px rgba(255, 201, 120, .9); margin-right: 7px; vertical-align: 1px; animation: flicker 2s ease-in-out infinite; }
+.incense-pop { position: absolute; left: 50%; top: -8px; transform: translateX(-50%); color: var(--candle); font-size: .85rem; white-space: nowrap; pointer-events: none; animation: floatUp 1.25s ease-out forwards; text-shadow: 0 0 12px rgba(255, 201, 120, .8); }
+@keyframes floatUp { 0% { opacity: 0; transform: translate(-50%, 6px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -42px); } }
+
+@media (min-width: 720px) {
+  #sheet { top: 0; bottom: 0; align-items: center; padding: 24px; }
+  .sheet-card { border-bottom: 1px solid rgba(255, 255, 255, .12); border-radius: 20px; max-height: 84vh; }
+}
 @media (max-width: 640px) {
-  .masthead { padding-top: 36px; }
-  .masthead h1 { font-size: 2.2rem; }
-  .seal { width: 64px; height: 64px; font-size: 2.2rem; border-width: 2px; }
-  .grave { grid-template-columns: 1fr; gap: 2px; padding: 22px 0; }
-  .grave .epitaph { font-size: 1.15rem; }
+  .masthead { padding-top: 64px; }
+  .masthead h1 { font-size: 2.3rem; }
+  .masthead-top { gap: 16px; }
+  .seal { width: 60px; height: 60px; font-size: 2rem; border-width: 2px; }
+  .moon { width: 62px; height: 62px; top: 40px; right: 5%; }
+  .stones { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 16px 10px; padding: 20px 14px 28px; }
+  .stone { min-height: 122px; }
+  .stone.martyr { min-height: 146px; }
+  .zone-head { padding: 22px 18px 0; }
+  .zone-head h2 { font-size: 1.4rem; }
+  .zone-flavor { margin: 6px 18px 0; }
+  .controls { padding: 10px 12px; }
+  #sheet-body h2 { font-size: 1.6rem; }
+  #sheet-body .epitaph { font-size: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .seal { animation: none; }
-  .grave { transition: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .grave { opacity: 1; transform: none; }
 }
 """
 
 HTML_JS = """
 (function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 星空：分层星 + 银河带 + 星云 + 流星 + 萤火虫 ---------- */
+  var sky = document.getElementById('sky');
+  var ctx = sky.getContext('2d');
+  var W = 0, H = 0;
+  var mouse = { x: -9999, y: -9999 };
+  var scrollY = 0;
+  var layers = [];
+  var nebulae = [];
+  var fireflies = [];
+  var meteors = [];
+  var raf = null;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function makeStars(count, sizeMin, sizeMax, alphaMin, alphaMax, twMin, twMax, par) {
+    var arr = [];
+    for (var i = 0; i < count; i++) {
+      arr.push({
+        x: Math.random(), y: Math.random(),
+        r: rand(sizeMin, sizeMax),
+        a: rand(alphaMin, alphaMax),
+        tw: rand(twMin, twMax),
+        ph: rand(0, Math.PI * 2),
+        par: par,
+        warm: Math.random() < 0.22
+      });
+    }
+    return arr;
+  }
+
+  function initSky() {
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    sky.width = Math.floor(W * DPR);
+    sky.height = Math.floor(H * DPR);
+    sky.style.width = W + 'px';
+    sky.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var density = (W * H) / 14000;
+    layers = [
+      makeStars(Math.floor(density * 2.2), 0.4, 1.0, 0.12, 0.4, 0.0006, 0.002, 0.006),
+      makeStars(Math.floor(density * 1.0), 0.8, 1.7, 0.3, 0.65, 0.001, 0.0035, 0.016),
+      makeStars(Math.floor(density * 0.42), 1.5, 2.6, 0.5, 0.95, 0.002, 0.005, 0.038)
+    ];
+    var milky = [];
+    var mi;
+    for (mi = 0; mi < Math.floor(density * 2.6); mi++) {
+      var t = Math.random();
+      milky.push({
+        x: t + rand(-0.06, 0.06),
+        y: t * 0.72 + rand(-0.05, 0.05),
+        r: rand(0.3, 0.9), a: rand(0.05, 0.22),
+        tw: rand(0.0004, 0.0012), ph: rand(0, Math.PI * 2), par: 0.01, warm: false
+      });
+    }
+    layers.push(milky);
+    nebulae = [
+      { x: 0.22, y: 0.24, r: 0.42, hue: '88, 60, 160', a: 0.05, drift: 0.00004, ph: 0 },
+      { x: 0.78, y: 0.62, r: 0.5, hue: '40, 90, 130', a: 0.045, drift: -0.00003, ph: 2 },
+      { x: 0.55, y: 0.12, r: 0.36, hue: '150, 70, 90', a: 0.04, drift: 0.00005, ph: 4 }
+    ];
+    fireflies = [];
+    var n = Math.max(10, Math.min(22, Math.floor(W / 70)));
+    var j;
+    for (j = 0; j < n; j++) {
+      fireflies.push({
+        x: Math.random(), y: rand(0.45, 0.98),
+        vx: rand(-0.00012, 0.00012), vy: rand(-0.00008, 0.00008),
+        ph: rand(0, Math.PI * 2), tw: rand(0.001, 0.0028),
+        r: rand(1.4, 2.6), hue: Math.random() < 0.7 ? '255, 201, 120' : '190, 224, 138'
+      });
+    }
+  }
+
+  function drawStar(s, t) {
+    var px = (mouse.x - W / 2) * s.par;
+    var py = (mouse.y - H / 2) * s.par + scrollY * s.par * 0.6;
+    var x = s.x * W + px;
+    var y = s.y * H + py;
+    var a = s.a * (0.55 + 0.45 * Math.sin(t * s.tw + s.ph));
+    if (a <= 0.02) return;
+    ctx.beginPath();
+    ctx.arc(x, y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.warm ? 'rgba(255, 224, 178, ' + a + ')' : 'rgba(226, 233, 255, ' + a + ')';
+    ctx.fill();
+    if (s.r >= 1.6) {
+      var g = ctx.createRadialGradient(x, y, 0, x, y, s.r * 4);
+      g.addColorStop(0, 'rgba(255, 255, 255, ' + (a * 0.28) + ')');
+      g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, s.r * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawFrame(t) {
+    ctx.clearRect(0, 0, W, H);
+    var i, j;
+    for (i = 0; i < nebulae.length; i++) {
+      var nb = nebulae[i];
+      var nx = (nb.x + Math.sin(t * nb.drift + nb.ph) * 0.02) * W;
+      var ny = nb.y * H;
+      var nr = nb.r * Math.max(W, H) * (0.92 + 0.08 * Math.sin(t * 0.00012 + nb.ph));
+      var ng = ctx.createRadialGradient(nx, ny, 0, nx, ny, nr);
+      ng.addColorStop(0, 'rgba(' + nb.hue + ', ' + nb.a + ')');
+      ng.addColorStop(1, 'rgba(' + nb.hue + ', 0)');
+      ctx.fillStyle = ng;
+      ctx.fillRect(nx - nr, ny - nr, nr * 2, nr * 2);
+    }
+    for (i = 0; i < layers.length; i++) {
+      for (j = 0; j < layers[i].length; j++) drawStar(layers[i][j], t);
+    }
+    if (meteors.length === 0 && Math.random() < 0.006) {
+      meteors.push({ x: rand(0.1, 0.75) * W, y: rand(0.02, 0.3) * H, vx: rand(5, 8), vy: rand(2.4, 3.6), life: 1 });
+    }
+    for (i = meteors.length - 1; i >= 0; i--) {
+      var m = meteors[i];
+      var grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 16, m.y - m.vy * 16);
+      grad.addColorStop(0, 'rgba(255, 255, 255, ' + (0.9 * m.life) + ')');
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - m.vx * 16, m.y - m.vy * 16);
+      ctx.stroke();
+      m.x += m.vx; m.y += m.vy; m.life -= 0.016;
+      if (m.life <= 0 || m.x > W + 200) meteors.splice(i, 1);
+    }
+    for (i = 0; i < fireflies.length; i++) {
+      var f = fireflies[i];
+      f.x += f.vx + Math.sin(t * 0.0004 + f.ph) * 0.00006;
+      f.y += f.vy + Math.cos(t * 0.0005 + f.ph) * 0.00005;
+      if (f.x < -0.02) f.x = 1.02; if (f.x > 1.02) f.x = -0.02;
+      if (f.y < 0.4) f.y = 0.4; if (f.y > 1.0) f.y = 1.0;
+      var fa = 0.35 + 0.65 * Math.abs(Math.sin(t * f.tw + f.ph));
+      var fx = f.x * W + (mouse.x - W / 2) * 0.012;
+      var fy = f.y * H + (mouse.y - H / 2) * 0.012;
+      var fg = ctx.createRadialGradient(fx, fy, 0, fx, fy, f.r * 5);
+      fg.addColorStop(0, 'rgba(' + f.hue + ', ' + (0.85 * fa) + ')');
+      fg.addColorStop(0.4, 'rgba(' + f.hue + ', ' + (0.25 * fa) + ')');
+      fg.addColorStop(1, 'rgba(' + f.hue + ', 0)');
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.arc(fx, fy, f.r * 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function loop(t) {
+    drawFrame(t);
+    raf = requestAnimationFrame(loop);
+  }
+
+  function startSky() {
+    if (reduceMotion) { drawFrame(1200); return; }
+    if (raf === null) raf = requestAnimationFrame(loop);
+  }
+  function stopSky() {
+    if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+  }
+
+  initSky();
+  startSky();
+  window.addEventListener('resize', function () { initSky(); if (reduceMotion) drawFrame(1200); });
+  window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('scroll', function () { scrollY = window.scrollY || 0; }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopSky(); else startSky();
+  });
+
+  /* ---------- 守墓人老钟：每天换一句 ---------- */
+  var keeperLines = [
+    '今晚月色正好，慢慢逛，别急着走。',
+    '人来看墓，都是来看自己的青春。',
+    '这儿的墓碑，点一下就能听它讲故事。',
+    '香火不用多，一炷心意就够了。',
+    '有的墓看着小，生前可红过。',
+    '夜深了，萤火虫出来，就说明墓场醒了。'
+  ];
+  var keeperEl = document.getElementById('keeper-line');
+  if (keeperEl) {
+    var dayNo = Math.floor(Date.now() / 86400000);
+    keeperEl.textContent = '守墓人老钟：' + keeperLines[dayNo % keeperLines.length];
+  }
+
+  /* ---------- 墓碑入场：滚到哪亮到哪 ---------- */
+  var graves = Array.prototype.slice.call(document.querySelectorAll('.grave'));
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    graves.forEach(function (g) { io.observe(g); });
+  } else {
+    graves.forEach(function (g) { g.classList.add('in'); });
+  }
+
+  /* ---------- 点碑开卷：详情卷轴 ---------- */
+  var sheet = document.getElementById('sheet');
+  var sheetBody = document.getElementById('sheet-body');
+  var backdrop = document.getElementById('sheet-backdrop');
+  var current = null;
+
+  function visibleGraves() {
+    return graves.filter(function (g) { return !g.classList.contains('hide'); });
+  }
+
+  var incenseMemory = {};
+  function readIncense(id) {
+    return incenseMemory[id] || 0;
+  }
+  function writeIncense(id, n) {
+    incenseMemory[id] = n;
+  }
+
+  function openSheet(article) {
+    current = article;
+    var detail = article.querySelector('.grave-detail');
+    sheetBody.innerHTML = detail ? detail.innerHTML : '';
+    var countEl = document.getElementById('incense-count');
+    if (countEl) countEl.textContent = String(readIncense(article.dataset.id || article.dataset.name));
+    graves.forEach(function (g) {
+      var b = g.querySelector('.stone');
+      if (b) b.classList.toggle('open', g === article);
+    });
+    backdrop.hidden = false;
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var closeBtn = document.getElementById('sheet-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeSheet() {
+    current = null;
+    backdrop.hidden = true;
+    sheet.hidden = true;
+    document.body.style.overflow = '';
+    graves.forEach(function (g) {
+      var b = g.querySelector('.stone');
+      if (b) b.classList.remove('open');
+    });
+  }
+
+  function stepSheet(dir) {
+    if (!current) return;
+    var list = visibleGraves();
+    var i = list.indexOf(current);
+    if (i === -1) return;
+    var next = list[(i + dir + list.length) % list.length];
+    if (next) openSheet(next);
+  }
+
+  graves.forEach(function (article) {
+    var btn = article.querySelector('.stone');
+    if (btn) btn.addEventListener('click', function () { openSheet(article); });
+  });
+  document.getElementById('sheet-close').addEventListener('click', closeSheet);
+  backdrop.addEventListener('click', closeSheet);
+  document.getElementById('sheet-prev').addEventListener('click', function () { stepSheet(-1); });
+  document.getElementById('sheet-next').addEventListener('click', function () { stepSheet(1); });
+  document.getElementById('incense-btn').addEventListener('click', function () {
+    if (!current) return;
+    var id = current.dataset.id || current.dataset.name;
+    var n = readIncense(id) + 1;
+    writeIncense(id, n);
+    var countEl = document.getElementById('incense-count');
+    if (countEl) countEl.textContent = String(n);
+    var pop = document.createElement('span');
+    pop.className = 'incense-pop';
+    pop.textContent = '+1 炷香';
+    this.appendChild(pop);
+    setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 1300);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !sheet.hidden) closeSheet();
+  });
+
+  /* ---------- 搜索 + 墓区筛选 ---------- */
   var activeZone = '全部';
   var query = '';
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.grave'));
   var empty = document.getElementById('empty');
+  var resultCount = document.getElementById('result-count');
+  var plots = Array.prototype.slice.call(document.querySelectorAll('.zone-plot'));
+
   function applyFilter() {
     var shown = 0;
-    rows.forEach(function (row) {
+    graves.forEach(function (row) {
       var okZone = activeZone === '全部' || row.dataset.zone === activeZone;
       var okQuery = !query || row.dataset.name.indexOf(query) !== -1 || row.dataset.en.toLowerCase().indexOf(query.toLowerCase()) !== -1;
       row.classList.toggle('hide', !(okZone && okQuery));
+      row.classList.toggle('hit', !!query && okZone && okQuery);
       if (okZone && okQuery) shown++;
     });
+    plots.forEach(function (plot) {
+      var zone = plot.dataset.zone;
+      plot.classList.toggle('hide', activeZone !== '全部' && zone !== activeZone);
+    });
     empty.classList.toggle('show', shown === 0);
+    if (resultCount) {
+      resultCount.textContent = (query || activeZone !== '全部') ? '找到 ' + shown + ' 座墓' : '';
+    }
   }
-  function applyFilterSmooth() {
-    rows.forEach(function (row) { row.classList.add('fading'); });
-    setTimeout(function () {
-      applyFilter();
-      rows.forEach(function (row) { row.classList.remove('fading'); });
-    }, 180);
-  }
+
   document.getElementById('search').addEventListener('input', function (e) {
     query = e.target.value.trim();
     applyFilter();
@@ -1134,34 +1505,49 @@ HTML_JS = """
       document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
       activeZone = btn.dataset.zone;
-      applyFilterSmooth();
+      applyFilter();
+      if (activeZone !== '全部' && !reduceMotion) {
+        var plot = document.querySelector('.zone-plot[data-zone="' + activeZone + '"]');
+        if (plot) plot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   });
 })();
 """
 
 
-def _grave_card_html(grave: dict) -> str:
+def _grave_card_html(grave: dict, idx: int = 0) -> str:
     esc = _html.escape
     name = esc(grave["name"])
     name_en = esc(grave["name_en"])
     tier = grave.get("tier", "")
+    stone_class = "stone"
+    mark = ""
     if tier == "烈士碑":
+        stone_class += " martyr"
         mark = '<span class="mark martyr" aria-hidden="true"></span>'
     elif tier == "衣冠冢":
+        stone_class += " cenotaph"
         mark = '<span class="mark cenotaph" aria-hidden="true"></span>'
-    else:
-        mark = ""
+    born_year = esc(str(grave["born"])[:4])
+    died_year = esc(str(grave["died"])[:4])
+    tilt = ((idx * 37) % 7) - 3
+    delay = (idx % 12) * 60
+    depth = (idx % 3) * 14
     lines = [
         f'<article class="grave" data-zone="{esc(grave.get("zone", ""))}" '
-        f'data-name="{name}" data-en="{name_en}">',
-        '<div class="grave-side">',
+        f'data-id="{esc(grave.get("id", ""))}" data-name="{name}" data-en="{name_en}" '
+        f'style="--tilt: {tilt}deg; --d: {delay}ms; --z: {depth}px;">',
+        f'<button class="{stone_class}" type="button" aria-label="打开{name}的墓，看它的生平">',
+        mark,
+        f'<span class="s-name">{name}</span>',
+        f'<span class="s-years">{born_year} — {died_year}</span>',
+        "</button>",
+        '<div class="grave-detail" hidden>',
         f"<h2>{mark}{name}</h2>",
         f'<p class="en">{name_en}</p>',
         f'<p class="dates">{esc(grave["born"])} — {esc(grave["died"])} ｜ 享年 {age_text(grave["age_years"])}</p>',
         f'<p class="tags">{esc(grave.get("zone", ""))}区、{esc(tier)}、{esc(grave["category"])}</p>',
-        "</div>",
-        '<div class="grave-main">',
         f'<p class="epitaph">“{esc(grave["epitaph"])}”</p>',
         f'<p class="cause"><span class="lbl">死因</span>：{esc(grave["cause_of_death"])}</p>',
     ]
@@ -1206,9 +1592,31 @@ def render_html(graves: list[dict], day: date | None = None) -> str:
     by_zone = Counter(g.get("zone", "？") for g in graves)
     zone_text = "、".join(f"{zone}{by_zone.get(zone, 0)}座" for zone in ZONES)
     stats_text = f"共 {len(graves)} 座墓，其中{zone_text}。"
-    cards = "\n".join(_grave_card_html(g) for g in sorted(graves, key=lambda g: g["died"]))
+    zone_flavor = {
+        "寿终正寝": "寿终正寝——走完了自己的一生，体面落幕。",
+        "他杀": "他杀——不是自己不想活，是被人按下了关机键。",
+        "自杀": "自杀——自己放弃了自己，留下一句没说完的话。",
+        "夭折": "夭折——还没来得及长大，就先走了。",
+    }
+    zone_color = {"寿终正寝": "#E0A83F", "他杀": "#E0705F", "自杀": "#A98BE0", "夭折": "#7FB8DE"}
+    ordered = sorted(graves, key=lambda g: g["died"])
+    plots = []
+    for zone in ZONES:
+        zone_graves = [g for g in ordered if g.get("zone") == zone]
+        if not zone_graves:
+            continue
+        cards = "\n".join(_grave_card_html(g, i) for i, g in enumerate(zone_graves))
+        plots.append(
+            f'<section class="zone-plot" data-zone="{zone}" style="--zc: {zone_color[zone]};" aria-label="{zone}区">'
+            f'<div class="zone-head"><h2>{zone}区</h2><span class="zone-count">共 {len(zone_graves)} 座</span></div>'
+            f'<p class="zone-flavor">{zone_flavor[zone]}</p>'
+            f'<div class="stones">{cards}</div></section>'
+        )
+    plots_html = "\n".join(plots)
     filter_buttons = "".join(
-        f'<button class="filter-btn{" active" if z == "全部" else ""}" data-zone="{z}">{z}</button>'
+        f'<button class="filter-btn{" active" if z == "全部" else ""}" data-zone="{z}">'
+        + (f'<span class="dot" style="--zc: {zone_color[z]};" aria-hidden="true"></span>' if z in zone_color else '')
+        + f'{z}</button>'
         for z in ["全部"] + ZONES)
     parts = [
         "<!DOCTYPE html>",
@@ -1220,11 +1628,16 @@ def render_html(graves: list[dict], day: date | None = None) -> str:
         "<style>" + HTML_CSS + "</style>",
         "</head>",
         "<body>",
+        '<div class="backdrop" aria-hidden="true"></div>',
+        '<canvas id="sky" aria-hidden="true"></canvas>',
+        '<div class="moon" aria-hidden="true"></div>',
+        '<div class="vignette" aria-hidden="true"></div>',
         '<header class="masthead">',
         '<div class="masthead-top">',
         "<div>",
         "<h1>赛博墓场</h1>",
         '<p class="sub">这里安葬着那些曾经红极一时、如今只剩回忆的互联网产品。</p>',
+        '<p class="keeper" id="keeper-line">守墓人老钟：今晚月色正好，慢慢逛，别急着走。</p>',
         "</div>",
         '<div class="seal" aria-hidden="true">墓</div>',
         "</div>",
@@ -1233,22 +1646,37 @@ def render_html(graves: list[dict], day: date | None = None) -> str:
         f'<p class="{banner_class}">{_html.escape(banner)}</p>',
         "</div>",
         f'<p class="stats">{stats_text}</p>',
-        '<div class="controls">',
-        '<div class="search-wrap"><label for="search">搜索产品名</label>',
-        '<input id="search" type="search" placeholder="如：虾米">',
+        '<div class="controls"><div class="controls-inner">',
+        '<div class="search-wrap"><label class="sr-only" for="search">搜索产品名</label>',
+        '<input id="search" type="search" placeholder="搜索产品名，如：虾米">',
         "</div>",
         f'<div class="filters">{filter_buttons}</div>',
-        "</div>",
+        '<span id="result-count" role="status"></span>',
+        "</div></div>",
         '<main id="register">',
-        cards,
+        plots_html,
         "</main>",
         '<p id="empty">没有找到这座墓，换个名字或者换个墓区试试。</p>',
         "<footer>赛博墓场 · 数据来源 data/graves.json ｜ 墓志铭为原创写作 ｜ 招魂内容纯属虚构 ｜ 时光机链接指向 web.archive.org</footer>",
+        '<div id="sheet-backdrop" hidden></div>',
+        '<div id="sheet" role="dialog" aria-modal="true" aria-label="墓碑详情" hidden>',
+        '<div class="sheet-card">',
+        '<button id="sheet-close" type="button" aria-label="关闭">×</button>',
+        '<div id="sheet-body"></div>',
+        '<div class="sheet-foot">',
+        '<button id="sheet-prev" type="button">← 上一座</button>',
+        '<button id="incense-btn" type="button"><span class="flame-dot" aria-hidden="true"></span>上香 <span id="incense-count">0</span></button>',
+        '<button id="sheet-next" type="button">下一座 →</button>',
+        "</div>",
+        "</div>",
+        "</div>",
         "<script>" + HTML_JS + "</script>",
+        '<noscript><style>.grave { opacity: 1 !important; transform: none !important; }</style></noscript>',
         "</body>",
         "</html>",
     ]
     return "\n".join(parts)
+
 
 
 def cmd_export(args: argparse.Namespace) -> int:
