@@ -1,0 +1,1936 @@
+{
+  "graves": [
+    {
+      "age_years": 18,
+      "born": "2005-12-08",
+      "category": "社交",
+      "cause_of_death": "被微信朋友圈抢走用户后长期衰落，最终于 2024 年 12 月 2 日停止服务。",
+      "company": "人人公司 / 多牛传媒",
+      "died": "2024-12-02",
+      "epitaph": "这里埋着整个 80 后、90 后的青春相册，状态还是“新鲜事”，人却再也回不来了。",
+      "id": "renren",
+      "name": "人人网",
+      "name_en": "Renren",
+      "notable": [
+        "前身为校内网，2005 年 12 月由王兴等人创办",
+        "2011 年 5 月在纽交所上市，市值一度超 70 亿美元"
+      ],
+      "sources": [
+        "https://zh.wikipedia.org/zh-hans/Renren",
+        "https://en.wikipedia.org/wiki/Renren"
+      ],
+      "zone": "他杀",
+      "tier": "普通碑",
+      "zone_note": "判他杀：用户被微信抢走是主因；自身转型失败亦有责。",
+      "timeline": [
+        {
+          "date": "2005-12-08",
+          "label": "出生",
+          "text": "前身校内网由王兴等人创办"
+        },
+        {
+          "date": "2011-05",
+          "label": "巅峰",
+          "text": "在纽交所上市，市值一度超 70 亿美元"
+        },
+        {
+          "date": "2018-11-14",
+          "label": "转折",
+          "text": "人人公司宣布将人人网社交平台业务出售给多牛传媒"
+        },
+        {
+          "date": "2024-12-02",
+          "label": "死亡",
+          "text": "停止服务"
+        }
+      ],
+      "relics": [
+        "老用户的新鲜事、相册与聊天记录（2019 年新版人人 App 中得以保留）"
+      ],
+      "rival": {
+        "name": "微信",
+        "note": "微信至今仍在运营，朋友圈接过了人人网当年的校园社交位置。"
+      },
+      "what_if": "如果人人网活到 2026，新鲜事里会多出一代人的中年：当年偷菜的人，如今在晒娃、晒体检报告，偶尔还翻得出十年前的相册。",
+      "autopsy": {
+        "fatal_wound": "用户被微信抢走，长期衰落，2024 年停止服务。",
+        "rescue": "2018 年出售给多牛传媒，2019 年推出新版人人 App，试图保留老用户数据。",
+        "doctor": "人人公司 / 多牛传媒",
+        "verdict": "死因写在病历第一行：不是被谁一刀杀死的，是慢慢没人来的。"
+      },
+      "wayback": "https://web.archive.org/web/20100101080257/renren.com"
+    },
+    {
+      "age_years": 15,
+      "born": "2008-03",
+      "category": "社交",
+      "cause_of_death": "成也偷菜，败也偷菜；社交游戏热潮退去后用户流失，2023 年 11 月社交游戏停运、网站无法访问。",
+      "company": "北京开心人信息技术有限公司",
+      "date_note": "died 取社交游戏停运公告日 2023 年 11 月 18 日；当月起域名出现 504，网站被认为已停运。born 仅知 2008 年 3 月。",
+      "died": "2023-11-18",
+      "epitaph": "偷来的菜早吃完了，争来的车位也空了，只剩一句：今天，你开心吗？",
+      "id": "kaixin001",
+      "name": "开心网",
+      "name_en": "Kaixin001",
+      "notable": [
+        "凭“开心农场偷菜”“抢车位”红遍白领圈子，2010 年注册用户超 8600 万",
+        "2023 年 9 月 18 日公告称因 Flash 停更，将于 11 月 18 日停运社交游戏"
+      ],
+      "sources": [
+        "https://zh.wikipedia.org/wiki/%E5%BC%80%E5%BF%83%E7%BD%91",
+        "https://en.wikipedia.org/wiki/Kaixin001"
+      ],
+      "zone": "自杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2008-03",
+          "label": "出生",
+          "text": "开心网上线"
+        },
+        {
+          "date": "2010",
+          "label": "巅峰",
+          "text": "凭“开心农场偷菜”“抢车位”红遍白领圈子，注册用户超 8600 万"
+        },
+        {
+          "date": "2023-09-18",
+          "label": "转折",
+          "text": "公告称因 Flash 停更，将于 11 月 18 日停运社交游戏"
+        },
+        {
+          "date": "2023-11-18",
+          "label": "死亡",
+          "text": "社交游戏停运，网站无法访问"
+        }
+      ],
+      "relics": [
+        "“开心农场偷菜”“抢车位”的社交游戏玩法"
+      ],
+      "rival": {
+        "name": "微信",
+        "note": "微信至今仍在运营，游戏与社交早已合流。"
+      },
+      "what_if": "如果开心网活到 2026，开心农场大概会变成一款种菜养老游戏：偷菜的人老了，菜还在长，争车位的人已经不开车了。",
+      "wayback": "https://web.archive.org/web/20100103003252/kaixin001.com"
+    },
+    {
+      "age_years": 9,
+      "born": "2008-08",
+      "category": "社交",
+      "cause_of_death": "对标人人网的校园社交产品，在微信崛起后被战略放弃，于 2017 年 8 月 6 日关闭。",
+      "company": "腾讯",
+      "date_note": "died 取首次关闭日 2017 年 8 月 6 日；短暂复活不计入本次墓志。",
+      "died": "2017-08-06",
+      "epitaph": "它曾想替 QQ 校友录下所有青春，结果青春先搬去了朋友圈。",
+      "id": "pengyou",
+      "name": "腾讯朋友",
+      "name_en": "Pengyou",
+      "notable": [
+        "前身为 QQ 校友，2008 年 8 月上线",
+        "2019 年 12 月曾短暂以 App 形式复活，2021 年 6 月 30 日再度停止运营"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Pengyou"
+      ],
+      "zone": "他杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2008-08",
+          "label": "出生",
+          "text": "前身 QQ 校友上线"
+        },
+        {
+          "date": "2017-08-06",
+          "label": "死亡",
+          "text": "首次关闭"
+        },
+        {
+          "date": "2019-12",
+          "label": "身后",
+          "text": "短暂以 App 形式复活，2021 年 6 月 30 日再度停止运营"
+        }
+      ],
+      "rival": {
+        "name": "微信",
+        "note": "微信至今仍在运营，朋友圈仍在。"
+      },
+      "wayback": "https://web.archive.org/web/20101231065219/pengyou.com"
+    },
+    {
+      "age_years": 10,
+      "born": "2010-04-01",
+      "category": "社交",
+      "cause_of_death": "微博之战败给新浪微博，又让位于微信，2020 年 9 月 28 日 23 时 59 分正式停止服务。",
+      "company": "腾讯",
+      "died": "2020-09-28",
+      "epitaph": "你的心声，世界的回声——可惜世界只回了一声，就去刷朋友圈了。",
+      "id": "tencent-weibo",
+      "name": "腾讯微博",
+      "name_en": "Tencent Weibo",
+      "notable": [
+        "2011 年注册用户超 3.1 亿，刘翔的账号曾是全球听众数第一的微博",
+        "马化腾曾亲自为其站台，称微博重要、但要让位于微信"
+      ],
+      "sources": [
+        "https://zh.wikipedia.org/wiki/%E8%85%BE%E8%AE%AF%E5%BE%AE%E5%8D%9A",
+        "https://en.wikipedia.org/wiki/Tencent_Weibo"
+      ],
+      "zone": "他杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2010-04-01",
+          "label": "出生",
+          "text": "腾讯微博上线"
+        },
+        {
+          "date": "2011",
+          "label": "巅峰",
+          "text": "注册用户超 3.1 亿，刘翔的账号曾是全球听众数第一的微博"
+        },
+        {
+          "date": "2020-09-28",
+          "label": "死亡",
+          "text": "23 时 59 分正式停止服务"
+        }
+      ],
+      "relics": [
+        "刘翔的账号曾创全球听众数第一的纪录"
+      ],
+      "rival": {
+        "name": "新浪微博",
+        "note": "新浪微博至今仍在运营。"
+      },
+      "wayback": "https://web.archive.org/web/20110109173011/t.qq.com"
+    },
+    {
+      "age_years": 14,
+      "born": "1999-09",
+      "category": "社交",
+      "cause_of_death": "本地化水土不服，邮箱、资讯与社区服务于 2013 年 9 月 1 日起全部停止。",
+      "company": "雅虎 / 阿里巴巴",
+      "date_note": "died 取资讯与社区服务停止日 2013 年 9 月 1 日；雅虎品牌在华的最终退出是 2021 年 11 月 1 日。",
+      "died": "2013-09-01",
+      "epitaph": "它带着全世界的门户梦想而来，却在中文互联网里迷了路。",
+      "id": "yahoo-china",
+      "name": "雅虎中国",
+      "name_en": "Yahoo China",
+      "notable": [
+        "1999 年 9 月开通，2005 年被阿里巴巴全资收购",
+        "2015 年雅虎关闭北京研发中心，2021 年 11 月雅虎彻底停止在华服务"
+      ],
+      "sources": [
+        "https://baike.baidu.com/item/%E9%9B%85%E8%99%8E/108276?fromModule=lemma_inlink",
+        "https://www.scmp.com/tech/tech-war/article/3154575/yahoo-makes-final-china-exit-amid-tightened-regulation-worlds-biggest"
+      ],
+      "zone": "他杀",
+      "tier": "普通碑",
+      "zone_note": "判他杀：被阿里收购后逐步雪藏；本地化水土不服亦有责。",
+      "timeline": [
+        {
+          "date": "1999-09",
+          "label": "出生",
+          "text": "雅虎中国开通"
+        },
+        {
+          "date": "2005",
+          "label": "转折",
+          "text": "被阿里巴巴全资收购"
+        },
+        {
+          "date": "2013-09-01",
+          "label": "死亡",
+          "text": "邮箱、资讯与社区服务全部停止"
+        },
+        {
+          "date": "2021-11-01",
+          "label": "身后",
+          "text": "雅虎彻底停止在华服务"
+        }
+      ],
+      "rival": {
+        "name": "百度",
+        "note": "百度至今仍在运营，是国内主流搜索引擎。"
+      },
+      "wayback": "https://web.archive.org/web/19991012044830/cn.yahoo.com"
+    },
+    {
+      "age_years": 7,
+      "born": "2011-06-28",
+      "category": "社交",
+      "cause_of_death": "想打败 Facebook 的社交豪赌无人问津，九成用户停留不足五秒，数据泄露加速了它的关闭。",
+      "company": "Google",
+      "died": "2019-04-02",
+      "epitaph": "圈子画得再圆，也圈不住一个愿意每天回来的人。",
+      "id": "google-plus",
+      "name": "Google+",
+      "name_en": "Google+",
+      "notable": [
+        "2011 年 6 月发布，主打“圈子”分组与多人视频群聊 Hangout",
+        "个人版于 2019 年 4 月 2 日停止运营"
+      ],
+      "sources": [
+        "https://www.laitimes.com/zh/article/24ytv_2e9bk.html",
+        "https://www.historyoasis.com/post/google-products"
+      ],
+      "zone": "自杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2011-06-28",
+          "label": "出生",
+          "text": "发布，主打“圈子”分组与多人视频群聊 Hangout"
+        },
+        {
+          "date": "2018-10-08",
+          "label": "转折",
+          "text": "Google 宣布关闭个人版：数据漏洞波及约 50 万个账号，九成用户停留不足五秒"
+        },
+        {
+          "date": "2019-04-02",
+          "label": "死亡",
+          "text": "个人版停止运营"
+        }
+      ],
+      "last_words": "90 percent of Google+ user sessions are less than five seconds.",
+      "relics": [
+        "“圈子”分组的社交想法",
+        "Hangout 多人视频群聊"
+      ],
+      "reincarnated_as": "Google Currents（企业版，2019 年更名，2023 年亦停运）",
+      "rival": {
+        "name": "Facebook",
+        "note": "Facebook 至今仍在运营，仍是全球用户最多的社交平台之一。"
+      },
+      "autopsy": {
+        "fatal_wound": "无人问津，九成用户停留不足五秒，数据泄露加速关闭。",
+        "rescue": "Google 曾将其转向企业版 Google Currents 延续。",
+        "doctor": "Google",
+        "verdict": "一个想打败 Facebook 的产品，最后连自己的用户都留不住五秒。"
+      },
+      "wayback": "https://web.archive.org/web/20120215235515/plus.google.com"
+    },
+    {
+      "age_years": 10,
+      "born": "2004-01-24",
+      "category": "社交",
+      "cause_of_death": "Google 的第一个社交网络，在美国无人问津、在巴西印度大红大紫，最终输给 Facebook，于 2014 年 9 月 30 日关闭。",
+      "company": "Google",
+      "died": "2014-09-30",
+      "epitaph": "一个以工程师名字命名的社区，最后成了巴西人写给青春的情书。",
+      "id": "orkut",
+      "name": "Orkut",
+      "name_en": "Orkut",
+      "notable": [
+        "2004 年 1 月上线，以创建者 Orkut Büyükkökten 的名字命名",
+        "关闭时 Google 称将把精力集中到 Google+ 等产品上"
+      ],
+      "sources": [
+        "https://beevi.ai/tools/social-media-graveyard",
+        "https://www.mentalfloss.com/culture/internet/defunct-social-media-platforms"
+      ],
+      "zone": "他杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2004-01-24",
+          "label": "出生",
+          "text": "上线，以创建者 Orkut Büyükkökten 的名字命名"
+        },
+        {
+          "date": "2014-06-30",
+          "label": "转折",
+          "text": "Google 宣布将于 9 月 30 日关闭 Orkut，把精力集中到 Google+ 等产品上"
+        },
+        {
+          "date": "2014-09-30",
+          "label": "死亡",
+          "text": "关闭"
+        }
+      ],
+      "relics": [
+        "Google 保留的 Orkut 公开社区存档"
+      ],
+      "rival": {
+        "name": "Facebook",
+        "note": "Facebook 至今仍在运营。"
+      },
+      "wayback": "https://web.archive.org/web/20051021222304/orkut.com"
+    },
+    {
+      "age_years": 1,
+      "born": "2010-02-09",
+      "category": "社交",
+      "cause_of_death": "内置于 Gmail 的社交实验，上线即泄露用户联系人隐私，引发诉讼，一年多后被关闭。",
+      "company": "Google",
+      "died": "2011-12-15",
+      "epitaph": "它把你的通讯录当成了朋友圈，朋友圈没有原谅它。",
+      "id": "google-buzz",
+      "name": "Google Buzz",
+      "name_en": "Google Buzz",
+      "notable": [
+        "2010 年 2 月作为 Gmail 内置社交功能发布",
+        "Google 为隐私诉讼支付 850 万美元和解金"
+      ],
+      "sources": [
+        "https://www.historyoasis.com/post/google-products",
+        "https://indianexpress.com/article/technology/tech-news-technology/google-stadia-google-plus-and-other-products-that-google-killed-over-the-years-8182396/lite/"
+      ],
+      "zone": "自杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2010-02-09",
+          "label": "出生",
+          "text": "作为 Gmail 内置社交功能发布"
+        },
+        {
+          "date": "2010-02",
+          "label": "转折",
+          "text": "上线当月即泄露用户联系人隐私，引发诉讼，Google 为此支付 850 万美元和解金"
+        },
+        {
+          "date": "2011-12-15",
+          "label": "死亡",
+          "text": "关闭"
+        }
+      ],
+      "rival": {
+        "name": "Facebook",
+        "note": "Facebook 至今仍在运营。"
+      },
+      "wayback": "https://web.archive.org/web/20100212040748/google.com/buzz"
+    },
+    {
+      "age_years": 9,
+      "born": "2005-05-26",
+      "category": "通讯",
+      "cause_of_death": "全球 MSN 让位于 Skype，中国区作为最后一块保留地，于 2014 年 10 月 31 日关闭。",
+      "company": "微软",
+      "died": "2014-10-31",
+      "epitaph": "抖动窗口的时代过去了，头像再也不会亮起来说“在吗”。",
+      "id": "msn-china",
+      "name": "MSN 中国",
+      "name_en": "MSN China / Windows Live Messenger",
+      "notable": [
+        "2005 年 5 月 26 日 MSN 中文网站正式发布，Messenger 随之进入中国",
+        "2013 年 3 月全球其他地区已关闭，中国区多活了一年半"
+      ],
+      "sources": [
+        "https://technode.com/2014/08/29/microsoft-messenger-shut-down-in-mainland-china/",
+        "https://www.techtimes.com/articles/14491/20140830/microsoft-announces-death-of-msn-messenger.htm"
+      ],
+      "zone": "寿终正寝",
+      "tier": "烈士碑",
+      "timeline": [
+        {
+          "date": "2005-05-26",
+          "label": "出生",
+          "text": "MSN 中文网站正式发布，Messenger 随之进入中国"
+        },
+        {
+          "date": "2013-03",
+          "label": "转折",
+          "text": "全球其他地区关闭，中国区多活了一年半"
+        },
+        {
+          "date": "2014-10-31",
+          "label": "死亡",
+          "text": "中国区关闭"
+        }
+      ],
+      "relics": [
+        "抖动窗口",
+        "自定义头像与表情文化"
+      ],
+      "reincarnated_as": "Skype",
+      "rival": {
+        "name": "微信",
+        "note": "微信至今仍在运营。"
+      },
+      "what_if": "如果 MSN 活到 2026，抖动窗口会在办公软件里复活成一种怀旧彩蛋，年轻人点一下，屏幕抖三下，老用户笑出声。",
+      "autopsy": {
+        "fatal_wound": "全球业务让位于 Skype，中国区随之关闭。",
+        "rescue": "全球业务并入 Skype，中国区多活了一年半。",
+        "doctor": "微软",
+        "verdict": "它不是死于失败，是死于家里有了更年轻的继承人。"
+      },
+      "wayback": "https://web.archive.org/web/20050527230558/msn.com.cn"
+    },
+    {
+      "age_years": 10,
+      "born": "2010-12-10",
+      "category": "通讯",
+      "cause_of_death": "比微信早出生 40 天的先行者，输给了背靠 QQ 的后来者，于 2021 年 2 月 19 日 12 点停止服务。",
+      "company": "小米",
+      "died": "2021-02-19",
+      "epitaph": "起跑赢了四十天，长跑输了一整个时代——但它跑满了十年，已经很了不起。",
+      "id": "miliao",
+      "name": "米聊",
+      "name_en": "MiTalk",
+      "notable": [
+        "小米“三驾马车”之一，与小米手机、MIUI 并列",
+        "2014 年累计用户超 1700 万；2021 年 2 月 1 日提前停止消息收发"
+      ],
+      "sources": [
+        "https://zh.wikipedia.org/wiki/%E7%B1%B3%E8%81%8A",
+        "https://finance.sina.com.cn/tech/2021-02-19/doc-ikftpnny8074419.shtml"
+      ],
+      "zone": "他杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2010-12-10",
+          "label": "出生",
+          "text": "上线，小米“三驾马车”之一"
+        },
+        {
+          "date": "2014",
+          "label": "巅峰",
+          "text": "累计用户超 1700 万"
+        },
+        {
+          "date": "2021-02-01",
+          "label": "转折",
+          "text": "提前停止消息收发"
+        },
+        {
+          "date": "2021-02-19",
+          "label": "死亡",
+          "text": "12 点停止服务"
+        }
+      ],
+      "last_words": "因业务变动，我们将于 2021 年 2 月 19 日 12 点 00 分停止米聊的服务。",
+      "relics": [
+        "比微信早出生 40 天的先行者纪录"
+      ],
+      "rival": {
+        "name": "微信",
+        "note": "微信至今仍在运营。"
+      },
+      "what_if": "如果米聊活到 2026，它会是小米生态里最安静的那个入口：手机、手表、汽车都连上了，消息还是那句最简单的在吗。",
+      "wayback": "https://web.archive.org/web/20150205230345/miliao.com"
+    },
+    {
+      "age_years": 20,
+      "born": "1998-03-09",
+      "category": "通讯",
+      "cause_of_death": "一代人的聊天室鼻祖，在移动时代被 WhatsApp 等后来者取代，于 2018 年 7 月 17 日关闭。",
+      "company": "雅虎",
+      "date_note": "生卒日期为公开资料记载的通用日期（1998 年 3 月 9 日发布、2018 年 7 月 17 日关闭）。",
+      "died": "2018-07-17",
+      "epitaph": "二十年，它从拨号声里走来，又悄悄走回拨号声里。",
+      "id": "yahoo-messenger",
+      "name": "雅虎通",
+      "name_en": "Yahoo! Messenger",
+      "notable": [
+        "1998 年以 Yahoo! Pager 之名发布，是最早的大众即时通讯软件之一",
+        "关闭后雅虎推出过替代品 Yahoo Together，但也很快停运"
+      ],
+      "sources": [
+        "https://kasturishreenagalingam.substack.com/p/remember-when-the-internet-felt-different"
+      ],
+      "zone": "寿终正寝",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "1998-03-09",
+          "label": "出生",
+          "text": "以 Yahoo! Pager 之名发布，是最早的大众即时通讯软件之一"
+        },
+        {
+          "date": "2018-06-08",
+          "label": "转折",
+          "text": "雅虎宣布将于 7 月 17 日关闭，引导用户试用群聊应用 Yahoo Squirrel"
+        },
+        {
+          "date": "2018-07-17",
+          "label": "死亡",
+          "text": "关闭"
+        }
+      ],
+      "reincarnated_as": "Yahoo Together（原名 Yahoo Squirrel）",
+      "rival": {
+        "name": "WhatsApp",
+        "note": "WhatsApp 至今仍在运营，仍是全球主流即时通讯产品。"
+      },
+      "autopsy": {
+        "fatal_wound": "移动时代被 WhatsApp 等后来者取代。",
+        "rescue": "雅虎推出过替代品 Yahoo Together，但也很快停运。",
+        "doctor": "雅虎",
+        "verdict": "二十年的老兵，最后输给了一群连电脑都不怎么用的手机用户。"
+      },
+      "wayback": "https://web.archive.org/web/19991127134359/messenger.yahoo.com"
+    },
+    {
+      "age_years": 0,
+      "born": "2018-08-20",
+      "category": "通讯",
+      "cause_of_death": "子弹短信改名聊天宝后烧钱拉新难续，团队于 2019 年 3 月 5 日就地解散。",
+      "company": "锤子科技 / 快如科技",
+      "date_note": "born 取子弹短信发布日 2018 年 8 月 20 日；died 取团队解散日 2019 年 3 月 5 日。",
+      "died": "2019-03-05",
+      "epitaph": "它飞得像子弹，落地却像烟花——亮了七个月，够了。",
+      "id": "liaotianbao",
+      "name": "聊天宝",
+      "name_en": "Bullet Messenger / ChatBao",
+      "notable": [
+        "前身子弹短信 2018 年 8 月 20 日发布，上线 7 天获 150 万美元融资传闻",
+        "2019 年 1 月 15 日罗永浩为其站台发布后，不到两个月团队解散"
+      ],
+      "sources": [
+        "https://www.jiemian.com/article/3762380.html",
+        "https://36kr.com/p/1724611166209"
+      ],
+      "zone": "夭折",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2018-08-20",
+          "label": "出生",
+          "text": "前身子弹短信发布，上线 7 天获 150 万美元融资传闻"
+        },
+        {
+          "date": "2019-01-15",
+          "label": "转折",
+          "text": "罗永浩为聊天宝站台发布"
+        },
+        {
+          "date": "2019-03-05",
+          "label": "死亡",
+          "text": "团队就地解散"
+        }
+      ],
+      "relics": [
+        "子弹短信的语音转文字交互（语音识别率可达 97%）",
+        "全局悬浮球快捷发送"
+      ],
+      "rival": {
+        "name": "微信",
+        "note": "微信至今仍在运营。"
+      },
+      "what_if": "如果聊天宝活到 2026，子弹短信的语音转文字会变成 AI 会议纪要的祖师爷，悬浮球还在屏幕边上，等着人随手一点。",
+      "wayback": "https://web.archive.org/web/20190727204114/liaotianbao.cn"
+    },
+    {
+      "age_years": 12,
+      "born": "2006-09-01",
+      "category": "博客",
+      "cause_of_death": "博客时代落幕，用户与内容迁往微博、微信与 LOFTER，2018 年 11 月 30 日 0 点关闭服务器。",
+      "company": "网易",
+      "died": "2018-11-30",
+      "epitaph": "十二年，九千万个博客安了家；搬家那天，没有人吵闹，只有人舍不得。",
+      "id": "netease-blog",
+      "name": "网易博客",
+      "name_en": "NetEase Blog",
+      "notable": [
+        "2006 年 9 月 1 日上线，是四大门户中最晚推出、却最早退出的博客",
+        "关闭前用户可一键把文章搬运到网易 LOFTER"
+      ],
+      "sources": [
+        "https://zh.wikipedia.org/wiki/%E7%B6%B2%E6%98%93%E5%8D%9A%E5%AE%A2",
+        "https://tech.sina.cn/csj/2018-08-22/doc-ihhzsnea9734370.d.html?vt=4"
+      ],
+      "zone": "寿终正寝",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2006-09-01",
+          "label": "出生",
+          "text": "上线，是四大门户中最晚推出、却最早退出的博客"
+        },
+        {
+          "date": "2018-08-20",
+          "label": "转折",
+          "text": "发布关停、迁移公告，用户可一键把文章搬运到网易 LOFTER"
+        },
+        {
+          "date": "2018-11-30",
+          "label": "死亡",
+          "text": "0 点关闭服务器"
+        }
+      ],
+      "last_words": "感谢大家长期以来的支持与陪伴。",
+      "relics": [
+        "可一键搬运到网易 LOFTER 的文章"
+      ],
+      "rival": {
+        "name": "微信公众号",
+        "note": "微信公众号至今仍在运营，是中文博客内容的主要阵地之一。"
+      },
+      "autopsy": {
+        "fatal_wound": "博客时代落幕，用户迁往微博、微信与 LOFTER。",
+        "rescue": "关闭前用户可一键把文章搬运到网易 LOFTER。",
+        "doctor": "网易",
+        "verdict": "搬家那天没有人吵闹，是因为大家早就把行李收拾好了。"
+      },
+      "wayback": "https://web.archive.org/web/20070101022836/blog.163.com"
+    },
+    {
+      "age_years": 8,
+      "born": "2006-07-13",
+      "category": "博客",
+      "cause_of_death": "强推轻博客改版赶走老用户，又被 QQ 空间与新浪微博夹击，2015 年 5 月 7 日内容迁往百度云后关闭。",
+      "company": "百度",
+      "date_note": "died 取内容正式迁移至百度云的 2015 年 5 月 7 日；宣布关闭日为 2015 年 4 月 7 日。",
+      "died": "2015-05-07",
+      "epitaph": "它曾是中文互联网最大的 SNS 之一，死于一次自以为是的改版。",
+      "id": "baidu-space",
+      "name": "百度空间",
+      "name_en": "Baidu Space",
+      "notable": [
+        "2006 年 7 月 13 日上线，2009 年前后用户数达到巅峰",
+        "2015 年 4 月 7 日宣布关闭，4 月 21 日起停止发文"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Baidu_Space",
+        "https://zh.wikipedia.org/wiki/%E7%99%BE%E5%BA%A6%E7%A9%BA%E9%97%B4"
+      ],
+      "zone": "自杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2006-07-13",
+          "label": "出生",
+          "text": "上线"
+        },
+        {
+          "date": "2009",
+          "label": "巅峰",
+          "text": "前后用户数达到巅峰"
+        },
+        {
+          "date": "2015-04-07",
+          "label": "转折",
+          "text": "宣布关闭，4 月 21 日起停止发文"
+        },
+        {
+          "date": "2015-05-07",
+          "label": "死亡",
+          "text": "内容迁往百度云后关闭"
+        }
+      ],
+      "rival": {
+        "name": "QQ空间",
+        "note": "QQ空间至今仍在运营。"
+      },
+      "wayback": "https://web.archive.org/web/20060707131630/hi.baidu.com"
+    },
+    {
+      "age_years": 3,
+      "born": "2017-06-26",
+      "category": "问答",
+      "cause_of_death": "烧掉 20 亿补贴也没打赢知乎，2018 年团队并入微头条，2021 年 2 月 3 日停止运营。",
+      "company": "字节跳动",
+      "died": "2021-02-03",
+      "epitaph": "它花二十亿买答案，最后得到的答案是：别问了。",
+      "id": "wukong-wenda",
+      "name": "悟空问答",
+      "name_en": "Wukong Wenda",
+      "notable": [
+        "前身为头条问答，2017 年 6 月 26 日更名并上线独立 App",
+        "曾高价签约 300 多位知乎大V，一时轰动"
+      ],
+      "sources": [
+        "https://zh.wikipedia.org/wiki/%E5%A4%B4%E6%9D%A1%E9%97%AE%E7%AD%94",
+        "https://m.ithome.com/html/530392.htm"
+      ],
+      "zone": "他杀",
+      "tier": "普通碑",
+      "zone_note": "判他杀：母公司字节跳动叫停；但烧钱 20 亿也没打赢知乎，自因亦重。",
+      "timeline": [
+        {
+          "date": "2017-06-26",
+          "label": "出生",
+          "text": "由头条问答更名并上线独立 App"
+        },
+        {
+          "date": "2017-08",
+          "label": "巅峰",
+          "text": "高价签约 300 多位知乎大V，8 月底爆料引爆“300 大V抢夺战”，一时轰动"
+        },
+        {
+          "date": "2018",
+          "label": "转折",
+          "text": "团队并入微头条"
+        },
+        {
+          "date": "2021-02-03",
+          "label": "死亡",
+          "text": "停止运营"
+        }
+      ],
+      "last_words": "2021 年 2 月 3 日 00:00 起停止运营，关闭服务。",
+      "relics": [
+        "300 多位知乎大V的签约往事",
+        "问答内容本身（创作者可转移至今日头条继续创作）"
+      ],
+      "reincarnated_as": "头条问答",
+      "rival": {
+        "name": "知乎",
+        "note": "知乎至今仍在运营。"
+      },
+      "autopsy": {
+        "fatal_wound": "烧掉 20 亿补贴也没打赢知乎，团队并入微头条后停运。",
+        "rescue": "团队并入微头条，问答内容可转移至今日头条继续创作。",
+        "doctor": "字节跳动",
+        "verdict": "二十亿买来的教训是：答案可以买，但提问的人买不来。"
+      },
+      "wayback": "https://web.archive.org/web/20170114020124/wukong.com"
+    },
+    {
+      "age_years": 11,
+      "approximate": true,
+      "born": "2002-07",
+      "category": "音乐",
+      "cause_of_death": "被百度收购后雪藏，2013 年 7 月 21 日更名为百度音乐，千千静听之名就此消失。",
+      "company": "百度",
+      "date_note": "born 约 2002 年夏（郑南岭开发，最初名 MP3 随身听）；died 取更名为百度音乐的 2013 年 7 月 21 日。",
+      "died": "2013-07-21",
+      "epitaph": "PC 时代最好的播放器，最后一个版本永远停在 5.52，再也连不上网。",
+      "id": "qianqian-jingting",
+      "name": "千千静听",
+      "name_en": "TTPlayer / Qianqian Jingting",
+      "notable": [
+        "2006 年 7 月 30 日被百度收购",
+        "名字灵感来自陈慧娴的《千千阙歌》"
+      ],
+      "sources": [
+        "https://baike.baidu.com/item/千千音乐/4251967",
+        "https://www.jiemian.com/article/3417924.html"
+      ],
+      "zone": "他杀",
+      "tier": "烈士碑",
+      "timeline": [
+        {
+          "date": "2002-07",
+          "label": "出生",
+          "text": "约 2002 年夏开发，最初名 MP3 随身听"
+        },
+        {
+          "date": "2006-07-30",
+          "label": "转折",
+          "text": "被百度收购"
+        },
+        {
+          "date": "2013-07-21",
+          "label": "死亡",
+          "text": "更名为百度音乐，千千静听之名就此消失"
+        }
+      ],
+      "relics": [
+        "用户自制的海量播放器皮肤",
+        "歌词秀与歌词同步显示"
+      ],
+      "reincarnated_as": "百度音乐",
+      "rival": {
+        "name": "QQ音乐",
+        "note": "QQ音乐至今仍在运营。"
+      },
+      "autopsy": {
+        "fatal_wound": "被百度收购后雪藏，2013 年更名为百度音乐。",
+        "rescue": "百度收购后以百度音乐之名延续。",
+        "doctor": "百度",
+        "verdict": "收购是最温柔的死法：不用办葬礼，只用改个名字。"
+      },
+      "wayback": "https://web.archive.org/web/20080103231232/qianqian.com"
+    },
+    {
+      "age_years": 13,
+      "approximate": true,
+      "born": "2008-01",
+      "category": "音乐",
+      "cause_of_death": "阿里大文娱战略调整，2021 年 2 月 5 日 0 点停止所有歌曲试听、下载与评论，3 月 5 日关闭服务器。",
+      "company": "阿里巴巴",
+      "date_note": "born 约 2008 年（前身 EMUMO 创立于 2006 年，2008 年改名虾米正式上线）；died 取停止音乐服务日 2021 年 2 月 5 日。",
+      "died": "2021-02-05",
+      "epitaph": "它走了，留下一封由三十首歌拼成的告别信，和一整代文青的歌单。",
+      "id": "xiami",
+      "name": "虾米音乐",
+      "name_en": "Xiami Music",
+      "notable": [
+        "国内最早做付费下载、扶持独立音乐人的平台之一，2013 年被阿里全资收购",
+        "停服前最后一晚，编辑部推送了 30 首歌的告别歌单"
+      ],
+      "sources": [
+        "https://zh.wikipedia.org/wiki/%E8%99%BE%E7%B1%B3%E9%9F%B3%E4%B9%90",
+        "https://www.jiemian.com/article/5537764.html"
+      ],
+      "zone": "他杀",
+      "tier": "烈士碑",
+      "timeline": [
+        {
+          "date": "2008-01",
+          "label": "出生",
+          "text": "约 2008 年改名虾米正式上线"
+        },
+        {
+          "date": "2013",
+          "label": "转折",
+          "text": "被阿里巴巴全资收购"
+        },
+        {
+          "date": "2021-02-04",
+          "label": "告别",
+          "text": "停服前最后一晚，编辑部推送了 30 首歌的告别歌单"
+        },
+        {
+          "date": "2021-02-05",
+          "label": "死亡",
+          "text": "0 点停止所有歌曲试听、下载与评论，3 月 5 日关闭服务器"
+        }
+      ],
+      "last_words": "我们始终相信音乐的力量。",
+      "relics": [
+        "停服前最后一晚的 30 首歌告别歌单",
+        "一批被虾米发掘的独立音乐人",
+        "虾米编辑部的歌单与乐评文化"
+      ],
+      "rival": {
+        "name": "网易云音乐",
+        "note": "网易云音乐至今仍在运营。"
+      },
+      "what_if": "如果虾米活到 2026，它会在 AI 翻唱满天飞的年代里，做一个只推真人独立音乐人的小电台，歌单还是编辑一张一张手写的。",
+      "wayback": "https://web.archive.org/web/20150101035219/xiami.com"
+    },
+    {
+      "age_years": 9,
+      "approximate": true,
+      "born": "2009-01",
+      "category": "音乐",
+      "cause_of_death": "版权大战中拿不到版权、连年亏损，2018 年 2 月 28 日服务器下架，无限期停止音乐服务。",
+      "company": "多米音乐",
+      "date_note": "born 约 2009 年（仅知 2009 年成立）；died 取服务器下架日 2018 年 2 月 28 日。",
+      "died": "2018-02-28",
+      "epitaph": "它曾是安卓手机里的音乐霸主，死的时候，连一句正式的再见都没有。",
+      "id": "duomi",
+      "name": "多米音乐",
+      "name_en": "Duomi Music",
+      "notable": [
+        "2010 年推出业内首个安卓与苹果版音乐客户端，2012 年市占率一度过半",
+        "2016 年挂牌新三板，被称“新三板音乐第一股”"
+      ],
+      "sources": [
+        "https://www.jiemian.com/article/3417924.html",
+        "http://news.mydrivers.com/1/568/568904.htm"
+      ],
+      "zone": "自杀",
+      "tier": "衣冠冢",
+      "zone_note": "判自杀：版权大战中拿不到版权、连年亏损；也可算死于竞争。",
+      "timeline": [
+        {
+          "date": "2009-01",
+          "label": "出生",
+          "text": "约 2009 年成立"
+        },
+        {
+          "date": "2012",
+          "label": "巅峰",
+          "text": "市占率一度过半"
+        },
+        {
+          "date": "2016",
+          "label": "转折",
+          "text": "挂牌新三板，被称“新三板音乐第一股”"
+        },
+        {
+          "date": "2018-02-28",
+          "label": "死亡",
+          "text": "服务器下架，无限期停止音乐服务"
+        }
+      ],
+      "relics": [
+        "业内首个安卓与苹果版音乐客户端"
+      ],
+      "rival": {
+        "name": "QQ音乐",
+        "note": "QQ音乐至今仍在运营。"
+      },
+      "wayback": "https://web.archive.org/web/20120103090329/duomi.com"
+    },
+    {
+      "age_years": 8,
+      "born": "2008-05-09",
+      "category": "音乐",
+      "cause_of_death": "被阿里收购后并入阿里音乐，又被改名阿里星球，2016 年 10 月 1 日起停止服务。",
+      "company": "阿里巴巴",
+      "date_note": "born 取关联公司成立时间 2008 年 5 月 9 日；died 取停止服务日 2016 年 10 月 1 日。",
+      "died": "2016-10-01",
+      "epitaph": "“感恩一起走过的洪荒岁月”——这是它留下的最后一行字。",
+      "id": "tiantian-dongting",
+      "name": "天天动听",
+      "name_en": "TTPod",
+      "notable": [
+        "曾被称为“塞班必备”，2012 年用户量突破 1 亿，2014 年突破 3.8 亿",
+        "2016 年 4 月 15 日更名为阿里星球"
+      ],
+      "sources": [
+        "https://36kr.com/p/1721191301121",
+        "http://6ke.com.cn/ds/2019/0705/6017.html"
+      ],
+      "zone": "他杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2008-05-09",
+          "label": "出生",
+          "text": "关联公司成立，曾被称为“塞班必备”"
+        },
+        {
+          "date": "2012",
+          "label": "巅峰",
+          "text": "用户量突破 1 亿，2014 年突破 3.8 亿"
+        },
+        {
+          "date": "2016-04-15",
+          "label": "转折",
+          "text": "更名为阿里星球"
+        },
+        {
+          "date": "2016-10-01",
+          "label": "死亡",
+          "text": "起停止服务"
+        }
+      ],
+      "last_words": "10 月 1 日起天天动听将停止服务，感恩一起走过的洪荒岁月。",
+      "reincarnated_as": "阿里星球",
+      "rival": {
+        "name": "酷狗音乐",
+        "note": "酷狗音乐至今仍在运营。"
+      },
+      "autopsy": {
+        "fatal_wound": "被阿里收购后并入阿里音乐，又被改名阿里星球后停服。",
+        "rescue": "阿里收购后更名为阿里星球延续。",
+        "doctor": "阿里巴巴",
+        "verdict": "改一次名是重生，改两次名是遗言，第三次就没人记得原名了。"
+      },
+      "wayback": "https://web.archive.org/web/20120102060853/ttpod.com"
+    },
+    {
+      "age_years": 6,
+      "born": "2007-12",
+      "category": "视频",
+      "cause_of_death": "P2P 点播失控于盗版与违规内容，2014 年 4 月 16 日官方宣布永久关闭 QVOD 服务器。",
+      "company": "深圳市快播科技有限公司",
+      "date_note": "born 仅知 2007 年 12 月公司成立；died 取关闭 QVOD 服务器公告日 2014 年 4 月 16 日。",
+      "died": "2014-04-16",
+      "epitaph": "技术上它确实是最快的播放器，只是快过头，忘了刹车。",
+      "id": "qvod",
+      "name": "快播",
+      "name_en": "QVOD",
+      "notable": [
+        "凭借 QVOD 内核与边下边播，用户量一度过亿",
+        "2014 年 5 月被处以 2.6 亿元罚款，公司运营彻底停摆"
+      ],
+      "sources": [
+        "https://36kr.com/p/1641861480449",
+        "https://www.36kr.com/p/2281572024113153"
+      ],
+      "zone": "他杀",
+      "tier": "烈士碑",
+      "timeline": [
+        {
+          "date": "2007-12",
+          "label": "出生",
+          "text": "公司成立，凭借 QVOD 内核与边下边播，用户量一度过亿"
+        },
+        {
+          "date": "2014-04-16",
+          "label": "死亡",
+          "text": "官方宣布永久关闭 QVOD 服务器，停止视频点播和下载"
+        },
+        {
+          "date": "2014-05-20",
+          "label": "身后",
+          "text": "被处以 2.6 亿元罚款，公司运营彻底停摆"
+        }
+      ],
+      "last_words": "从此刻起，以前的‘快播模式’全面终结。",
+      "relics": [
+        "QVOD 内核与边下边播技术",
+        "“快播模式”这个词本身"
+      ],
+      "rival": {
+        "name": "爱奇艺",
+        "note": "爱奇艺至今仍在运营。"
+      },
+      "what_if": "如果快播活到 2026，它大概早被合规磨成了另一个样子，只剩那个边下边播的内核，还在某个开源项目里默默跑着。",
+      "wayback": "https://web.archive.org/web/20120101091319/kuaibo.com"
+    },
+    {
+      "age_years": 7,
+      "born": "2005-04-15",
+      "category": "视频",
+      "cause_of_death": "与老对手优酷合并，2012 年 8 月 23 日合并正式完成，独立土豆就此终结。",
+      "company": "土豆网 / 优酷土豆",
+      "died": "2012-08-23",
+      "epitaph": "“每个人都是生活的导演”——导演退休了，片场还留给别人。",
+      "id": "tudou",
+      "name": "土豆网",
+      "name_en": "Tudou",
+      "notable": [
+        "中国第一家视频网站，2005 年 4 月 15 日上线，比 YouTube 还早几个月",
+        "2011 年 8 月 17 日在纳斯达克上市"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tudou",
+        "https://wiki.mbalib.com/wiki/%E4%BC%98%E9%85%B7%E5%9C%9F%E8%B1%86%E9%9B%86%E5%9B%A2%E5%85%AC%E5%8F%B8"
+      ],
+      "zone": "他杀",
+      "tier": "烈士碑",
+      "timeline": [
+        {
+          "date": "2005-04-15",
+          "label": "出生",
+          "text": "上线，中国第一家视频网站，比 YouTube 还早几个月"
+        },
+        {
+          "date": "2011-08-17",
+          "label": "巅峰",
+          "text": "在纳斯达克上市"
+        },
+        {
+          "date": "2012-03-12",
+          "label": "转折",
+          "text": "宣布与优酷以 100% 换股方式合并"
+        },
+        {
+          "date": "2012-08-23",
+          "label": "死亡",
+          "text": "合并正式完成，独立土豆就此终结"
+        }
+      ],
+      "relics": [
+        "“每个人都是生活的导演”这句口号"
+      ],
+      "reincarnated_as": "优酷（优酷土豆集团）",
+      "rival": {
+        "name": "优酷",
+        "note": "优酷至今仍在运营。"
+      },
+      "what_if": "如果土豆网活到 2026，每个人都是生活的导演这句口号，会被短视频时代重新捡起来，只不过导演们如今都用手机拍。",
+      "autopsy": {
+        "fatal_wound": "与优酷合并，独立品牌终结。",
+        "rescue": "与优酷以换股方式合并，成为优酷土豆集团的一部分。",
+        "doctor": "土豆网 / 优酷土豆",
+        "verdict": "不是死亡，是联姻：只不过婚后改姓优酷，土豆这个名字再也没人叫。"
+      },
+      "wayback": "https://web.archive.org/web/20100106083810/tudou.com"
+    },
+    {
+      "age_years": 7,
+      "born": "2005-06",
+      "category": "视频",
+      "cause_of_death": "2013 年 5 月 7 日百度以 3.7 亿美元收购其视频业务，并入爱奇艺，独立品牌落幕。",
+      "company": "PPS / 百度",
+      "date_note": "born 仅知 2005 年 6 月推出；died 取百度宣布收购日 2013 年 5 月 7 日，之后 PPS 作为爱奇艺子品牌短暂延续。",
+      "died": "2013-05-07",
+      "epitaph": "它用 P2P 让全中国流畅地看完了剧，自己却卡在了资本的进度条上。",
+      "id": "pps",
+      "name": "PPS影音",
+      "name_en": "PPS / PPStream",
+      "notable": [
+        "2006 年 1 月正式创办，P2P 网络电视的代表",
+        "收购完成后与爱奇艺合并，成为当时中国最大的网络视频平台"
+      ],
+      "sources": [
+        "https://zh.wikipedia.org/wiki/PPS%E5%BD%B1%E9%9F%B3",
+        "https://www.sec.gov/Archives/edgar/data/1329099/000119312513205851/d533619dex991.htm"
+      ],
+      "zone": "他杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2005-06",
+          "label": "出生",
+          "text": "推出，P2P 网络电视的代表"
+        },
+        {
+          "date": "2006-01",
+          "label": "巅峰",
+          "text": "正式创办"
+        },
+        {
+          "date": "2013-05-07",
+          "label": "转折",
+          "text": "百度宣布以 3.7 亿美元收购其视频业务，并入爱奇艺"
+        },
+        {
+          "date": "2013-05-07",
+          "label": "死亡",
+          "text": "独立品牌落幕"
+        }
+      ],
+      "relics": [
+        "与爱奇艺合并后形成的当时中国最大网络视频平台"
+      ],
+      "reincarnated_as": "爱奇艺",
+      "rival": {
+        "name": "爱奇艺",
+        "note": "爱奇艺至今仍在运营。"
+      },
+      "what_if": "如果 PPS 活到 2026，P2P 追剧的流畅感会在高清时代里显得平平无奇，但它仍会记得自己当年是怎么让全中国看完剧的。",
+      "autopsy": {
+        "fatal_wound": "百度收购视频业务，独立品牌落幕。",
+        "rescue": "百度以 3.7 亿美元收购，并入爱奇艺。",
+        "doctor": "PPS / 百度",
+        "verdict": "卖身也是一种抢救，只是抢救成功之后，病人就不叫原来的名字了。"
+      },
+      "wayback": "https://web.archive.org/web/20100115023011/pps.tv"
+    },
+    {
+      "age_years": 3,
+      "born": "2015-09-21",
+      "category": "直播",
+      "cause_of_death": "融资断流、主播欠薪，2019 年 3 月 30 日官网发布公告正式关站。",
+      "company": "上海熊猫互娱文化有限公司",
+      "date_note": "born 取内测日 2015 年 9 月 21 日（公测为 10 月 20 日）；关站公告称已运行 1286 天。",
+      "died": "2019-03-30",
+      "epitaph": "主站流浪计划启动了，工程师断开连接，熊猫却没有回得去的母星。",
+      "id": "panda-tv",
+      "name": "熊猫直播",
+      "name_en": "Panda TV",
+      "notable": [
+        "2015 年 10 月 20 日公测首日服务器被挤爆",
+        "关站前一周，官方微博以“流浪计划”与用户告别"
+      ],
+      "sources": [
+        "https://www.36kr.com/p/1723479113729",
+        "https://baike.baidu.com/item/熊猫直播/20162439"
+      ],
+      "zone": "自杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2015-09-21",
+          "label": "出生",
+          "text": "内测"
+        },
+        {
+          "date": "2015-10-20",
+          "label": "巅峰",
+          "text": "公测首日服务器被挤爆"
+        },
+        {
+          "date": "2019-03-08",
+          "label": "转折",
+          "text": "官方微博以“主站流浪计划”与用户告别"
+        },
+        {
+          "date": "2019-03-30",
+          "label": "死亡",
+          "text": "官网发布公告正式关站，已运行 1286 天"
+        }
+      ],
+      "last_words": "最后，不说再见，因为熊猫精神一直在。告别，是为了下次更好的相见。",
+      "relics": [
+        "“主站流浪计划”的告别梗"
+      ],
+      "rival": {
+        "name": "斗鱼",
+        "note": "斗鱼至今仍在运营。"
+      },
+      "what_if": "如果熊猫直播活到 2026，流浪计划大概真流浪成了现实：主播们在虚拟直播间里接着播，熊猫标志还在角落里亮着。",
+      "wayback": "https://web.archive.org/web/20170101035419/panda.tv"
+    },
+    {
+      "age_years": 5,
+      "born": "2015-07",
+      "category": "直播",
+      "cause_of_death": "资金链断裂、主播欠薪，2020 年 7 月 3 日 0 点服务器关闭，官网与 App 无法打开。",
+      "company": "杭州开迅科技有限公司",
+      "date_note": "born 仅知 2015 年 7 月上线；died 取停服日 2020 年 7 月 3 日（7 月 2 日深夜 12 点刚过）。",
+      "died": "2020-07-03",
+      "epitaph": "“触手不倒，陪你到老”——这句话，成了它最后的弹幕。",
+      "id": "chushou",
+      "name": "触手直播",
+      "name_en": "Chushou TV",
+      "notable": [
+        "国内最早的手游直播平台，2015 年上线四个月注册用户达 200 万",
+        "2020 年 3 月活跃用户规模仍排游戏直播第三"
+      ],
+      "sources": [
+        "https://finance.sina.com.cn/china/2020-08-02/doc-iivhuipn6370736.shtml",
+        "http://www.nbd.com.cn/articles/2020-07-05/1453813.html"
+      ],
+      "zone": "自杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2015-07",
+          "label": "出生",
+          "text": "上线，国内最早的手游直播平台"
+        },
+        {
+          "date": "2015-11",
+          "label": "巅峰",
+          "text": "上线四个月注册用户达 200 万"
+        },
+        {
+          "date": "2020-03",
+          "label": "转折",
+          "text": "停服前四个月，活跃用户规模仍排游戏直播第三"
+        },
+        {
+          "date": "2020-07-03",
+          "label": "死亡",
+          "text": "0 点服务器关闭，官网与 App 无法打开"
+        }
+      ],
+      "relics": [
+        "手游直播的开创模式"
+      ],
+      "rival": {
+        "name": "虎牙",
+        "note": "虎牙至今仍在运营。"
+      },
+      "wayback": "https://web.archive.org/web/20180921052546/chushou.com"
+    },
+    {
+      "age_years": 5,
+      "born": "2016-07-26",
+      "category": "直播",
+      "cause_of_death": "腾讯为减少内耗弃子保虎牙斗鱼，2022 年 6 月 7 日 23 时 59 分终止运营。",
+      "company": "腾讯",
+      "died": "2022-06-07",
+      "epitaph": "亲儿子也没能活下来——因为家里已经有两个更能打的哥哥。",
+      "id": "penguin-esports",
+      "name": "企鹅电竞",
+      "name_en": "Penguin Esports",
+      "notable": [
+        "2016 年 7 月 26 日上线，整合腾讯网、QQ 手游与腾讯互娱资源",
+        "张大仙等头部主播曾在此起航"
+      ],
+      "sources": [
+        "https://36kr.com/p/1704966329398534",
+        "https://www.163.com/dy/article/H4F5M4C70550AXYG.html"
+      ],
+      "zone": "他杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2016-07-26",
+          "label": "出生",
+          "text": "上线，整合腾讯网、QQ 手游与腾讯互娱资源"
+        },
+        {
+          "date": "2022-04-07",
+          "label": "转折",
+          "text": "发布退市公告：因业务发展策略变更，将于 6 月 7 日终止运营"
+        },
+        {
+          "date": "2022-06-07",
+          "label": "死亡",
+          "text": "23 时 59 分终止运营"
+        }
+      ],
+      "last_words": "由于业务发展策略的变更，企鹅电竞相关产品将于 2022 年 6 月 7 日 23 时 59 分终止运营。",
+      "relics": [
+        "张大仙等头部主播的起航地"
+      ],
+      "rival": {
+        "name": "虎牙",
+        "note": "虎牙至今仍在运营。"
+      },
+      "wayback": "https://web.archive.org/web/20180114094714/egame.qq.com"
+    },
+    {
+      "age_years": 5,
+      "approximate": true,
+      "born": "2014-06",
+      "category": "出行",
+      "cause_of_death": "补贴大战烧光现金，押金退不回，2019 年底业务基本停摆，2020 年官网与 App 已无法使用。",
+      "company": "东峡大通",
+      "date_note": "died 约 2019 年 12 月（业务停摆）；2020 年 8 月媒体报道其官网、App 与办公地点均已无法追寻。",
+      "died": "2019-12",
+      "epitaph": "它教会全中国人骑车，也教会全中国人：押金不是存款，是赌注。",
+      "id": "ofo",
+      "name": "ofo小黄车",
+      "name_en": "ofo",
+      "notable": [
+        "2014 年 6 月由北大同学创立，是无桩共享单车的开创者",
+        "2018 年 12 月线上退押金排队人数过千万"
+      ],
+      "sources": [
+        "https://zh.wikipedia.org/wiki/Ofo%E5%B0%8F%E9%BB%84%E8%BD%A6",
+        "https://www.failurepedia.com/cases/ofo/"
+      ],
+      "zone": "自杀",
+      "tier": "衣冠冢",
+      "timeline": [
+        {
+          "date": "2014-06",
+          "label": "出生",
+          "text": "由北大同学创立，是无桩共享单车的开创者"
+        },
+        {
+          "date": "2018-12",
+          "label": "转折",
+          "text": "线上退押金排队人数过千万"
+        },
+        {
+          "date": "2019-12",
+          "label": "死亡",
+          "text": "约 2019 年 12 月，业务基本停摆"
+        }
+      ],
+      "relics": [
+        "无桩共享单车的开创模式",
+        "线上退押金排队人数过千万的纪录"
+      ],
+      "rival": {
+        "name": "美团单车",
+        "note": "美团单车至今仍在运营，街上还能扫到。"
+      },
+      "what_if": "如果 ofo 活到 2026，小黄车大概会换上新锁、还清押金，在某个城市的角落里重新出现，像什么都没发生过一样。",
+      "wayback": "https://web.archive.org/web/20170511140731/ofo.com"
+    },
+    {
+      "age_years": 2,
+      "born": "2016-04-22",
+      "category": "出行",
+      "cause_of_death": "被美团收购后品牌退役，2019 年 1 月 23 日宣布更名为美团单车。",
+      "company": "摩拜 / 美团",
+      "date_note": "died 取品牌更名宣布日 2019 年 1 月 23 日；摩拜 App 于 2020 年 12 月 14 日停止服务。",
+      "died": "2019-01-23",
+      "epitaph": "橙色的车还在路上跑，只是再也没有人叫它摩拜了。",
+      "id": "mobike",
+      "name": "摩拜单车",
+      "name_en": "Mobike",
+      "notable": [
+        "2016 年 4 月 22 日在上海上线，智能锁内置 GPS 与物联网芯片",
+        "2018 年 4 月 3 日被美团以 27 亿美元全资收购"
+      ],
+      "sources": [
+        "https://zh.wikipedia.org/wiki/%E7%BE%8E%E5%9B%A2%E5%8D%95%E8%BD%A6",
+        "https://news.sina.cn/j_uc.d.html?docid=hqfskcn9741294"
+      ],
+      "zone": "他杀",
+      "tier": "烈士碑",
+      "timeline": [
+        {
+          "date": "2016-04-22",
+          "label": "出生",
+          "text": "在上海上线，智能锁内置 GPS 与物联网芯片"
+        },
+        {
+          "date": "2018-04-03",
+          "label": "转折",
+          "text": "被美团以 27 亿美元全资收购"
+        },
+        {
+          "date": "2019-01-23",
+          "label": "死亡",
+          "text": "宣布更名为美团单车"
+        },
+        {
+          "date": "2020-12-14",
+          "label": "身后",
+          "text": "摩拜 App 停止服务"
+        }
+      ],
+      "relics": [
+        "橙色单车与智能锁（继续在路上跑的美团单车）",
+        "无桩共享单车的模式"
+      ],
+      "reincarnated_as": "美团单车",
+      "rival": {
+        "name": "哈啰单车",
+        "note": "哈啰单车至今仍在运营。"
+      },
+      "what_if": "如果摩拜活到 2026，橙色的车还是会跑在路上，只不过开锁的 App 早就换了名字，骑车的人也懒得再问它从前叫什么。",
+      "autopsy": {
+        "fatal_wound": "被美团收购后品牌退役，更名为美团单车。",
+        "rescue": "美团以 27 亿美元全资收购，单车继续以美团单车之名运营。",
+        "doctor": "摩拜 / 美团",
+        "verdict": "车还在路上跑，人还在扫码，只是墓碑上刻的名字，和车身上的不一样。"
+      },
+      "wayback": "https://web.archive.org/web/20170104173122/mobike.com"
+    },
+    {
+      "age_years": 16,
+      "born": "2002-09-16",
+      "category": "手机",
+      "cause_of_death": "资金链断裂、负债近 211 亿元，2018 年 12 月 10 日法院受理破产清算申请。",
+      "company": "金立通信",
+      "died": "2018-12-10",
+      "epitaph": "“金品质，立天下”——可惜品质立得住，牌桌立不住。",
+      "id": "gionee",
+      "name": "金立手机",
+      "name_en": "Gionee",
+      "notable": [
+        "2002 年 9 月创立，2016 年出货量 4000 万部，居国产第三",
+        "刘德华代言的“金品质，立天下”曾家喻户晓"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gionee",
+        "https://www.thepaper.cn/newsDetail_forward_10293751"
+      ],
+      "zone": "自杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2002-09-16",
+          "label": "出生",
+          "text": "创立"
+        },
+        {
+          "date": "2016",
+          "label": "巅峰",
+          "text": "出货量 4000 万部，居国产第三"
+        },
+        {
+          "date": "2018",
+          "label": "转折",
+          "text": "资金链断裂、负债近 211 亿元"
+        },
+        {
+          "date": "2018-12-10",
+          "label": "死亡",
+          "text": "法院受理破产清算申请"
+        }
+      ],
+      "relics": [
+        "“金品质，立天下”的广告语"
+      ],
+      "rival": {
+        "name": "小米",
+        "note": "小米至今仍在运营，仍是国内主流手机品牌。"
+      },
+      "what_if": "如果金立活到 2026，金品质立天下的广告大概会换成新面孔，只不过再也没有人敢在发布会上提牌桌的事。",
+      "wayback": "https://web.archive.org/web/20150509231043/gionee.com"
+    },
+    {
+      "age_years": 5,
+      "born": "2014-05-20",
+      "category": "手机",
+      "cause_of_death": "资金断裂，团队于 2019 年初并入字节跳动，锤子时代随坚果 Pro3 发布而终结。",
+      "company": "锤子科技",
+      "date_note": "died 取坚果 Pro3 发布日 2019 年 10 月 31 日，标志锤子时代终结；坚果品牌在字节跳动旗下又短暂延续。",
+      "died": "2019-10-31",
+      "epitaph": "“天生骄傲”——它骄傲过，也为骄傲付过账，账单很长，情怀很贵。",
+      "id": "smartisan",
+      "name": "锤子手机 / 坚果手机",
+      "name_en": "Smartisan",
+      "notable": [
+        "2014 年 5 月 20 日发布首款手机 Smartisan T1，获 iF 设计金奖",
+        "六年发布 9 款手机，累计销量不足 500 万台"
+      ],
+      "sources": [
+        "https://36kr.com/p/1724611166209",
+        "https://www.jiemian.com/article/3762380.html"
+      ],
+      "zone": "自杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2014-05-20",
+          "label": "出生",
+          "text": "发布首款手机 Smartisan T1，获 iF 设计金奖"
+        },
+        {
+          "date": "2019",
+          "label": "转折",
+          "text": "团队并入字节跳动"
+        },
+        {
+          "date": "2019-10-31",
+          "label": "死亡",
+          "text": "坚果 Pro3 发布，标志锤子时代终结"
+        }
+      ],
+      "relics": [
+        "Smartisan T1 的 iF 设计金奖",
+        "锤子 OS 的大爆炸、一步等交互设计"
+      ],
+      "reincarnated_as": "坚果手机（字节跳动旗下）",
+      "rival": {
+        "name": "小米",
+        "note": "小米至今仍在运营。"
+      },
+      "what_if": "如果锤子手机活到 2026，大爆炸和一步大概会长成一套完整的效率系统，而罗永浩会在发布会上说：这次我们不骄傲了，只认真。",
+      "autopsy": {
+        "fatal_wound": "资金断裂，团队并入字节跳动，锤子时代终结。",
+        "rescue": "团队并入字节跳动，坚果品牌短暂延续。",
+        "doctor": "锤子科技",
+        "verdict": "情怀很贵，账单很长，这场手术的费用，最后是理想自己付的。"
+      },
+      "wayback": "https://web.archive.org/web/20160103101916/smartisan.com"
+    },
+    {
+      "age_years": 2,
+      "approximate": true,
+      "born": "2015-04-14",
+      "category": "手机",
+      "cause_of_death": "生态补贴硬件、每台倒贴百元，乐视资金链断裂后手机业务于 2017 年停滞离场。",
+      "company": "乐视移动",
+      "date_note": "born 取首款超级手机发布日 2015 年 4 月 14 日；died 约 2017 年 11 月（官微最后更新 2017 年 11 月 7 日，业务已停滞）。",
+      "died": "2017-11",
+      "epitaph": "它曾是最快卖出两千万台的新品牌，也是最快学会“生态化反”这个词代价的人。",
+      "id": "leeco-phone",
+      "name": "乐视手机",
+      "name_en": "LeEco Phone",
+      "notable": [
+        "2015 年 4 月 14 日发布乐 1、乐 1 Pro 与乐 Max 三款旗舰",
+        "截至 2016 年底出货约 2000 万台，创最快破千万纪录"
+      ],
+      "sources": [
+        "https://m.ithome.com/html/394500.htm",
+        "https://www.36kr.com/p/1232657535356546"
+      ],
+      "zone": "自杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2015-04-14",
+          "label": "出生",
+          "text": "发布乐 1、乐 1 Pro 与乐 Max 三款旗舰"
+        },
+        {
+          "date": "2016",
+          "label": "巅峰",
+          "text": "截至年底出货约 2000 万台，创最快破千万纪录"
+        },
+        {
+          "date": "2017-11",
+          "label": "死亡",
+          "text": "约 2017 年 11 月，乐视资金链断裂后手机业务停滞离场"
+        }
+      ],
+      "relics": [
+        "“生态化反”的商业教训"
+      ],
+      "rival": {
+        "name": "小米",
+        "note": "小米至今仍在运营。"
+      },
+      "wayback": "https://web.archive.org/web/20160103024956/le.com"
+    },
+    {
+      "age_years": 7,
+      "born": "2005-10-07",
+      "category": "工具",
+      "cause_of_death": "用户下滑、战略让位于 Google+，2013 年 7 月 1 日关闭，十万人请愿也未能挽回。",
+      "company": "Google",
+      "died": "2013-07-01",
+      "epitaph": "它教会一代人用 RSS 读世界，世界却改用了算法喂养。",
+      "id": "google-reader",
+      "name": "Google Reader",
+      "name_en": "Google Reader",
+      "notable": [
+        "2005 年 10 月 7 日上线，是最受欢迎的 RSS 阅读器",
+        "关闭消息传出 48 小时内，替代品 Feedly 新增 50 万用户"
+      ],
+      "sources": [
+        "https://en.wikipedia.org/wiki/Google_Reader",
+        "https://www.laitimes.com/zh/article/24ytv_2e9bk.html"
+      ],
+      "zone": "他杀",
+      "tier": "烈士碑",
+      "timeline": [
+        {
+          "date": "2005-10-07",
+          "label": "出生",
+          "text": "上线，是最受欢迎的 RSS 阅读器"
+        },
+        {
+          "date": "2013-03-13",
+          "label": "转折",
+          "text": "Google 宣布将于 7 月 1 日关闭，十万人请愿也未能挽回"
+        },
+        {
+          "date": "2013-03",
+          "label": "身后",
+          "text": "关闭消息传出 48 小时内，替代品 Feedly 新增 50 万用户"
+        },
+        {
+          "date": "2013-07-01",
+          "label": "死亡",
+          "text": "关闭"
+        }
+      ],
+      "last_words": "So, on July 1, 2013, we will retire Google Reader.",
+      "relics": [
+        "RSS 阅读习惯与 RSS 生态",
+        "OPML 订阅导出（Google Takeout）",
+        "Feedly 等替代品承接的用户"
+      ],
+      "rival": {
+        "name": "Feedly",
+        "note": "Feedly 至今仍在运营，是最知名的 RSS 阅读器之一。"
+      },
+      "what_if": "如果 Google Reader 活到 2026，它会是 AI 时代最硬气的 RSS 阅读器：订阅全在自己手里，算法一封邮件也别想插队。",
+      "autopsy": {
+        "fatal_wound": "用户下滑，战略让位于 Google+，2013 年关闭。",
+        "rescue": "超 10 万用户发起请愿要求保留，Google 未撤回决定。",
+        "doctor": "Google",
+        "verdict": "十万人请愿都救不回来的一条命，说明这场手术从一开始就没打算救。"
+      }
+    },
+    {
+      "age_years": 3,
+      "born": "2013-01-24",
+      "category": "视频",
+      "cause_of_death": "六秒短视频的开创者，没能赚到钱，2017 年 1 月 17 日应用变为 Vine Camera，社交功能关闭。",
+      "company": "Twitter",
+      "date_note": "died 取社交功能关闭、应用转为 Vine Camera 的 2017 年 1 月 17 日。",
+      "died": "2017-01-17",
+      "epitaph": "六秒，刚好够讲一个笑话，不够讲一个商业模式。",
+      "id": "vine",
+      "name": "Vine",
+      "name_en": "Vine",
+      "notable": [
+        "2013 年 1 月 24 日上线，六秒循环视频捧红了第一批短视频明星",
+        "它的灵魂后来活在了 TikTok 里"
+      ],
+      "sources": [
+        "https://beevi.ai/tools/social-media-graveyard",
+        "https://www.mentalfloss.com/culture/internet/defunct-social-media-platforms"
+      ],
+      "zone": "他杀",
+      "tier": "烈士碑",
+      "timeline": [
+        {
+          "date": "2013-01-24",
+          "label": "出生",
+          "text": "上线，六秒循环视频捧红了第一批短视频明星"
+        },
+        {
+          "date": "2016-10-27",
+          "label": "转折",
+          "text": "Twitter 宣布将停用 Vine 移动应用"
+        },
+        {
+          "date": "2017-01-17",
+          "label": "死亡",
+          "text": "应用变为 Vine Camera，社交功能关闭"
+        }
+      ],
+      "last_words": "Nothing is happening to the apps, website or your Vines today. We value you, your Vines, and are going to do this the right way.",
+      "relics": [
+        "六秒循环短视频的形式",
+        "第一批短视频明星"
+      ],
+      "rival": {
+        "name": "TikTok",
+        "note": "TikTok 至今仍在运营，是全球最主流的短视频平台。"
+      },
+      "what_if": "如果 Vine 活到 2026，六秒短视频会在竖屏时代里卷土重来，只不过这回人人都会拍，而它是最早学会的那一个。",
+      "wayback": "https://web.archive.org/web/20140102094103/vine.co"
+    },
+    {
+      "age_years": 13,
+      "born": "2002-10",
+      "category": "工具",
+      "cause_of_death": "桌面相册管理被智能手机与云相册取代，2016 年 5 月 1 日退役，用户迁往 Google 相册。",
+      "company": "Google",
+      "date_note": "born 仅知 2002 年 10 月推出；died 取退役日 2016 年 5 月 1 日。",
+      "died": "2016-05-01",
+      "epitaph": "它把数码相机时代的照片整理得整整齐齐，然后把位置让给了云。",
+      "id": "picasa",
+      "name": "Picasa",
+      "name_en": "Picasa",
+      "notable": [
+        "2002 年推出，2004 年被 Google 收购",
+        "桌面版曾是无数家庭整理照片的第一选择"
+      ],
+      "sources": [
+        "https://www.historyoasis.com/post/google-products",
+        "https://www.technobugg.com/heres-the-list-of-dead-google-products/"
+      ],
+      "zone": "寿终正寝",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2002-10",
+          "label": "出生",
+          "text": "推出，桌面相册管理软件"
+        },
+        {
+          "date": "2004",
+          "label": "转折",
+          "text": "被 Google 收购"
+        },
+        {
+          "date": "2016-05-01",
+          "label": "死亡",
+          "text": "退役，用户迁往 Google 相册"
+        }
+      ],
+      "relics": [
+        "迁往 Google 相册的用户与照片库",
+        "桌面相册管理的使用习惯"
+      ],
+      "reincarnated_as": "Google 相册",
+      "rival": {
+        "name": "Google 相册",
+        "note": "Google 相册至今仍在运营。"
+      },
+      "autopsy": {
+        "fatal_wound": "桌面相册管理被智能手机与云相册取代。",
+        "rescue": "用户与照片库迁往 Google 相册。",
+        "doctor": "Google",
+        "verdict": "它整理了一辈子别人的照片，最后一张，是自己的遗照。"
+      },
+      "wayback": "https://web.archive.org/web/20120101094219/picasa.google.com"
+    },
+    {
+      "age_years": 4,
+      "born": "2014-10-22",
+      "category": "工具",
+      "cause_of_death": "比 Gmail 更聪明的邮箱实验完成使命，功能并入 Gmail，2019 年 4 月 2 日关闭。",
+      "company": "Google",
+      "died": "2019-04-02",
+      "epitaph": "它把邮件整理成了待办清单，然后发现，人最不想整理的就是邮件。",
+      "id": "inbox",
+      "name": "Inbox by Gmail",
+      "name_en": "Inbox by Gmail",
+      "notable": [
+        "2014 年 10 月以邀请制上线，主打智能分类与一键待办",
+        "关闭当天与 Google+ 同日停运"
+      ],
+      "sources": [
+        "https://www.historyoasis.com/post/google-products",
+        "https://indianexpress.com/article/technology/tech-news-technology/google-stadia-google-plus-and-other-products-that-google-killed-over-the-years-8182396/lite/"
+      ],
+      "zone": "寿终正寝",
+      "tier": "普通碑",
+      "zone_note": "判寿终正寝：实验完成使命，功能并入 Gmail；也可算被 Google 亲手终结。",
+      "timeline": [
+        {
+          "date": "2014-10-22",
+          "label": "出生",
+          "text": "以邀请制上线，主打智能分类与一键待办"
+        },
+        {
+          "date": "2018-09-12",
+          "label": "转折",
+          "text": "Google 宣布将于 2019 年 3 月底结束对 Inbox 的支持，功能并入 Gmail"
+        },
+        {
+          "date": "2019-04-02",
+          "label": "死亡",
+          "text": "关闭，与 Google+ 同日停运"
+        }
+      ],
+      "relics": [
+        "邮件稍后处理（Snooze）与智能分类功能（并入 Gmail）",
+        "Smart Reply 智能回复（并入 Gmail）"
+      ],
+      "reincarnated_as": "Gmail（功能并入）",
+      "rival": {
+        "name": "Gmail",
+        "note": "Gmail 至今仍在运营。"
+      },
+      "autopsy": {
+        "fatal_wound": "实验完成使命，功能并入 Gmail 后关闭。",
+        "rescue": "核心功能并入 Gmail，邮件稍后处理与智能分类得以保留。",
+        "doctor": "Google",
+        "verdict": "死得最体面的几种死法之一：不是被埋，是被吸收。"
+      },
+      "wayback": "https://web.archive.org/web/20160111002925/google.com/inbox"
+    },
+    {
+      "age_years": 2,
+      "approximate": true,
+      "born": "2009-05-27",
+      "category": "工具",
+      "cause_of_death": "实时协同的超前实验让人看不懂，Google 于 2010 年停更，2012 年 4 月 30 日关闭服务。",
+      "company": "Google",
+      "date_note": "born 取 2009 年 5 月 27 日 I/O 发布日；died 约 2012 年 4 月 30 日服务关闭。",
+      "died": "2012-04-30",
+      "epitaph": "它让对方看见你正在打字，却没让人明白：这到底是邮件，还是聊天？",
+      "id": "google-wave",
+      "name": "Google Wave",
+      "name_en": "Google Wave",
+      "notable": [
+        "2009 年 I/O 大会演示 80 分钟获全场起立鼓掌",
+        "它的实时协同思想后来活在 Slack、Discord 与在线文档里"
+      ],
+      "sources": [
+        "https://www.historyoasis.com/post/google-products",
+        "https://www.technobugg.com/heres-the-list-of-dead-google-products/"
+      ],
+      "zone": "自杀",
+      "tier": "普通碑",
+      "timeline": [
+        {
+          "date": "2009-05-27",
+          "label": "出生",
+          "text": "在 I/O 大会发布，演示 80 分钟获全场起立鼓掌"
+        },
+        {
+          "date": "2010",
+          "label": "转折",
+          "text": "Google 停更"
+        },
+        {
+          "date": "2012-04-30",
+          "label": "死亡",
+          "text": "关闭服务"
+        }
+      ],
+      "relics": [
+        "实时协同编辑的思想（活在 Slack、Discord 与在线文档里）"
+      ],
+      "rival": {
+        "name": "Slack",
+        "note": "Slack 至今仍在运营。"
+      },
+      "wayback": "https://web.archive.org/web/20090604095010/wave.google.com"
+    },
+    {
+      "age_years": 4,
+      "approximate": true,
+      "born": "2017-01",
+      "category": "工具",
+      "cause_of_death": "字节跳动的知识付费实验遇冷，2021 年 1 月 20 日停止运营。",
+      "company": "字节跳动",
+      "date_note": "born 约 2017 年（知识付费风口期上线，具体月份未见可靠公开记录）；died 取停止运营日 2021 年 1 月 20 日。",
+      "died": "2021-01-20",
+      "epitaph": "它想让人为知识付费，知识却先免费去了抖音。",
+      "id": "haoxuexi",
+      "name": "好好学习",
+      "name_en": "Haoxuexi",
+      "notable": [
+        "与悟空问答同在 2021 年 1 月宣布停运，是字节知识产品的同期弃子",
+        "停运公告称“因业务调整”"
+      ],
+      "sources": [
+        "https://m.ithome.com/html/530392.htm",
+        "https://www.jiemian.com/article/5582066.html"
+      ],
+      "zone": "他杀",
+      "tier": "衣冠冢",
+      "timeline": [
+        {
+          "date": "2017-01",
+          "label": "出生",
+          "text": "约 2017 年上线，知识付费风口期的实验"
+        },
+        {
+          "date": "2021-01",
+          "label": "转折",
+          "text": "与悟空问答同在 2021 年 1 月宣布停运"
+        },
+        {
+          "date": "2021-01-20",
+          "label": "死亡",
+          "text": "停止运营"
+        }
+      ],
+      "rival": {
+        "name": "得到",
+        "note": "得到 App 至今仍在运营。"
+      },
+      "wayback": "https://web.archive.org/web/20180307190101/haoxuexi.com"
+    }
+  ],
+  "note": "所有生卒日期均已对照维基百科、官方公告或新闻报道核实；标 approximate 的日期为约数（仅知年份或月份，或以最具代表性的公开日期为准），详见各条目的 date_note。“died”取服务停止、品牌退役或公司破产清算中最具代表性的公开日期。时间线只写可核实的事实，遗言只收真实公告原话，未核实的一律留空；墓区、碑级为编辑判断，拿不准的见各条目的 zone_note。",
+  "project": "赛博墓场",
+  "project_en": "Internet Graveyard",
+  "updated": "2026-11-29",
+  "version": "1.2.0"
+}
