@@ -272,8 +272,13 @@ class TestHtmlExport(unittest.TestCase):
                 self.assertIn(grave["name"], text, "HTML 缺了 " + grave["name"])
             for needle in ('class="seal"', 'class="grave"', "epitaph",
                            "filter-btn", 'id="search"', "today-banner", "data-zone",
-                           'id="register"', 'id="empty"'):
+                           'id="register"', 'id="empty"',
+                           'id="sky"', 'class="stone"', 'id="sheet"',
+                           'class="zone-plot"', 'id="keeper-line"',
+                           'class="moon"', 'id="sheet-body"'):
                 self.assertIn(needle, text, "HTML 缺动效/交互标记：" + needle)
+            self.assertEqual(text.count('class="grave"'), 36, "HTML 应正好有 36 座墓")
+            self.assertEqual(text.count('class="zone-plot"'), 4, "HTML 应有 4 个墓区山丘")
             urls = set(re.findall(r"https?://[^\s\"'<>]+", text))
             self.assertTrue(urls, "HTML 应至少包含时光机链接")
             for url in urls:
