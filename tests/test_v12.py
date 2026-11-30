@@ -270,8 +270,9 @@ class TestHtmlExport(unittest.TestCase):
             graves = json.loads(DATA_PATH.read_text(encoding="utf-8"))["graves"]
             for grave in graves:
                 self.assertIn(grave["name"], text, "HTML 缺了 " + grave["name"])
-            for needle in ('id="fireflies"', "firefly", "flicker", "reveal",
-                           "filter-btn", 'id="search"', "today-banner", "data-zone"):
+            for needle in ('class="seal"', 'class="grave"', "epitaph",
+                           "filter-btn", 'id="search"', "today-banner", "data-zone",
+                           'id="register"', 'id="empty"'):
                 self.assertIn(needle, text, "HTML 缺动效/交互标记：" + needle)
             urls = set(re.findall(r"https?://[^\s\"'<>]+", text))
             self.assertTrue(urls, "HTML 应至少包含时光机链接")
