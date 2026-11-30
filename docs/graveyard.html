@@ -7,81 +7,170 @@
 <style>
 * { box-sizing: border-box; }
 :root {
-  --paper: #F3EDE0;
-  --ink: #221E19;
-  --seal: #A63A28;
-  --amber: #A97B1F;
-  --stone: #6E675C;
-  --hairline: #D9CFBB;
+  --night-0: #05070F;
+  --paper: #EFE7D3;
+  --paper-dim: #C9C2AE;
+  --muted: #8E96AB;
+  --amber: #E8B34B;
+  --candle: #FFC978;
+  --seal: #D05545;
   --serif: "Songti SC", "Noto Serif CJK SC", "STSong", serif;
   --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.7; }
-:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
-.masthead { max-width: 880px; margin: 0 auto; padding: 56px 24px 0; }
-.masthead-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; border-top: 3px solid var(--ink); padding-top: 22px; }
-.masthead h1 { font-family: var(--serif); font-size: 3rem; line-height: 1.15; margin: 0; letter-spacing: .06em; font-weight: 700; }
-.masthead .sub { font-family: var(--serif); font-size: 1.05rem; color: var(--stone); margin: 12px 0 0; }
-.seal { flex: none; width: 84px; height: 84px; border: 3px solid var(--seal); border-radius: 6px; color: var(--seal); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 3rem; font-weight: 700; transform: rotate(-4deg); margin-top: 4px; animation: stamp .5s ease-out both; }
-@keyframes stamp { from { opacity: 0; transform: rotate(-4deg) scale(1.14); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
-.notice { max-width: 880px; margin: 30px auto 0; padding: 0 24px; }
-.today-banner { border-left: 3px solid var(--seal); padding: 2px 0 2px 14px; font-family: var(--serif); font-size: 1.05rem; margin: 0; }
-.today-banner.anniversary { border-left-color: var(--amber); }
-.stats { max-width: 880px; margin: 12px auto 0; padding: 0 24px; color: var(--stone); font-size: .95rem; }
-.controls { max-width: 880px; margin: 26px auto 0; padding: 0 24px 18px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; border-bottom: 1px solid var(--hairline); }
-.search-wrap { flex: 1 1 260px; }
-.search-wrap label { display: block; font-size: .85rem; color: var(--stone); margin-bottom: 2px; }
-#search { width: 100%; border: none; border-bottom: 1px solid var(--ink); background: transparent; color: var(--ink); font-family: var(--serif); font-size: 1.1rem; padding: 6px 2px; outline: none; border-radius: 0; }
-#search:focus { border-bottom-color: var(--seal); }
-#search::placeholder { color: #A39A89; }
-.filters { display: flex; gap: 20px; flex-wrap: wrap; padding-bottom: 8px; }
-.filter-btn { background: none; border: none; padding: 0 0 2px; font-family: var(--serif); font-size: 1.05rem; color: var(--stone); cursor: pointer; border-bottom: 2px solid transparent; }
-.filter-btn:hover { color: var(--ink); }
-.filter-btn.active { color: var(--seal); border-bottom-color: var(--seal); }
-#register { max-width: 880px; margin: 0 auto; padding: 0 24px 40px; }
-.grave { display: grid; grid-template-columns: 230px 1fr; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid var(--hairline); transition: opacity .25s ease; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--night-0); color: var(--paper); font-family: var(--sans); line-height: 1.7; overflow-x: hidden; }
+button { font-family: inherit; }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- 天空层：渐变夜空 + 星空画布 + 月亮 + 暗角 ---------- */
+.backdrop { position: fixed; inset: 0; z-index: 0; background: linear-gradient(180deg, #0A1030 0%, #0C1434 30%, #0E1B30 52%, #0C241A 76%, #081A10 100%); pointer-events: none; }
+#sky { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.moon { position: fixed; top: 54px; right: 6%; width: 96px; height: 96px; z-index: 1; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #FFFBEF 0%, #F6EED6 42%, #E4D6B0 68%, #CDBD93 100%); box-shadow: 0 0 24px 6px rgba(246, 238, 214, .28), 0 0 90px 30px rgba(190, 200, 255, .14); pointer-events: none; }
+.moon::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 62% 58%, rgba(160, 145, 105, .5) 0 9%, transparent 10%), radial-gradient(circle at 30% 62%, rgba(160, 145, 105, .45) 0 7%, transparent 8%), radial-gradient(circle at 55% 28%, rgba(160, 145, 105, .4) 0 5%, transparent 6%); }
+.moon::after { content: ""; position: absolute; inset: -70px; border-radius: 50%; background: radial-gradient(circle, rgba(246, 238, 214, .12) 0%, transparent 62%); }
+.vignette { position: fixed; inset: 0; z-index: 3; pointer-events: none; background: radial-gradient(120% 90% at 50% 42%, transparent 55%, rgba(2, 4, 10, .55) 100%); }
+header.masthead, .notice, .stats, .controls, #register, #empty, footer { position: relative; z-index: 4; }
+
+/* ---------- 园门：标题、印章、守墓人 ---------- */
+.masthead { max-width: 960px; margin: 0 auto; padding: 84px 20px 0; text-align: center; }
+.masthead-top { display: flex; justify-content: center; align-items: flex-start; gap: 28px; }
+.masthead h1 { font-family: var(--serif); font-size: 3.4rem; line-height: 1.15; margin: 0; letter-spacing: .14em; font-weight: 700; color: #F6EFDB; text-shadow: 0 0 32px rgba(246, 238, 214, .35), 0 2px 0 rgba(0, 0, 0, .45); }
+.masthead .sub { font-family: var(--serif); font-size: 1.08rem; color: var(--paper-dim); margin: 14px 0 0; }
+.keeper { font-family: var(--serif); font-size: .98rem; color: var(--amber); margin: 10px 0 0; }
+.keeper::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--candle); box-shadow: 0 0 10px 2px rgba(255, 201, 120, .85); margin-right: 9px; vertical-align: 1px; animation: flicker 2.4s ease-in-out infinite; }
+.seal { flex: none; width: 76px; height: 76px; border: 3px solid var(--seal); border-radius: 6px; color: var(--seal); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 2.6rem; font-weight: 700; transform: rotate(-4deg); margin-top: 6px; animation: stamp .6s ease-out both; box-shadow: 0 0 26px rgba(208, 85, 69, .28); }
+@keyframes stamp { from { opacity: 0; transform: rotate(-4deg) scale(1.18); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 45% { opacity: .5; } 60% { opacity: .92; } 75% { opacity: .62; } }
+
+/* ---------- 今日忌日讣告条 + 统计 ---------- */
+.notice { max-width: 720px; margin: 30px auto 0; padding: 0 20px; }
+.today-banner { border: 1px solid rgba(232, 179, 75, .42); background: rgba(232, 179, 75, .08); border-radius: 12px; padding: 11px 18px; font-family: var(--serif); font-size: 1.06rem; margin: 0; text-align: center; box-shadow: inset 0 0 26px rgba(232, 179, 75, .1), 0 0 30px rgba(232, 179, 75, .08); }
+.today-banner.anniversary { border-color: rgba(232, 179, 75, .65); background: rgba(232, 179, 75, .13); box-shadow: inset 0 0 30px rgba(232, 179, 75, .16), 0 0 40px rgba(232, 179, 75, .16); }
+.stats { max-width: 720px; margin: 14px auto 0; padding: 0 20px; color: var(--muted); font-size: .92rem; text-align: center; }
+
+/* ---------- 控制条：搜索 + 墓区筛选（吸顶毛玻璃） ---------- */
+.controls { position: sticky; top: 0; z-index: 20; background: rgba(5, 7, 15, .78); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, .09); margin-top: 26px; padding: 12px 20px; }
+.controls-inner { max-width: 1080px; margin: 0 auto; display: flex; gap: 10px 20px; flex-wrap: wrap; align-items: center; justify-content: center; }
+.search-wrap { position: relative; flex: 1 1 260px; max-width: 400px; }
+.search-wrap::before { content: ""; position: absolute; left: 16px; top: 50%; width: 11px; height: 11px; border: 2px solid var(--muted); border-radius: 50%; transform: translateY(-70%); pointer-events: none; }
+.search-wrap::after { content: ""; position: absolute; left: 26px; top: 50%; width: 2px; height: 8px; background: var(--muted); transform: translateY(-10%) rotate(-45deg); pointer-events: none; }
+#search { width: 100%; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; color: var(--paper); font-family: var(--serif); font-size: 1rem; padding: 10px 18px 10px 40px; outline: none; }
+#search:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(232, 179, 75, .22); }
+#search::placeholder { color: #7C8296; }
+.filters { display: flex; gap: 4px; flex-wrap: wrap; }
+.filter-btn { background: transparent; border: 1px solid transparent; border-radius: 999px; padding: 8px 14px; font-family: var(--serif); font-size: 1rem; color: var(--muted); cursor: pointer; }
+.filter-btn .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--zc, var(--amber)); margin-right: 7px; vertical-align: 1px; box-shadow: 0 0 8px var(--zc, var(--amber)); }
+.filter-btn:hover { color: var(--paper); }
+.filter-btn.active { color: #0A0E1C; background: var(--amber); font-weight: 700; }
+.filter-btn.active .dot { background: #0A0E1C; box-shadow: none; }
+#result-count { color: var(--muted); font-size: .9rem; min-width: 0; }
+
+/* ---------- 墓区山丘 ---------- */
+#register { max-width: 1080px; margin: 0 auto; padding: 8px 20px 30px; }
+.zone-plot { margin: 46px 0; border-radius: 26px; background: linear-gradient(180deg, rgba(23, 61, 38, .88), rgba(10, 31, 20, .94)); border: 1px solid rgba(255, 255, 255, .07); box-shadow: 0 24px 60px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .08); overflow: hidden; position: relative; scroll-margin-top: 96px; transition: opacity .3s ease, filter .3s ease; }
+.zone-plot::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 130px; background: radial-gradient(60% 100% at 50% 0%, rgba(190, 220, 255, .1), transparent 70%); pointer-events: none; }
+.zone-plot::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: repeating-linear-gradient(90deg, transparent 0 14px, rgba(46, 110, 66, .55) 14px 15px, transparent 15px 27px); -webkit-mask-image: linear-gradient(180deg, transparent, #000); mask-image: linear-gradient(180deg, transparent, #000); pointer-events: none; }
+.zone-plot.hide { display: none; }
+.zone-head { padding: 26px 26px 0; display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; position: relative; }
+.zone-head h2 { font-family: var(--serif); font-size: 1.7rem; margin: 0; color: var(--zc); text-shadow: 0 0 20px var(--zc); }
+.zone-count { color: var(--muted); font-size: .95rem; }
+.zone-flavor { font-family: var(--serif); color: var(--paper-dim); margin: 8px 26px 0; font-size: 1rem; position: relative; }
+.stones { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 22px 14px; padding: 24px 22px 32px; perspective: 1100px; position: relative; }
+
+/* ---------- 墓碑 ---------- */
+.grave { margin: 0; opacity: 0; transform: translateY(26px) rotate(var(--tilt, 0deg)) translateZ(var(--z, 0px)); transition: opacity .6s ease, transform .6s ease; transition-delay: var(--d, 0ms); }
+.grave.in { opacity: 1; transform: translateY(0) rotate(var(--tilt, 0deg)) translateZ(var(--z, 0px)); }
 .grave.hide { display: none; }
-.grave.fading { opacity: 0; }
-.grave h2 { font-family: var(--serif); font-size: 1.6rem; line-height: 1.3; margin: 0 0 4px; font-weight: 700; }
-.grave h2 .mark { display: inline-block; width: 10px; height: 10px; margin-right: 9px; vertical-align: 2px; }
-.grave h2 .mark.martyr { background: var(--seal); }
-.grave h2 .mark.cenotaph { border: 1.5px solid var(--seal); background: transparent; }
-.grave .en { color: var(--stone); font-size: .85rem; margin: 0 0 6px; }
-.grave .dates { font-family: var(--serif); font-size: .98rem; margin: 0 0 6px; }
-.grave .tags { font-size: .85rem; color: var(--stone); margin: 0; }
-.grave .epitaph { font-family: var(--serif); font-size: 1.25rem; line-height: 1.7; margin: 2px 0 10px; }
-.grave .cause { margin: 0 0 8px; font-size: .98rem; }
-.grave .rival { margin: 0 0 8px; font-size: .98rem; }
-.grave .lbl { color: var(--seal); font-family: var(--serif); }
-.grave .wayback { margin: 0; }
-.grave .wayback a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-size: .92rem; }
-.grave .wayback a:hover { color: var(--seal); }
-.grave details { margin-top: 12px; font-size: .95rem; }
-.grave summary { cursor: pointer; font-family: var(--serif); color: var(--seal); }
-.grave details ul { margin: 8px 0; padding-left: 20px; }
-.grave details p { margin: 8px 0; }
-#empty { display: none; max-width: 880px; margin: 0 auto; padding: 44px 24px; font-family: var(--serif); font-size: 1.1rem; color: var(--stone); }
+.grave.dim { opacity: .2; filter: grayscale(.7) blur(.4px); }
+.stone { -webkit-appearance: none; appearance: none; position: relative; width: 100%; min-height: 138px; border: 1px solid rgba(0, 0, 0, .35); border-radius: 46% 46% 8px 8px / 30% 30% 8px 8px; background: linear-gradient(180deg, #D8D2BE, #A9A28C 70%, #7E7767); color: #2A2418; padding: 20px 8px 12px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; cursor: pointer; box-shadow: 0 10px 22px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .5); transition: transform .35s ease, box-shadow .35s ease, filter .35s ease; }
+.stone::after { content: ""; position: absolute; left: 12%; right: 12%; bottom: -9px; height: 10px; background: radial-gradient(50% 100% at 50% 0, rgba(0, 0, 0, .55), transparent 70%); pointer-events: none; }
+.stone:hover, .stone:focus-visible { transform: translateY(-10px) scale(1.05); box-shadow: 0 22px 34px rgba(0, 0, 0, .65), 0 0 34px rgba(255, 201, 120, .45), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.stone.open { outline: 2px solid var(--amber); outline-offset: 2px; box-shadow: 0 0 0 3px rgba(232, 179, 75, .45), 0 0 42px rgba(255, 201, 120, .55), inset 0 1px 0 rgba(255, 255, 255, .6); }
+.stone.martyr { min-height: 164px; background: linear-gradient(180deg, #E9E2CC, #B8AF94 68%, #8A8271); box-shadow: 0 14px 30px rgba(0, 0, 0, .6), 0 0 0 1px rgba(232, 179, 75, .35), 0 0 26px rgba(232, 179, 75, .22), inset 0 1px 0 rgba(255, 255, 255, .55); }
+.stone.cenotaph { border-style: dashed; opacity: .94; }
+.stone .mark { display: block; width: 10px; height: 10px; margin: 0 auto 7px; }
+.stone .mark.martyr { border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px 3px rgba(232, 179, 75, .85); animation: flicker 2.2s ease-in-out infinite; }
+.stone .mark.cenotaph { border: 1.5px solid var(--amber); background: transparent; }
+.stone .s-name { font-family: var(--serif); font-size: 1.12rem; font-weight: 700; line-height: 1.35; display: block; }
+.stone .s-years { font-size: .8rem; color: #5C5546; display: block; margin-top: 4px; }
+.grave.hit .stone { box-shadow: 0 0 0 2px var(--amber), 0 0 28px rgba(255, 201, 120, .55), 0 10px 22px rgba(0, 0, 0, .55); }
+.grave-detail { display: none; }
+
+#empty { display: none; max-width: 720px; margin: 0 auto; padding: 60px 20px; font-family: var(--serif); font-size: 1.15rem; color: var(--muted); text-align: center; }
 #empty.show { display: block; }
-footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(--stone); font-size: .85rem; border-top: 3px solid var(--ink); }
+footer { max-width: 1080px; margin: 0 auto; padding: 20px 20px 56px; color: var(--muted); font-size: .85rem; text-align: center; border-top: 1px solid rgba(255, 255, 255, .08); }
+
+/* ---------- 详情卷轴（点碑开卷） ---------- */
+#sheet-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(2, 4, 10, .62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+#sheet-backdrop[hidden], #sheet[hidden] { display: none; }
+#sheet { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; pointer-events: none; }
+.sheet-card { pointer-events: auto; position: relative; width: min(680px, 100%); max-height: 86vh; overflow-y: auto; background: linear-gradient(180deg, #1A2138, #0D1322 70%); border: 1px solid rgba(255, 255, 255, .12); border-bottom: none; border-radius: 22px 22px 0 0; padding: 28px 26px 20px; box-shadow: 0 -18px 60px rgba(0, 0, 0, .6), 0 0 0 1px rgba(232, 179, 75, .15); animation: sheetUp .38s cubic-bezier(.2, .9, .25, 1) both; }
+@keyframes sheetUp { from { opacity: 0; transform: translateY(44px); } to { opacity: 1; transform: translateY(0); } }
+#sheet-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--paper); border: 1px solid rgba(255, 255, 255, .2); font-size: 1.3rem; line-height: 1; cursor: pointer; z-index: 2; }
+#sheet-close:hover { border-color: var(--amber); color: var(--candle); }
+#sheet-body h2 { font-family: var(--serif); font-size: 1.9rem; line-height: 1.3; margin: 0 0 2px; padding-right: 44px; }
+#sheet-body h2 .mark { display: inline-block; width: 10px; height: 10px; margin-right: 9px; vertical-align: 2px; }
+#sheet-body h2 .mark.martyr { background: var(--amber); box-shadow: 0 0 10px 2px rgba(232, 179, 75, .8); }
+#sheet-body h2 .mark.cenotaph { border: 1.5px solid var(--amber); background: transparent; }
+#sheet-body .en { color: var(--muted); font-size: .88rem; margin: 0 0 6px; }
+#sheet-body .dates { font-family: var(--serif); font-size: 1rem; margin: 0 0 6px; color: var(--paper-dim); }
+#sheet-body .tags { font-size: .86rem; color: var(--muted); margin: 0; }
+#sheet-body .epitaph { font-family: var(--serif); font-size: 1.35rem; line-height: 1.8; margin: 18px 0 12px; padding-left: 14px; border-left: 3px solid var(--amber); color: #F4EDD8; text-shadow: 0 0 24px rgba(255, 201, 120, .25); }
+#sheet-body .cause, #sheet-body .rival { margin: 0 0 8px; font-size: .98rem; }
+#sheet-body .lbl { color: var(--amber); font-family: var(--serif); }
+#sheet-body .wayback { margin: 0 0 4px; }
+#sheet-body .wayback a { color: var(--paper); text-decoration: underline; text-underline-offset: 3px; font-size: .92rem; }
+#sheet-body .wayback a:hover { color: var(--candle); }
+#sheet-body details { margin-top: 12px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .08); border-radius: 10px; padding: 10px 14px; font-size: .95rem; }
+#sheet-body summary { cursor: pointer; font-family: var(--serif); color: var(--amber); }
+#sheet-body details ul { margin: 8px 0; padding-left: 20px; }
+#sheet-body details p { margin: 8px 0; }
+.sheet-foot { display: flex; gap: 10px; justify-content: space-between; align-items: center; margin-top: 22px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .1); }
+.sheet-foot button { position: relative; background: rgba(255, 255, 255, .07); color: var(--paper); border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; padding: 9px 16px; font-size: .95rem; cursor: pointer; }
+.sheet-foot button:hover { border-color: var(--amber); color: var(--candle); }
+#incense-btn .flame-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--candle); box-shadow: 0 0 10px 2px rgba(255, 201, 120, .9); margin-right: 7px; vertical-align: 1px; animation: flicker 2s ease-in-out infinite; }
+.incense-pop { position: absolute; left: 50%; top: -8px; transform: translateX(-50%); color: var(--candle); font-size: .85rem; white-space: nowrap; pointer-events: none; animation: floatUp 1.25s ease-out forwards; text-shadow: 0 0 12px rgba(255, 201, 120, .8); }
+@keyframes floatUp { 0% { opacity: 0; transform: translate(-50%, 6px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -42px); } }
+
+@media (min-width: 720px) {
+  #sheet { top: 0; bottom: 0; align-items: center; padding: 24px; }
+  .sheet-card { border-bottom: 1px solid rgba(255, 255, 255, .12); border-radius: 20px; max-height: 84vh; }
+}
 @media (max-width: 640px) {
-  .masthead { padding-top: 36px; }
-  .masthead h1 { font-size: 2.2rem; }
-  .seal { width: 64px; height: 64px; font-size: 2.2rem; border-width: 2px; }
-  .grave { grid-template-columns: 1fr; gap: 2px; padding: 22px 0; }
-  .grave .epitaph { font-size: 1.15rem; }
+  .masthead { padding-top: 64px; }
+  .masthead h1 { font-size: 2.3rem; }
+  .masthead-top { gap: 16px; }
+  .seal { width: 60px; height: 60px; font-size: 2rem; border-width: 2px; }
+  .moon { width: 62px; height: 62px; top: 40px; right: 5%; }
+  .stones { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 16px 10px; padding: 20px 14px 28px; }
+  .stone { min-height: 122px; }
+  .stone.martyr { min-height: 146px; }
+  .zone-head { padding: 22px 18px 0; }
+  .zone-head h2 { font-size: 1.4rem; }
+  .zone-flavor { margin: 6px 18px 0; }
+  .controls { padding: 10px 12px; }
+  #sheet-body h2 { font-size: 1.6rem; }
+  #sheet-body .epitaph { font-size: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .seal { animation: none; }
-  .grave { transition: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .grave { opacity: 1; transform: none; }
 }
 </style>
 </head>
 <body>
+<div class="backdrop" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="moon" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
 <header class="masthead">
 <div class="masthead-top">
 <div>
 <h1>赛博墓场</h1>
 <p class="sub">这里安葬着那些曾经红极一时、如今只剩回忆的互联网产品。</p>
+<p class="keeper" id="keeper-line">守墓人老钟：今晚月色正好，慢慢逛，别急着走。</p>
 </div>
 <div class="seal" aria-hidden="true">墓</div>
 </div>
@@ -90,171 +179,25 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <p class="today-banner anniversary">今日忌日：网易博客（去世 8 周年）</p>
 </div>
 <p class="stats">共 36 座墓，其中寿终正寝5座、他杀18座、自杀12座、夭折1座。</p>
-<div class="controls">
-<div class="search-wrap"><label for="search">搜索产品名</label>
-<input id="search" type="search" placeholder="如：虾米">
+<div class="controls"><div class="controls-inner">
+<div class="search-wrap"><label class="sr-only" for="search">搜索产品名</label>
+<input id="search" type="search" placeholder="搜索产品名，如：虾米">
 </div>
-<div class="filters"><button class="filter-btn active" data-zone="全部">全部</button><button class="filter-btn" data-zone="寿终正寝">寿终正寝</button><button class="filter-btn" data-zone="他杀">他杀</button><button class="filter-btn" data-zone="自杀">自杀</button><button class="filter-btn" data-zone="夭折">夭折</button></div>
-</div>
+<div class="filters"><button class="filter-btn active" data-zone="全部">全部</button><button class="filter-btn" data-zone="寿终正寝"><span class="dot" style="--zc: #E0A83F;" aria-hidden="true"></span>寿终正寝</button><button class="filter-btn" data-zone="他杀"><span class="dot" style="--zc: #E0705F;" aria-hidden="true"></span>他杀</button><button class="filter-btn" data-zone="自杀"><span class="dot" style="--zc: #A98BE0;" aria-hidden="true"></span>自杀</button><button class="filter-btn" data-zone="夭折"><span class="dot" style="--zc: #7FB8DE;" aria-hidden="true"></span>夭折</button></div>
+<span id="result-count" role="status"></span>
+</div></div>
 <main id="register">
-<article class="grave" data-zone="自杀" data-name="Google Buzz" data-en="Google Buzz">
-<div class="grave-side">
-<h2>Google Buzz</h2>
-<p class="en">Google Buzz</p>
-<p class="dates">2010-02-09 — 2011-12-15 ｜ 享年 1 岁</p>
-<p class="tags">自杀区、普通碑、社交</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“它把你的通讯录当成了朋友圈，朋友圈没有原谅它。”</p>
-<p class="cause"><span class="lbl">死因</span>：内置于 Gmail 的社交实验，上线即泄露用户联系人隐私，引发诉讼，一年多后被关闭。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Facebook —— Facebook 至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20100212040748/google.com/buzz">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2010-02-09〔出生〕作为 Gmail 内置社交功能发布</li><li>2010-02〔转折〕上线当月即泄露用户联系人隐私，引发诉讼，Google 为此支付 850 万美元和解金</li><li>2011-12-15〔死亡〕关闭</li></ul></details>
-</div>
-</article>
-<article class="grave" data-zone="自杀" data-name="Google Wave" data-en="Google Wave">
-<div class="grave-side">
-<h2>Google Wave</h2>
-<p class="en">Google Wave</p>
-<p class="dates">2009-05-27 — 2012-04-30 ｜ 享年 2 岁</p>
-<p class="tags">自杀区、普通碑、工具</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“它让对方看见你正在打字，却没让人明白：这到底是邮件，还是聊天？”</p>
-<p class="cause"><span class="lbl">死因</span>：实时协同的超前实验让人看不懂，Google 于 2010 年停更，2012 年 4 月 30 日关闭服务。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Slack —— Slack 至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20090604095010/wave.google.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2009-05-27〔出生〕在 I/O 大会发布，演示 80 分钟获全场起立鼓掌</li><li>2010〔转折〕Google 停更</li><li>2012-04-30〔死亡〕关闭服务</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>实时协同编辑的思想（活在 Slack、Discord 与在线文档里）</li></ul></details>
-</div>
-</article>
-<article class="grave" data-zone="他杀" data-name="土豆网" data-en="Tudou">
-<div class="grave-side">
-<h2><span class="mark martyr" aria-hidden="true"></span>土豆网</h2>
-<p class="en">Tudou</p>
-<p class="dates">2005-04-15 — 2012-08-23 ｜ 享年 7 岁</p>
-<p class="tags">他杀区、烈士碑、视频</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">““每个人都是生活的导演”——导演退休了，片场还留给别人。”</p>
-<p class="cause"><span class="lbl">死因</span>：与老对手优酷合并，2012 年 8 月 23 日合并正式完成，独立土豆就此终结。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 优酷 —— 优酷至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20100106083810/tudou.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2005-04-15〔出生〕上线，中国第一家视频网站，比 YouTube 还早几个月</li><li>2011-08-17〔巅峰〕在纳斯达克上市</li><li>2012-03-12〔转折〕宣布与优酷以 100% 换股方式合并</li><li>2012-08-23〔死亡〕合并正式完成，独立土豆就此终结</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>“每个人都是生活的导演”这句口号</li></ul></details>
-<details><summary>前世今生</summary><p>土豆网 → 优酷（优酷土豆集团）</p></details>
-<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果土豆网活到 2026，每个人都是生活的导演这句口号，会被短视频时代重新捡起来，只不过导演们如今都用手机拍。</p></details>
-</div>
-</article>
-<article class="grave" data-zone="他杀" data-name="PPS影音" data-en="PPS / PPStream">
-<div class="grave-side">
-<h2>PPS影音</h2>
-<p class="en">PPS / PPStream</p>
-<p class="dates">2005-06 — 2013-05-07 ｜ 享年 7 岁</p>
-<p class="tags">他杀区、普通碑、视频</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“它用 P2P 让全中国流畅地看完了剧，自己却卡在了资本的进度条上。”</p>
-<p class="cause"><span class="lbl">死因</span>：2013 年 5 月 7 日百度以 3.7 亿美元收购其视频业务，并入爱奇艺，独立品牌落幕。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 爱奇艺 —— 爱奇艺至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20100115023011/pps.tv">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2005-06〔出生〕推出，P2P 网络电视的代表</li><li>2006-01〔巅峰〕正式创办</li><li>2013-05-07〔转折〕百度宣布以 3.7 亿美元收购其视频业务，并入爱奇艺</li><li>2013-05-07〔死亡〕独立品牌落幕</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>与爱奇艺合并后形成的当时中国最大网络视频平台</li></ul></details>
-<details><summary>前世今生</summary><p>PPS影音 → 爱奇艺</p></details>
-<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果 PPS 活到 2026，P2P 追剧的流畅感会在高清时代里显得平平无奇，但它仍会记得自己当年是怎么让全中国看完剧的。</p></details>
-</div>
-</article>
-<article class="grave" data-zone="他杀" data-name="Google Reader" data-en="Google Reader">
-<div class="grave-side">
-<h2><span class="mark martyr" aria-hidden="true"></span>Google Reader</h2>
-<p class="en">Google Reader</p>
-<p class="dates">2005-10-07 — 2013-07-01 ｜ 享年 7 岁</p>
-<p class="tags">他杀区、烈士碑、工具</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“它教会一代人用 RSS 读世界，世界却改用了算法喂养。”</p>
-<p class="cause"><span class="lbl">死因</span>：用户下滑、战略让位于 Google+，2013 年 7 月 1 日关闭，十万人请愿也未能挽回。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Feedly —— Feedly 至今仍在运营，是最知名的 RSS 阅读器之一。</p>
-<details><summary>生平时间线</summary><ul><li>2005-10-07〔出生〕上线，是最受欢迎的 RSS 阅读器</li><li>2013-03-13〔转折〕Google 宣布将于 7 月 1 日关闭，十万人请愿也未能挽回</li><li>2013-03〔身后〕关闭消息传出 48 小时内，替代品 Feedly 新增 50 万用户</li><li>2013-07-01〔死亡〕关闭</li></ul></details>
-<details><summary>遗言</summary><p>So, on July 1, 2013, we will retire Google Reader.</p></details>
-<details><summary>陪葬品</summary><ul><li>RSS 阅读习惯与 RSS 生态</li><li>OPML 订阅导出（Google Takeout）</li><li>Feedly 等替代品承接的用户</li></ul></details>
-<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果 Google Reader 活到 2026，它会是 AI 时代最硬气的 RSS 阅读器：订阅全在自己手里，算法一封邮件也别想插队。</p></details>
-</div>
-</article>
-<article class="grave" data-zone="他杀" data-name="千千静听" data-en="TTPlayer / Qianqian Jingting">
-<div class="grave-side">
-<h2><span class="mark martyr" aria-hidden="true"></span>千千静听</h2>
-<p class="en">TTPlayer / Qianqian Jingting</p>
-<p class="dates">2002-07 — 2013-07-21 ｜ 享年 11 岁</p>
-<p class="tags">他杀区、烈士碑、音乐</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“PC 时代最好的播放器，最后一个版本永远停在 5.52，再也连不上网。”</p>
-<p class="cause"><span class="lbl">死因</span>：被百度收购后雪藏，2013 年 7 月 21 日更名为百度音乐，千千静听之名就此消失。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 QQ音乐 —— QQ音乐至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20080103231232/qianqian.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2002-07〔出生〕约 2002 年夏开发，最初名 MP3 随身听</li><li>2006-07-30〔转折〕被百度收购</li><li>2013-07-21〔死亡〕更名为百度音乐，千千静听之名就此消失</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>用户自制的海量播放器皮肤</li><li>歌词秀与歌词同步显示</li></ul></details>
-<details><summary>前世今生</summary><p>千千静听 → 百度音乐</p></details>
-</div>
-</article>
-<article class="grave" data-zone="他杀" data-name="雅虎中国" data-en="Yahoo China">
-<div class="grave-side">
-<h2>雅虎中国</h2>
-<p class="en">Yahoo China</p>
-<p class="dates">1999-09 — 2013-09-01 ｜ 享年 14 岁</p>
-<p class="tags">他杀区、普通碑、社交</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“它带着全世界的门户梦想而来，却在中文互联网里迷了路。”</p>
-<p class="cause"><span class="lbl">死因</span>：本地化水土不服，邮箱、资讯与社区服务于 2013 年 9 月 1 日起全部停止。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 百度 —— 百度至今仍在运营，是国内主流搜索引擎。</p>
-<p class="wayback"><a href="https://web.archive.org/web/19991012044830/cn.yahoo.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>1999-09〔出生〕雅虎中国开通</li><li>2005〔转折〕被阿里巴巴全资收购</li><li>2013-09-01〔死亡〕邮箱、资讯与社区服务全部停止</li><li>2021-11-01〔身后〕雅虎彻底停止在华服务</li></ul></details>
-</div>
-</article>
-<article class="grave" data-zone="他杀" data-name="快播" data-en="QVOD">
-<div class="grave-side">
-<h2><span class="mark martyr" aria-hidden="true"></span>快播</h2>
-<p class="en">QVOD</p>
-<p class="dates">2007-12 — 2014-04-16 ｜ 享年 6 岁</p>
-<p class="tags">他杀区、烈士碑、视频</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“技术上它确实是最快的播放器，只是快过头，忘了刹车。”</p>
-<p class="cause"><span class="lbl">死因</span>：P2P 点播失控于盗版与违规内容，2014 年 4 月 16 日官方宣布永久关闭 QVOD 服务器。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 爱奇艺 —— 爱奇艺至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20120101091319/kuaibo.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2007-12〔出生〕公司成立，凭借 QVOD 内核与边下边播，用户量一度过亿</li><li>2014-04-16〔死亡〕官方宣布永久关闭 QVOD 服务器，停止视频点播和下载</li><li>2014-05-20〔身后〕被处以 2.6 亿元罚款，公司运营彻底停摆</li></ul></details>
-<details><summary>遗言</summary><p>从此刻起，以前的‘快播模式’全面终结。</p></details>
-<details><summary>陪葬品</summary><ul><li>QVOD 内核与边下边播技术</li><li>“快播模式”这个词本身</li></ul></details>
-<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果快播活到 2026，它大概早被合规磨成了另一个样子，只剩那个边下边播的内核，还在某个开源项目里默默跑着。</p></details>
-</div>
-</article>
-<article class="grave" data-zone="他杀" data-name="Orkut" data-en="Orkut">
-<div class="grave-side">
-<h2>Orkut</h2>
-<p class="en">Orkut</p>
-<p class="dates">2004-01-24 — 2014-09-30 ｜ 享年 10 岁</p>
-<p class="tags">他杀区、普通碑、社交</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“一个以工程师名字命名的社区，最后成了巴西人写给青春的情书。”</p>
-<p class="cause"><span class="lbl">死因</span>：Google 的第一个社交网络，在美国无人问津、在巴西印度大红大紫，最终输给 Facebook，于 2014 年 9 月 30 日关闭。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Facebook —— Facebook 至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20051021222304/orkut.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2004-01-24〔出生〕上线，以创建者 Orkut Büyükkökten 的名字命名</li><li>2014-06-30〔转折〕Google 宣布将于 9 月 30 日关闭 Orkut，把精力集中到 Google+ 等产品上</li><li>2014-09-30〔死亡〕关闭</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>Google 保留的 Orkut 公开社区存档</li></ul></details>
-</div>
-</article>
-<article class="grave" data-zone="寿终正寝" data-name="MSN 中国" data-en="MSN China / Windows Live Messenger">
-<div class="grave-side">
+<section class="zone-plot" data-zone="寿终正寝" style="--zc: #E0A83F;" aria-label="寿终正寝区"><div class="zone-head"><h2>寿终正寝区</h2><span class="zone-count">共 5 座</span></div><p class="zone-flavor">寿终正寝——走完了自己的一生，体面落幕。</p><div class="stones"><article class="grave" data-zone="寿终正寝" data-id="msn-china" data-name="MSN 中国" data-en="MSN China / Windows Live Messenger" style="--tilt: -3deg; --d: 0ms; --z: 0px;">
+<button class="stone martyr" type="button" aria-label="打开MSN 中国的墓，看它的生平">
+<span class="mark martyr" aria-hidden="true"></span>
+<span class="s-name">MSN 中国</span>
+<span class="s-years">2005 — 2014</span>
+</button>
+<div class="grave-detail" hidden>
 <h2><span class="mark martyr" aria-hidden="true"></span>MSN 中国</h2>
 <p class="en">MSN China / Windows Live Messenger</p>
 <p class="dates">2005-05-26 — 2014-10-31 ｜ 享年 9 岁</p>
 <p class="tags">寿终正寝区、烈士碑、通讯</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">“抖动窗口的时代过去了，头像再也不会亮起来说“在吗”。”</p>
 <p class="cause"><span class="lbl">死因</span>：全球 MSN 让位于 Skype，中国区作为最后一块保留地，于 2014 年 10 月 31 日关闭。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 微信 —— 微信至今仍在运营。</p>
@@ -265,29 +208,17 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果 MSN 活到 2026，抖动窗口会在办公软件里复活成一种怀旧彩蛋，年轻人点一下，屏幕抖三下，老用户笑出声。</p></details>
 </div>
 </article>
-<article class="grave" data-zone="自杀" data-name="百度空间" data-en="Baidu Space">
-<div class="grave-side">
-<h2>百度空间</h2>
-<p class="en">Baidu Space</p>
-<p class="dates">2006-07-13 — 2015-05-07 ｜ 享年 8 岁</p>
-<p class="tags">自杀区、普通碑、博客</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“它曾是中文互联网最大的 SNS 之一，死于一次自以为是的改版。”</p>
-<p class="cause"><span class="lbl">死因</span>：强推轻博客改版赶走老用户，又被 QQ 空间与新浪微博夹击，2015 年 5 月 7 日内容迁往百度云后关闭。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 QQ空间 —— QQ空间至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20060707131630/hi.baidu.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2006-07-13〔出生〕上线</li><li>2009〔巅峰〕前后用户数达到巅峰</li><li>2015-04-07〔转折〕宣布关闭，4 月 21 日起停止发文</li><li>2015-05-07〔死亡〕内容迁往百度云后关闭</li></ul></details>
-</div>
-</article>
-<article class="grave" data-zone="寿终正寝" data-name="Picasa" data-en="Picasa">
-<div class="grave-side">
+<article class="grave" data-zone="寿终正寝" data-id="picasa" data-name="Picasa" data-en="Picasa" style="--tilt: -1deg; --d: 60ms; --z: 14px;">
+<button class="stone" type="button" aria-label="打开Picasa的墓，看它的生平">
+
+<span class="s-name">Picasa</span>
+<span class="s-years">2002 — 2016</span>
+</button>
+<div class="grave-detail" hidden>
 <h2>Picasa</h2>
 <p class="en">Picasa</p>
 <p class="dates">2002-10 — 2016-05-01 ｜ 享年 13 岁</p>
 <p class="tags">寿终正寝区、普通碑、工具</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">“它把数码相机时代的照片整理得整整齐齐，然后把位置让给了云。”</p>
 <p class="cause"><span class="lbl">死因</span>：桌面相册管理被智能手机与云相册取代，2016 年 5 月 1 日退役，用户迁往 Google 相册。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Google 相册 —— Google 相册至今仍在运营。</p>
@@ -297,14 +228,216 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>前世今生</summary><p>Picasa → Google 相册</p></details>
 </div>
 </article>
-<article class="grave" data-zone="他杀" data-name="天天动听" data-en="TTPod">
-<div class="grave-side">
+<article class="grave" data-zone="寿终正寝" data-id="yahoo-messenger" data-name="雅虎通" data-en="Yahoo! Messenger" style="--tilt: 1deg; --d: 120ms; --z: 28px;">
+<button class="stone" type="button" aria-label="打开雅虎通的墓，看它的生平">
+
+<span class="s-name">雅虎通</span>
+<span class="s-years">1998 — 2018</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>雅虎通</h2>
+<p class="en">Yahoo! Messenger</p>
+<p class="dates">1998-03-09 — 2018-07-17 ｜ 享年 20 岁</p>
+<p class="tags">寿终正寝区、普通碑、通讯</p>
+<p class="epitaph">“二十年，它从拨号声里走来，又悄悄走回拨号声里。”</p>
+<p class="cause"><span class="lbl">死因</span>：一代人的聊天室鼻祖，在移动时代被 WhatsApp 等后来者取代，于 2018 年 7 月 17 日关闭。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 WhatsApp —— WhatsApp 至今仍在运营，仍是全球主流即时通讯产品。</p>
+<p class="wayback"><a href="https://web.archive.org/web/19991127134359/messenger.yahoo.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>1998-03-09〔出生〕以 Yahoo! Pager 之名发布，是最早的大众即时通讯软件之一</li><li>2018-06-08〔转折〕雅虎宣布将于 7 月 17 日关闭，引导用户试用群聊应用 Yahoo Squirrel</li><li>2018-07-17〔死亡〕关闭</li></ul></details>
+<details><summary>前世今生</summary><p>雅虎通 → Yahoo Together（原名 Yahoo Squirrel）</p></details>
+</div>
+</article>
+<article class="grave" data-zone="寿终正寝" data-id="netease-blog" data-name="网易博客" data-en="NetEase Blog" style="--tilt: 3deg; --d: 180ms; --z: 0px;">
+<button class="stone" type="button" aria-label="打开网易博客的墓，看它的生平">
+
+<span class="s-name">网易博客</span>
+<span class="s-years">2006 — 2018</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>网易博客</h2>
+<p class="en">NetEase Blog</p>
+<p class="dates">2006-09-01 — 2018-11-30 ｜ 享年 12 岁</p>
+<p class="tags">寿终正寝区、普通碑、博客</p>
+<p class="epitaph">“十二年，九千万个博客安了家；搬家那天，没有人吵闹，只有人舍不得。”</p>
+<p class="cause"><span class="lbl">死因</span>：博客时代落幕，用户与内容迁往微博、微信与 LOFTER，2018 年 11 月 30 日 0 点关闭服务器。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 微信公众号 —— 微信公众号至今仍在运营，是中文博客内容的主要阵地之一。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20070101022836/blog.163.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2006-09-01〔出生〕上线，是四大门户中最晚推出、却最早退出的博客</li><li>2018-08-20〔转折〕发布关停、迁移公告，用户可一键把文章搬运到网易 LOFTER</li><li>2018-11-30〔死亡〕0 点关闭服务器</li></ul></details>
+<details><summary>遗言</summary><p>感谢大家长期以来的支持与陪伴。</p></details>
+<details><summary>陪葬品</summary><ul><li>可一键搬运到网易 LOFTER 的文章</li></ul></details>
+</div>
+</article>
+<article class="grave" data-zone="寿终正寝" data-id="inbox" data-name="Inbox by Gmail" data-en="Inbox by Gmail" style="--tilt: -2deg; --d: 240ms; --z: 14px;">
+<button class="stone" type="button" aria-label="打开Inbox by Gmail的墓，看它的生平">
+
+<span class="s-name">Inbox by Gmail</span>
+<span class="s-years">2014 — 2019</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>Inbox by Gmail</h2>
+<p class="en">Inbox by Gmail</p>
+<p class="dates">2014-10-22 — 2019-04-02 ｜ 享年 4 岁</p>
+<p class="tags">寿终正寝区、普通碑、工具</p>
+<p class="epitaph">“它把邮件整理成了待办清单，然后发现，人最不想整理的就是邮件。”</p>
+<p class="cause"><span class="lbl">死因</span>：比 Gmail 更聪明的邮箱实验完成使命，功能并入 Gmail，2019 年 4 月 2 日关闭。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Gmail —— Gmail 至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20160111002925/google.com/inbox">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2014-10-22〔出生〕以邀请制上线，主打智能分类与一键待办</li><li>2018-09-12〔转折〕Google 宣布将于 2019 年 3 月底结束对 Inbox 的支持，功能并入 Gmail</li><li>2019-04-02〔死亡〕关闭，与 Google+ 同日停运</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>邮件稍后处理（Snooze）与智能分类功能（并入 Gmail）</li><li>Smart Reply 智能回复（并入 Gmail）</li></ul></details>
+<details><summary>前世今生</summary><p>Inbox by Gmail → Gmail（功能并入）</p></details>
+</div>
+</article></div></section>
+<section class="zone-plot" data-zone="他杀" style="--zc: #E0705F;" aria-label="他杀区"><div class="zone-head"><h2>他杀区</h2><span class="zone-count">共 18 座</span></div><p class="zone-flavor">他杀——不是自己不想活，是被人按下了关机键。</p><div class="stones"><article class="grave" data-zone="他杀" data-id="tudou" data-name="土豆网" data-en="Tudou" style="--tilt: -3deg; --d: 0ms; --z: 0px;">
+<button class="stone martyr" type="button" aria-label="打开土豆网的墓，看它的生平">
+<span class="mark martyr" aria-hidden="true"></span>
+<span class="s-name">土豆网</span>
+<span class="s-years">2005 — 2012</span>
+</button>
+<div class="grave-detail" hidden>
+<h2><span class="mark martyr" aria-hidden="true"></span>土豆网</h2>
+<p class="en">Tudou</p>
+<p class="dates">2005-04-15 — 2012-08-23 ｜ 享年 7 岁</p>
+<p class="tags">他杀区、烈士碑、视频</p>
+<p class="epitaph">““每个人都是生活的导演”——导演退休了，片场还留给别人。”</p>
+<p class="cause"><span class="lbl">死因</span>：与老对手优酷合并，2012 年 8 月 23 日合并正式完成，独立土豆就此终结。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 优酷 —— 优酷至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20100106083810/tudou.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2005-04-15〔出生〕上线，中国第一家视频网站，比 YouTube 还早几个月</li><li>2011-08-17〔巅峰〕在纳斯达克上市</li><li>2012-03-12〔转折〕宣布与优酷以 100% 换股方式合并</li><li>2012-08-23〔死亡〕合并正式完成，独立土豆就此终结</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>“每个人都是生活的导演”这句口号</li></ul></details>
+<details><summary>前世今生</summary><p>土豆网 → 优酷（优酷土豆集团）</p></details>
+<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果土豆网活到 2026，每个人都是生活的导演这句口号，会被短视频时代重新捡起来，只不过导演们如今都用手机拍。</p></details>
+</div>
+</article>
+<article class="grave" data-zone="他杀" data-id="pps" data-name="PPS影音" data-en="PPS / PPStream" style="--tilt: -1deg; --d: 60ms; --z: 14px;">
+<button class="stone" type="button" aria-label="打开PPS影音的墓，看它的生平">
+
+<span class="s-name">PPS影音</span>
+<span class="s-years">2005 — 2013</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>PPS影音</h2>
+<p class="en">PPS / PPStream</p>
+<p class="dates">2005-06 — 2013-05-07 ｜ 享年 7 岁</p>
+<p class="tags">他杀区、普通碑、视频</p>
+<p class="epitaph">“它用 P2P 让全中国流畅地看完了剧，自己却卡在了资本的进度条上。”</p>
+<p class="cause"><span class="lbl">死因</span>：2013 年 5 月 7 日百度以 3.7 亿美元收购其视频业务，并入爱奇艺，独立品牌落幕。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 爱奇艺 —— 爱奇艺至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20100115023011/pps.tv">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2005-06〔出生〕推出，P2P 网络电视的代表</li><li>2006-01〔巅峰〕正式创办</li><li>2013-05-07〔转折〕百度宣布以 3.7 亿美元收购其视频业务，并入爱奇艺</li><li>2013-05-07〔死亡〕独立品牌落幕</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>与爱奇艺合并后形成的当时中国最大网络视频平台</li></ul></details>
+<details><summary>前世今生</summary><p>PPS影音 → 爱奇艺</p></details>
+<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果 PPS 活到 2026，P2P 追剧的流畅感会在高清时代里显得平平无奇，但它仍会记得自己当年是怎么让全中国看完剧的。</p></details>
+</div>
+</article>
+<article class="grave" data-zone="他杀" data-id="google-reader" data-name="Google Reader" data-en="Google Reader" style="--tilt: 1deg; --d: 120ms; --z: 28px;">
+<button class="stone martyr" type="button" aria-label="打开Google Reader的墓，看它的生平">
+<span class="mark martyr" aria-hidden="true"></span>
+<span class="s-name">Google Reader</span>
+<span class="s-years">2005 — 2013</span>
+</button>
+<div class="grave-detail" hidden>
+<h2><span class="mark martyr" aria-hidden="true"></span>Google Reader</h2>
+<p class="en">Google Reader</p>
+<p class="dates">2005-10-07 — 2013-07-01 ｜ 享年 7 岁</p>
+<p class="tags">他杀区、烈士碑、工具</p>
+<p class="epitaph">“它教会一代人用 RSS 读世界，世界却改用了算法喂养。”</p>
+<p class="cause"><span class="lbl">死因</span>：用户下滑、战略让位于 Google+，2013 年 7 月 1 日关闭，十万人请愿也未能挽回。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Feedly —— Feedly 至今仍在运营，是最知名的 RSS 阅读器之一。</p>
+<details><summary>生平时间线</summary><ul><li>2005-10-07〔出生〕上线，是最受欢迎的 RSS 阅读器</li><li>2013-03-13〔转折〕Google 宣布将于 7 月 1 日关闭，十万人请愿也未能挽回</li><li>2013-03〔身后〕关闭消息传出 48 小时内，替代品 Feedly 新增 50 万用户</li><li>2013-07-01〔死亡〕关闭</li></ul></details>
+<details><summary>遗言</summary><p>So, on July 1, 2013, we will retire Google Reader.</p></details>
+<details><summary>陪葬品</summary><ul><li>RSS 阅读习惯与 RSS 生态</li><li>OPML 订阅导出（Google Takeout）</li><li>Feedly 等替代品承接的用户</li></ul></details>
+<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果 Google Reader 活到 2026，它会是 AI 时代最硬气的 RSS 阅读器：订阅全在自己手里，算法一封邮件也别想插队。</p></details>
+</div>
+</article>
+<article class="grave" data-zone="他杀" data-id="qianqian-jingting" data-name="千千静听" data-en="TTPlayer / Qianqian Jingting" style="--tilt: 3deg; --d: 180ms; --z: 0px;">
+<button class="stone martyr" type="button" aria-label="打开千千静听的墓，看它的生平">
+<span class="mark martyr" aria-hidden="true"></span>
+<span class="s-name">千千静听</span>
+<span class="s-years">2002 — 2013</span>
+</button>
+<div class="grave-detail" hidden>
+<h2><span class="mark martyr" aria-hidden="true"></span>千千静听</h2>
+<p class="en">TTPlayer / Qianqian Jingting</p>
+<p class="dates">2002-07 — 2013-07-21 ｜ 享年 11 岁</p>
+<p class="tags">他杀区、烈士碑、音乐</p>
+<p class="epitaph">“PC 时代最好的播放器，最后一个版本永远停在 5.52，再也连不上网。”</p>
+<p class="cause"><span class="lbl">死因</span>：被百度收购后雪藏，2013 年 7 月 21 日更名为百度音乐，千千静听之名就此消失。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 QQ音乐 —— QQ音乐至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20080103231232/qianqian.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2002-07〔出生〕约 2002 年夏开发，最初名 MP3 随身听</li><li>2006-07-30〔转折〕被百度收购</li><li>2013-07-21〔死亡〕更名为百度音乐，千千静听之名就此消失</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>用户自制的海量播放器皮肤</li><li>歌词秀与歌词同步显示</li></ul></details>
+<details><summary>前世今生</summary><p>千千静听 → 百度音乐</p></details>
+</div>
+</article>
+<article class="grave" data-zone="他杀" data-id="yahoo-china" data-name="雅虎中国" data-en="Yahoo China" style="--tilt: -2deg; --d: 240ms; --z: 14px;">
+<button class="stone" type="button" aria-label="打开雅虎中国的墓，看它的生平">
+
+<span class="s-name">雅虎中国</span>
+<span class="s-years">1999 — 2013</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>雅虎中国</h2>
+<p class="en">Yahoo China</p>
+<p class="dates">1999-09 — 2013-09-01 ｜ 享年 14 岁</p>
+<p class="tags">他杀区、普通碑、社交</p>
+<p class="epitaph">“它带着全世界的门户梦想而来，却在中文互联网里迷了路。”</p>
+<p class="cause"><span class="lbl">死因</span>：本地化水土不服，邮箱、资讯与社区服务于 2013 年 9 月 1 日起全部停止。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 百度 —— 百度至今仍在运营，是国内主流搜索引擎。</p>
+<p class="wayback"><a href="https://web.archive.org/web/19991012044830/cn.yahoo.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>1999-09〔出生〕雅虎中国开通</li><li>2005〔转折〕被阿里巴巴全资收购</li><li>2013-09-01〔死亡〕邮箱、资讯与社区服务全部停止</li><li>2021-11-01〔身后〕雅虎彻底停止在华服务</li></ul></details>
+</div>
+</article>
+<article class="grave" data-zone="他杀" data-id="qvod" data-name="快播" data-en="QVOD" style="--tilt: 0deg; --d: 300ms; --z: 28px;">
+<button class="stone martyr" type="button" aria-label="打开快播的墓，看它的生平">
+<span class="mark martyr" aria-hidden="true"></span>
+<span class="s-name">快播</span>
+<span class="s-years">2007 — 2014</span>
+</button>
+<div class="grave-detail" hidden>
+<h2><span class="mark martyr" aria-hidden="true"></span>快播</h2>
+<p class="en">QVOD</p>
+<p class="dates">2007-12 — 2014-04-16 ｜ 享年 6 岁</p>
+<p class="tags">他杀区、烈士碑、视频</p>
+<p class="epitaph">“技术上它确实是最快的播放器，只是快过头，忘了刹车。”</p>
+<p class="cause"><span class="lbl">死因</span>：P2P 点播失控于盗版与违规内容，2014 年 4 月 16 日官方宣布永久关闭 QVOD 服务器。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 爱奇艺 —— 爱奇艺至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20120101091319/kuaibo.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2007-12〔出生〕公司成立，凭借 QVOD 内核与边下边播，用户量一度过亿</li><li>2014-04-16〔死亡〕官方宣布永久关闭 QVOD 服务器，停止视频点播和下载</li><li>2014-05-20〔身后〕被处以 2.6 亿元罚款，公司运营彻底停摆</li></ul></details>
+<details><summary>遗言</summary><p>从此刻起，以前的‘快播模式’全面终结。</p></details>
+<details><summary>陪葬品</summary><ul><li>QVOD 内核与边下边播技术</li><li>“快播模式”这个词本身</li></ul></details>
+<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果快播活到 2026，它大概早被合规磨成了另一个样子，只剩那个边下边播的内核，还在某个开源项目里默默跑着。</p></details>
+</div>
+</article>
+<article class="grave" data-zone="他杀" data-id="orkut" data-name="Orkut" data-en="Orkut" style="--tilt: 2deg; --d: 360ms; --z: 0px;">
+<button class="stone" type="button" aria-label="打开Orkut的墓，看它的生平">
+
+<span class="s-name">Orkut</span>
+<span class="s-years">2004 — 2014</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>Orkut</h2>
+<p class="en">Orkut</p>
+<p class="dates">2004-01-24 — 2014-09-30 ｜ 享年 10 岁</p>
+<p class="tags">他杀区、普通碑、社交</p>
+<p class="epitaph">“一个以工程师名字命名的社区，最后成了巴西人写给青春的情书。”</p>
+<p class="cause"><span class="lbl">死因</span>：Google 的第一个社交网络，在美国无人问津、在巴西印度大红大紫，最终输给 Facebook，于 2014 年 9 月 30 日关闭。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Facebook —— Facebook 至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20051021222304/orkut.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2004-01-24〔出生〕上线，以创建者 Orkut Büyükkökten 的名字命名</li><li>2014-06-30〔转折〕Google 宣布将于 9 月 30 日关闭 Orkut，把精力集中到 Google+ 等产品上</li><li>2014-09-30〔死亡〕关闭</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>Google 保留的 Orkut 公开社区存档</li></ul></details>
+</div>
+</article>
+<article class="grave" data-zone="他杀" data-id="tiantian-dongting" data-name="天天动听" data-en="TTPod" style="--tilt: -3deg; --d: 420ms; --z: 14px;">
+<button class="stone" type="button" aria-label="打开天天动听的墓，看它的生平">
+
+<span class="s-name">天天动听</span>
+<span class="s-years">2008 — 2016</span>
+</button>
+<div class="grave-detail" hidden>
 <h2>天天动听</h2>
 <p class="en">TTPod</p>
 <p class="dates">2008-05-09 — 2016-10-01 ｜ 享年 8 岁</p>
 <p class="tags">他杀区、普通碑、音乐</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">““感恩一起走过的洪荒岁月”——这是它留下的最后一行字。”</p>
 <p class="cause"><span class="lbl">死因</span>：被阿里收购后并入阿里音乐，又被改名阿里星球，2016 年 10 月 1 日起停止服务。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 酷狗音乐 —— 酷狗音乐至今仍在运营。</p>
@@ -314,14 +447,17 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>前世今生</summary><p>天天动听 → 阿里星球</p></details>
 </div>
 </article>
-<article class="grave" data-zone="他杀" data-name="Vine" data-en="Vine">
-<div class="grave-side">
+<article class="grave" data-zone="他杀" data-id="vine" data-name="Vine" data-en="Vine" style="--tilt: -1deg; --d: 480ms; --z: 28px;">
+<button class="stone martyr" type="button" aria-label="打开Vine的墓，看它的生平">
+<span class="mark martyr" aria-hidden="true"></span>
+<span class="s-name">Vine</span>
+<span class="s-years">2013 — 2017</span>
+</button>
+<div class="grave-detail" hidden>
 <h2><span class="mark martyr" aria-hidden="true"></span>Vine</h2>
 <p class="en">Vine</p>
 <p class="dates">2013-01-24 — 2017-01-17 ｜ 享年 3 岁</p>
 <p class="tags">他杀区、烈士碑、视频</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">“六秒，刚好够讲一个笑话，不够讲一个商业模式。”</p>
 <p class="cause"><span class="lbl">死因</span>：六秒短视频的开创者，没能赚到钱，2017 年 1 月 17 日应用变为 Vine Camera，社交功能关闭。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 TikTok —— TikTok 至今仍在运营，是全球最主流的短视频平台。</p>
@@ -332,14 +468,17 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果 Vine 活到 2026，六秒短视频会在竖屏时代里卷土重来，只不过这回人人都会拍，而它是最早学会的那一个。</p></details>
 </div>
 </article>
-<article class="grave" data-zone="他杀" data-name="腾讯朋友" data-en="Pengyou">
-<div class="grave-side">
+<article class="grave" data-zone="他杀" data-id="pengyou" data-name="腾讯朋友" data-en="Pengyou" style="--tilt: 1deg; --d: 540ms; --z: 0px;">
+<button class="stone" type="button" aria-label="打开腾讯朋友的墓，看它的生平">
+
+<span class="s-name">腾讯朋友</span>
+<span class="s-years">2008 — 2017</span>
+</button>
+<div class="grave-detail" hidden>
 <h2>腾讯朋友</h2>
 <p class="en">Pengyou</p>
 <p class="dates">2008-08 — 2017-08-06 ｜ 享年 9 岁</p>
 <p class="tags">他杀区、普通碑、社交</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">“它曾想替 QQ 校友录下所有青春，结果青春先搬去了朋友圈。”</p>
 <p class="cause"><span class="lbl">死因</span>：对标人人网的校园社交产品，在微信崛起后被战略放弃，于 2017 年 8 月 6 日关闭。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 微信 —— 微信至今仍在运营，朋友圈仍在。</p>
@@ -347,96 +486,17 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>生平时间线</summary><ul><li>2008-08〔出生〕前身 QQ 校友上线</li><li>2017-08-06〔死亡〕首次关闭</li><li>2019-12〔身后〕短暂以 App 形式复活，2021 年 6 月 30 日再度停止运营</li></ul></details>
 </div>
 </article>
-<article class="grave" data-zone="自杀" data-name="乐视手机" data-en="LeEco Phone">
-<div class="grave-side">
-<h2>乐视手机</h2>
-<p class="en">LeEco Phone</p>
-<p class="dates">2015-04-14 — 2017-11 ｜ 享年 2 岁</p>
-<p class="tags">自杀区、普通碑、手机</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“它曾是最快卖出两千万台的新品牌，也是最快学会“生态化反”这个词代价的人。”</p>
-<p class="cause"><span class="lbl">死因</span>：生态补贴硬件、每台倒贴百元，乐视资金链断裂后手机业务于 2017 年停滞离场。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 小米 —— 小米至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20160103024956/le.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2015-04-14〔出生〕发布乐 1、乐 1 Pro 与乐 Max 三款旗舰</li><li>2016〔巅峰〕截至年底出货约 2000 万台，创最快破千万纪录</li><li>2017-11〔死亡〕约 2017 年 11 月，乐视资金链断裂后手机业务停滞离场</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>“生态化反”的商业教训</li></ul></details>
-</div>
-</article>
-<article class="grave" data-zone="自杀" data-name="多米音乐" data-en="Duomi Music">
-<div class="grave-side">
-<h2><span class="mark cenotaph" aria-hidden="true"></span>多米音乐</h2>
-<p class="en">Duomi Music</p>
-<p class="dates">2009-01 — 2018-02-28 ｜ 享年 9 岁</p>
-<p class="tags">自杀区、衣冠冢、音乐</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“它曾是安卓手机里的音乐霸主，死的时候，连一句正式的再见都没有。”</p>
-<p class="cause"><span class="lbl">死因</span>：版权大战中拿不到版权、连年亏损，2018 年 2 月 28 日服务器下架，无限期停止音乐服务。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 QQ音乐 —— QQ音乐至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20120103090329/duomi.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2009-01〔出生〕约 2009 年成立</li><li>2012〔巅峰〕市占率一度过半</li><li>2016〔转折〕挂牌新三板，被称“新三板音乐第一股”</li><li>2018-02-28〔死亡〕服务器下架，无限期停止音乐服务</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>业内首个安卓与苹果版音乐客户端</li></ul></details>
-</div>
-</article>
-<article class="grave" data-zone="寿终正寝" data-name="雅虎通" data-en="Yahoo! Messenger">
-<div class="grave-side">
-<h2>雅虎通</h2>
-<p class="en">Yahoo! Messenger</p>
-<p class="dates">1998-03-09 — 2018-07-17 ｜ 享年 20 岁</p>
-<p class="tags">寿终正寝区、普通碑、通讯</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“二十年，它从拨号声里走来，又悄悄走回拨号声里。”</p>
-<p class="cause"><span class="lbl">死因</span>：一代人的聊天室鼻祖，在移动时代被 WhatsApp 等后来者取代，于 2018 年 7 月 17 日关闭。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 WhatsApp —— WhatsApp 至今仍在运营，仍是全球主流即时通讯产品。</p>
-<p class="wayback"><a href="https://web.archive.org/web/19991127134359/messenger.yahoo.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>1998-03-09〔出生〕以 Yahoo! Pager 之名发布，是最早的大众即时通讯软件之一</li><li>2018-06-08〔转折〕雅虎宣布将于 7 月 17 日关闭，引导用户试用群聊应用 Yahoo Squirrel</li><li>2018-07-17〔死亡〕关闭</li></ul></details>
-<details><summary>前世今生</summary><p>雅虎通 → Yahoo Together（原名 Yahoo Squirrel）</p></details>
-</div>
-</article>
-<article class="grave" data-zone="寿终正寝" data-name="网易博客" data-en="NetEase Blog">
-<div class="grave-side">
-<h2>网易博客</h2>
-<p class="en">NetEase Blog</p>
-<p class="dates">2006-09-01 — 2018-11-30 ｜ 享年 12 岁</p>
-<p class="tags">寿终正寝区、普通碑、博客</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“十二年，九千万个博客安了家；搬家那天，没有人吵闹，只有人舍不得。”</p>
-<p class="cause"><span class="lbl">死因</span>：博客时代落幕，用户与内容迁往微博、微信与 LOFTER，2018 年 11 月 30 日 0 点关闭服务器。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 微信公众号 —— 微信公众号至今仍在运营，是中文博客内容的主要阵地之一。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20070101022836/blog.163.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2006-09-01〔出生〕上线，是四大门户中最晚推出、却最早退出的博客</li><li>2018-08-20〔转折〕发布关停、迁移公告，用户可一键把文章搬运到网易 LOFTER</li><li>2018-11-30〔死亡〕0 点关闭服务器</li></ul></details>
-<details><summary>遗言</summary><p>感谢大家长期以来的支持与陪伴。</p></details>
-<details><summary>陪葬品</summary><ul><li>可一键搬运到网易 LOFTER 的文章</li></ul></details>
-</div>
-</article>
-<article class="grave" data-zone="自杀" data-name="金立手机" data-en="Gionee">
-<div class="grave-side">
-<h2>金立手机</h2>
-<p class="en">Gionee</p>
-<p class="dates">2002-09-16 — 2018-12-10 ｜ 享年 16 岁</p>
-<p class="tags">自杀区、普通碑、手机</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">““金品质，立天下”——可惜品质立得住，牌桌立不住。”</p>
-<p class="cause"><span class="lbl">死因</span>：资金链断裂、负债近 211 亿元，2018 年 12 月 10 日法院受理破产清算申请。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 小米 —— 小米至今仍在运营，仍是国内主流手机品牌。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20150509231043/gionee.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2002-09-16〔出生〕创立</li><li>2016〔巅峰〕出货量 4000 万部，居国产第三</li><li>2018〔转折〕资金链断裂、负债近 211 亿元</li><li>2018-12-10〔死亡〕法院受理破产清算申请</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>“金品质，立天下”的广告语</li></ul></details>
-<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果金立活到 2026，金品质立天下的广告大概会换成新面孔，只不过再也没有人敢在发布会上提牌桌的事。</p></details>
-</div>
-</article>
-<article class="grave" data-zone="他杀" data-name="摩拜单车" data-en="Mobike">
-<div class="grave-side">
+<article class="grave" data-zone="他杀" data-id="mobike" data-name="摩拜单车" data-en="Mobike" style="--tilt: 3deg; --d: 600ms; --z: 14px;">
+<button class="stone martyr" type="button" aria-label="打开摩拜单车的墓，看它的生平">
+<span class="mark martyr" aria-hidden="true"></span>
+<span class="s-name">摩拜单车</span>
+<span class="s-years">2016 — 2019</span>
+</button>
+<div class="grave-detail" hidden>
 <h2><span class="mark martyr" aria-hidden="true"></span>摩拜单车</h2>
 <p class="en">Mobike</p>
 <p class="dates">2016-04-22 — 2019-01-23 ｜ 享年 2 岁</p>
 <p class="tags">他杀区、烈士碑、出行</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">“橙色的车还在路上跑，只是再也没有人叫它摩拜了。”</p>
 <p class="cause"><span class="lbl">死因</span>：被美团收购后品牌退役，2019 年 1 月 23 日宣布更名为美团单车。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 哈啰单车 —— 哈啰单车至今仍在运营。</p>
@@ -447,135 +507,17 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果摩拜活到 2026，橙色的车还是会跑在路上，只不过开锁的 App 早就换了名字，骑车的人也懒得再问它从前叫什么。</p></details>
 </div>
 </article>
-<article class="grave" data-zone="夭折" data-name="聊天宝" data-en="Bullet Messenger / ChatBao">
-<div class="grave-side">
-<h2>聊天宝</h2>
-<p class="en">Bullet Messenger / ChatBao</p>
-<p class="dates">2018-08-20 — 2019-03-05 ｜ 享年 不满 1 岁</p>
-<p class="tags">夭折区、普通碑、通讯</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“它飞得像子弹，落地却像烟花——亮了七个月，够了。”</p>
-<p class="cause"><span class="lbl">死因</span>：子弹短信改名聊天宝后烧钱拉新难续，团队于 2019 年 3 月 5 日就地解散。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 微信 —— 微信至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20190727204114/liaotianbao.cn">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2018-08-20〔出生〕前身子弹短信发布，上线 7 天获 150 万美元融资传闻</li><li>2019-01-15〔转折〕罗永浩为聊天宝站台发布</li><li>2019-03-05〔死亡〕团队就地解散</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>子弹短信的语音转文字交互（语音识别率可达 97%）</li><li>全局悬浮球快捷发送</li></ul></details>
-<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果聊天宝活到 2026，子弹短信的语音转文字会变成 AI 会议纪要的祖师爷，悬浮球还在屏幕边上，等着人随手一点。</p></details>
-</div>
-</article>
-<article class="grave" data-zone="自杀" data-name="熊猫直播" data-en="Panda TV">
-<div class="grave-side">
-<h2>熊猫直播</h2>
-<p class="en">Panda TV</p>
-<p class="dates">2015-09-21 — 2019-03-30 ｜ 享年 3 岁</p>
-<p class="tags">自杀区、普通碑、直播</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“主站流浪计划启动了，工程师断开连接，熊猫却没有回得去的母星。”</p>
-<p class="cause"><span class="lbl">死因</span>：融资断流、主播欠薪，2019 年 3 月 30 日官网发布公告正式关站。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 斗鱼 —— 斗鱼至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20170101035419/panda.tv">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2015-09-21〔出生〕内测</li><li>2015-10-20〔巅峰〕公测首日服务器被挤爆</li><li>2019-03-08〔转折〕官方微博以“主站流浪计划”与用户告别</li><li>2019-03-30〔死亡〕官网发布公告正式关站，已运行 1286 天</li></ul></details>
-<details><summary>遗言</summary><p>最后，不说再见，因为熊猫精神一直在。告别，是为了下次更好的相见。</p></details>
-<details><summary>陪葬品</summary><ul><li>“主站流浪计划”的告别梗</li></ul></details>
-<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果熊猫直播活到 2026，流浪计划大概真流浪成了现实：主播们在虚拟直播间里接着播，熊猫标志还在角落里亮着。</p></details>
-</div>
-</article>
-<article class="grave" data-zone="自杀" data-name="Google+" data-en="Google+">
-<div class="grave-side">
-<h2>Google+</h2>
-<p class="en">Google+</p>
-<p class="dates">2011-06-28 — 2019-04-02 ｜ 享年 7 岁</p>
-<p class="tags">自杀区、普通碑、社交</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“圈子画得再圆，也圈不住一个愿意每天回来的人。”</p>
-<p class="cause"><span class="lbl">死因</span>：想打败 Facebook 的社交豪赌无人问津，九成用户停留不足五秒，数据泄露加速了它的关闭。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Facebook —— Facebook 至今仍在运营，仍是全球用户最多的社交平台之一。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20120215235515/plus.google.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2011-06-28〔出生〕发布，主打“圈子”分组与多人视频群聊 Hangout</li><li>2018-10-08〔转折〕Google 宣布关闭个人版：数据漏洞波及约 50 万个账号，九成用户停留不足五秒</li><li>2019-04-02〔死亡〕个人版停止运营</li></ul></details>
-<details><summary>遗言</summary><p>90 percent of Google+ user sessions are less than five seconds.</p></details>
-<details><summary>陪葬品</summary><ul><li>“圈子”分组的社交想法</li><li>Hangout 多人视频群聊</li></ul></details>
-<details><summary>前世今生</summary><p>Google+ → Google Currents（企业版，2019 年更名，2023 年亦停运）</p></details>
-</div>
-</article>
-<article class="grave" data-zone="寿终正寝" data-name="Inbox by Gmail" data-en="Inbox by Gmail">
-<div class="grave-side">
-<h2>Inbox by Gmail</h2>
-<p class="en">Inbox by Gmail</p>
-<p class="dates">2014-10-22 — 2019-04-02 ｜ 享年 4 岁</p>
-<p class="tags">寿终正寝区、普通碑、工具</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“它把邮件整理成了待办清单，然后发现，人最不想整理的就是邮件。”</p>
-<p class="cause"><span class="lbl">死因</span>：比 Gmail 更聪明的邮箱实验完成使命，功能并入 Gmail，2019 年 4 月 2 日关闭。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Gmail —— Gmail 至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20160111002925/google.com/inbox">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2014-10-22〔出生〕以邀请制上线，主打智能分类与一键待办</li><li>2018-09-12〔转折〕Google 宣布将于 2019 年 3 月底结束对 Inbox 的支持，功能并入 Gmail</li><li>2019-04-02〔死亡〕关闭，与 Google+ 同日停运</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>邮件稍后处理（Snooze）与智能分类功能（并入 Gmail）</li><li>Smart Reply 智能回复（并入 Gmail）</li></ul></details>
-<details><summary>前世今生</summary><p>Inbox by Gmail → Gmail（功能并入）</p></details>
-</div>
-</article>
-<article class="grave" data-zone="自杀" data-name="锤子手机 / 坚果手机" data-en="Smartisan">
-<div class="grave-side">
-<h2>锤子手机 / 坚果手机</h2>
-<p class="en">Smartisan</p>
-<p class="dates">2014-05-20 — 2019-10-31 ｜ 享年 5 岁</p>
-<p class="tags">自杀区、普通碑、手机</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">““天生骄傲”——它骄傲过，也为骄傲付过账，账单很长，情怀很贵。”</p>
-<p class="cause"><span class="lbl">死因</span>：资金断裂，团队于 2019 年初并入字节跳动，锤子时代随坚果 Pro3 发布而终结。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 小米 —— 小米至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20160103101916/smartisan.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2014-05-20〔出生〕发布首款手机 Smartisan T1，获 iF 设计金奖</li><li>2019〔转折〕团队并入字节跳动</li><li>2019-10-31〔死亡〕坚果 Pro3 发布，标志锤子时代终结</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>Smartisan T1 的 iF 设计金奖</li><li>锤子 OS 的大爆炸、一步等交互设计</li></ul></details>
-<details><summary>前世今生</summary><p>锤子手机 / 坚果手机 → 坚果手机（字节跳动旗下）</p></details>
-<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果锤子手机活到 2026，大爆炸和一步大概会长成一套完整的效率系统，而罗永浩会在发布会上说：这次我们不骄傲了，只认真。</p></details>
-</div>
-</article>
-<article class="grave" data-zone="自杀" data-name="ofo小黄车" data-en="ofo">
-<div class="grave-side">
-<h2><span class="mark cenotaph" aria-hidden="true"></span>ofo小黄车</h2>
-<p class="en">ofo</p>
-<p class="dates">2014-06 — 2019-12 ｜ 享年 5 岁</p>
-<p class="tags">自杀区、衣冠冢、出行</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“它教会全中国人骑车，也教会全中国人：押金不是存款，是赌注。”</p>
-<p class="cause"><span class="lbl">死因</span>：补贴大战烧光现金，押金退不回，2019 年底业务基本停摆，2020 年官网与 App 已无法使用。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 美团单车 —— 美团单车至今仍在运营，街上还能扫到。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20170511140731/ofo.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2014-06〔出生〕由北大同学创立，是无桩共享单车的开创者</li><li>2018-12〔转折〕线上退押金排队人数过千万</li><li>2019-12〔死亡〕约 2019 年 12 月，业务基本停摆</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>无桩共享单车的开创模式</li><li>线上退押金排队人数过千万的纪录</li></ul></details>
-<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果 ofo 活到 2026，小黄车大概会换上新锁、还清押金，在某个城市的角落里重新出现，像什么都没发生过一样。</p></details>
-</div>
-</article>
-<article class="grave" data-zone="自杀" data-name="触手直播" data-en="Chushou TV">
-<div class="grave-side">
-<h2>触手直播</h2>
-<p class="en">Chushou TV</p>
-<p class="dates">2015-07 — 2020-07-03 ｜ 享年 5 岁</p>
-<p class="tags">自杀区、普通碑、直播</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">““触手不倒，陪你到老”——这句话，成了它最后的弹幕。”</p>
-<p class="cause"><span class="lbl">死因</span>：资金链断裂、主播欠薪，2020 年 7 月 3 日 0 点服务器关闭，官网与 App 无法打开。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 虎牙 —— 虎牙至今仍在运营。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20180921052546/chushou.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2015-07〔出生〕上线，国内最早的手游直播平台</li><li>2015-11〔巅峰〕上线四个月注册用户达 200 万</li><li>2020-03〔转折〕停服前四个月，活跃用户规模仍排游戏直播第三</li><li>2020-07-03〔死亡〕0 点服务器关闭，官网与 App 无法打开</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>手游直播的开创模式</li></ul></details>
-</div>
-</article>
-<article class="grave" data-zone="他杀" data-name="腾讯微博" data-en="Tencent Weibo">
-<div class="grave-side">
+<article class="grave" data-zone="他杀" data-id="tencent-weibo" data-name="腾讯微博" data-en="Tencent Weibo" style="--tilt: -2deg; --d: 660ms; --z: 28px;">
+<button class="stone" type="button" aria-label="打开腾讯微博的墓，看它的生平">
+
+<span class="s-name">腾讯微博</span>
+<span class="s-years">2010 — 2020</span>
+</button>
+<div class="grave-detail" hidden>
 <h2>腾讯微博</h2>
 <p class="en">Tencent Weibo</p>
 <p class="dates">2010-04-01 — 2020-09-28 ｜ 享年 10 岁</p>
 <p class="tags">他杀区、普通碑、社交</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">“你的心声，世界的回声——可惜世界只回了一声，就去刷朋友圈了。”</p>
 <p class="cause"><span class="lbl">死因</span>：微博之战败给新浪微博，又让位于微信，2020 年 9 月 28 日 23 时 59 分正式停止服务。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 新浪微博 —— 新浪微博至今仍在运营。</p>
@@ -584,14 +526,17 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>陪葬品</summary><ul><li>刘翔的账号曾创全球听众数第一的纪录</li></ul></details>
 </div>
 </article>
-<article class="grave" data-zone="他杀" data-name="好好学习" data-en="Haoxuexi">
-<div class="grave-side">
+<article class="grave" data-zone="他杀" data-id="haoxuexi" data-name="好好学习" data-en="Haoxuexi" style="--tilt: 0deg; --d: 0ms; --z: 0px;">
+<button class="stone cenotaph" type="button" aria-label="打开好好学习的墓，看它的生平">
+<span class="mark cenotaph" aria-hidden="true"></span>
+<span class="s-name">好好学习</span>
+<span class="s-years">2017 — 2021</span>
+</button>
+<div class="grave-detail" hidden>
 <h2><span class="mark cenotaph" aria-hidden="true"></span>好好学习</h2>
 <p class="en">Haoxuexi</p>
 <p class="dates">2017-01 — 2021-01-20 ｜ 享年 4 岁</p>
 <p class="tags">他杀区、衣冠冢、工具</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">“它想让人为知识付费，知识却先免费去了抖音。”</p>
 <p class="cause"><span class="lbl">死因</span>：字节跳动的知识付费实验遇冷，2021 年 1 月 20 日停止运营。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 得到 —— 得到 App 至今仍在运营。</p>
@@ -599,14 +544,17 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>生平时间线</summary><ul><li>2017-01〔出生〕约 2017 年上线，知识付费风口期的实验</li><li>2021-01〔转折〕与悟空问答同在 2021 年 1 月宣布停运</li><li>2021-01-20〔死亡〕停止运营</li></ul></details>
 </div>
 </article>
-<article class="grave" data-zone="他杀" data-name="悟空问答" data-en="Wukong Wenda">
-<div class="grave-side">
+<article class="grave" data-zone="他杀" data-id="wukong-wenda" data-name="悟空问答" data-en="Wukong Wenda" style="--tilt: 2deg; --d: 60ms; --z: 14px;">
+<button class="stone" type="button" aria-label="打开悟空问答的墓，看它的生平">
+
+<span class="s-name">悟空问答</span>
+<span class="s-years">2017 — 2021</span>
+</button>
+<div class="grave-detail" hidden>
 <h2>悟空问答</h2>
 <p class="en">Wukong Wenda</p>
 <p class="dates">2017-06-26 — 2021-02-03 ｜ 享年 3 岁</p>
 <p class="tags">他杀区、普通碑、问答</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">“它花二十亿买答案，最后得到的答案是：别问了。”</p>
 <p class="cause"><span class="lbl">死因</span>：烧掉 20 亿补贴也没打赢知乎，2018 年团队并入微头条，2021 年 2 月 3 日停止运营。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 知乎 —— 知乎至今仍在运营。</p>
@@ -617,14 +565,17 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>前世今生</summary><p>悟空问答 → 头条问答</p></details>
 </div>
 </article>
-<article class="grave" data-zone="他杀" data-name="虾米音乐" data-en="Xiami Music">
-<div class="grave-side">
+<article class="grave" data-zone="他杀" data-id="xiami" data-name="虾米音乐" data-en="Xiami Music" style="--tilt: -3deg; --d: 120ms; --z: 28px;">
+<button class="stone martyr" type="button" aria-label="打开虾米音乐的墓，看它的生平">
+<span class="mark martyr" aria-hidden="true"></span>
+<span class="s-name">虾米音乐</span>
+<span class="s-years">2008 — 2021</span>
+</button>
+<div class="grave-detail" hidden>
 <h2><span class="mark martyr" aria-hidden="true"></span>虾米音乐</h2>
 <p class="en">Xiami Music</p>
 <p class="dates">2008-01 — 2021-02-05 ｜ 享年 13 岁</p>
 <p class="tags">他杀区、烈士碑、音乐</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">“它走了，留下一封由三十首歌拼成的告别信，和一整代文青的歌单。”</p>
 <p class="cause"><span class="lbl">死因</span>：阿里大文娱战略调整，2021 年 2 月 5 日 0 点停止所有歌曲试听、下载与评论，3 月 5 日关闭服务器。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 网易云音乐 —— 网易云音乐至今仍在运营。</p>
@@ -635,14 +586,17 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果虾米活到 2026，它会在 AI 翻唱满天飞的年代里，做一个只推真人独立音乐人的小电台，歌单还是编辑一张一张手写的。</p></details>
 </div>
 </article>
-<article class="grave" data-zone="他杀" data-name="米聊" data-en="MiTalk">
-<div class="grave-side">
+<article class="grave" data-zone="他杀" data-id="miliao" data-name="米聊" data-en="MiTalk" style="--tilt: -1deg; --d: 180ms; --z: 0px;">
+<button class="stone" type="button" aria-label="打开米聊的墓，看它的生平">
+
+<span class="s-name">米聊</span>
+<span class="s-years">2010 — 2021</span>
+</button>
+<div class="grave-detail" hidden>
 <h2>米聊</h2>
 <p class="en">MiTalk</p>
 <p class="dates">2010-12-10 — 2021-02-19 ｜ 享年 10 岁</p>
 <p class="tags">他杀区、普通碑、通讯</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">“起跑赢了四十天，长跑输了一整个时代——但它跑满了十年，已经很了不起。”</p>
 <p class="cause"><span class="lbl">死因</span>：比微信早出生 40 天的先行者，输给了背靠 QQ 的后来者，于 2021 年 2 月 19 日 12 点停止服务。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 微信 —— 微信至今仍在运营。</p>
@@ -653,14 +607,17 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果米聊活到 2026，它会是小米生态里最安静的那个入口：手机、手表、汽车都连上了，消息还是那句最简单的在吗。</p></details>
 </div>
 </article>
-<article class="grave" data-zone="他杀" data-name="企鹅电竞" data-en="Penguin Esports">
-<div class="grave-side">
+<article class="grave" data-zone="他杀" data-id="penguin-esports" data-name="企鹅电竞" data-en="Penguin Esports" style="--tilt: 1deg; --d: 240ms; --z: 14px;">
+<button class="stone" type="button" aria-label="打开企鹅电竞的墓，看它的生平">
+
+<span class="s-name">企鹅电竞</span>
+<span class="s-years">2016 — 2022</span>
+</button>
+<div class="grave-detail" hidden>
 <h2>企鹅电竞</h2>
 <p class="en">Penguin Esports</p>
 <p class="dates">2016-07-26 — 2022-06-07 ｜ 享年 5 岁</p>
 <p class="tags">他杀区、普通碑、直播</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">“亲儿子也没能活下来——因为家里已经有两个更能打的哥哥。”</p>
 <p class="cause"><span class="lbl">死因</span>：腾讯为减少内耗弃子保虎牙斗鱼，2022 年 6 月 7 日 23 时 59 分终止运营。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 虎牙 —— 虎牙至今仍在运营。</p>
@@ -670,31 +627,17 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>陪葬品</summary><ul><li>张大仙等头部主播的起航地</li></ul></details>
 </div>
 </article>
-<article class="grave" data-zone="自杀" data-name="开心网" data-en="Kaixin001">
-<div class="grave-side">
-<h2>开心网</h2>
-<p class="en">Kaixin001</p>
-<p class="dates">2008-03 — 2023-11-18 ｜ 享年 15 岁</p>
-<p class="tags">自杀区、普通碑、社交</p>
-</div>
-<div class="grave-main">
-<p class="epitaph">“偷来的菜早吃完了，争来的车位也空了，只剩一句：今天，你开心吗？”</p>
-<p class="cause"><span class="lbl">死因</span>：成也偷菜，败也偷菜；社交游戏热潮退去后用户流失，2023 年 11 月社交游戏停运、网站无法访问。</p>
-<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 微信 —— 微信至今仍在运营，游戏与社交早已合流。</p>
-<p class="wayback"><a href="https://web.archive.org/web/20100103003252/kaixin001.com">遗体瞻仰（时光机）</a></p>
-<details><summary>生平时间线</summary><ul><li>2008-03〔出生〕开心网上线</li><li>2010〔巅峰〕凭“开心农场偷菜”“抢车位”红遍白领圈子，注册用户超 8600 万</li><li>2023-09-18〔转折〕公告称因 Flash 停更，将于 11 月 18 日停运社交游戏</li><li>2023-11-18〔死亡〕社交游戏停运，网站无法访问</li></ul></details>
-<details><summary>陪葬品</summary><ul><li>“开心农场偷菜”“抢车位”的社交游戏玩法</li></ul></details>
-<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果开心网活到 2026，开心农场大概会变成一款种菜养老游戏：偷菜的人老了，菜还在长，争车位的人已经不开车了。</p></details>
-</div>
-</article>
-<article class="grave" data-zone="他杀" data-name="人人网" data-en="Renren">
-<div class="grave-side">
+<article class="grave" data-zone="他杀" data-id="renren" data-name="人人网" data-en="Renren" style="--tilt: 3deg; --d: 300ms; --z: 28px;">
+<button class="stone" type="button" aria-label="打开人人网的墓，看它的生平">
+
+<span class="s-name">人人网</span>
+<span class="s-years">2005 — 2024</span>
+</button>
+<div class="grave-detail" hidden>
 <h2>人人网</h2>
 <p class="en">Renren</p>
 <p class="dates">2005-12-08 — 2024-12-02 ｜ 享年 18 岁</p>
 <p class="tags">他杀区、普通碑、社交</p>
-</div>
-<div class="grave-main">
 <p class="epitaph">“这里埋着整个 80 后、90 后的青春相册，状态还是“新鲜事”，人却再也回不来了。”</p>
 <p class="cause"><span class="lbl">死因</span>：被微信朋友圈抢走用户后长期衰落，最终于 2024 年 12 月 2 日停止服务。</p>
 <p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 微信 —— 微信至今仍在运营，朋友圈接过了人人网当年的校园社交位置。</p>
@@ -703,33 +646,587 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
 <details><summary>陪葬品</summary><ul><li>老用户的新鲜事、相册与聊天记录（2019 年新版人人 App 中得以保留）</li></ul></details>
 <details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果人人网活到 2026，新鲜事里会多出一代人的中年：当年偷菜的人，如今在晒娃、晒体检报告，偶尔还翻得出十年前的相册。</p></details>
 </div>
+</article></div></section>
+<section class="zone-plot" data-zone="自杀" style="--zc: #A98BE0;" aria-label="自杀区"><div class="zone-head"><h2>自杀区</h2><span class="zone-count">共 12 座</span></div><p class="zone-flavor">自杀——自己放弃了自己，留下一句没说完的话。</p><div class="stones"><article class="grave" data-zone="自杀" data-id="google-buzz" data-name="Google Buzz" data-en="Google Buzz" style="--tilt: -3deg; --d: 0ms; --z: 0px;">
+<button class="stone" type="button" aria-label="打开Google Buzz的墓，看它的生平">
+
+<span class="s-name">Google Buzz</span>
+<span class="s-years">2010 — 2011</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>Google Buzz</h2>
+<p class="en">Google Buzz</p>
+<p class="dates">2010-02-09 — 2011-12-15 ｜ 享年 1 岁</p>
+<p class="tags">自杀区、普通碑、社交</p>
+<p class="epitaph">“它把你的通讯录当成了朋友圈，朋友圈没有原谅它。”</p>
+<p class="cause"><span class="lbl">死因</span>：内置于 Gmail 的社交实验，上线即泄露用户联系人隐私，引发诉讼，一年多后被关闭。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Facebook —— Facebook 至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20100212040748/google.com/buzz">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2010-02-09〔出生〕作为 Gmail 内置社交功能发布</li><li>2010-02〔转折〕上线当月即泄露用户联系人隐私，引发诉讼，Google 为此支付 850 万美元和解金</li><li>2011-12-15〔死亡〕关闭</li></ul></details>
+</div>
 </article>
+<article class="grave" data-zone="自杀" data-id="google-wave" data-name="Google Wave" data-en="Google Wave" style="--tilt: -1deg; --d: 60ms; --z: 14px;">
+<button class="stone" type="button" aria-label="打开Google Wave的墓，看它的生平">
+
+<span class="s-name">Google Wave</span>
+<span class="s-years">2009 — 2012</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>Google Wave</h2>
+<p class="en">Google Wave</p>
+<p class="dates">2009-05-27 — 2012-04-30 ｜ 享年 2 岁</p>
+<p class="tags">自杀区、普通碑、工具</p>
+<p class="epitaph">“它让对方看见你正在打字，却没让人明白：这到底是邮件，还是聊天？”</p>
+<p class="cause"><span class="lbl">死因</span>：实时协同的超前实验让人看不懂，Google 于 2010 年停更，2012 年 4 月 30 日关闭服务。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Slack —— Slack 至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20090604095010/wave.google.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2009-05-27〔出生〕在 I/O 大会发布，演示 80 分钟获全场起立鼓掌</li><li>2010〔转折〕Google 停更</li><li>2012-04-30〔死亡〕关闭服务</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>实时协同编辑的思想（活在 Slack、Discord 与在线文档里）</li></ul></details>
+</div>
+</article>
+<article class="grave" data-zone="自杀" data-id="baidu-space" data-name="百度空间" data-en="Baidu Space" style="--tilt: 1deg; --d: 120ms; --z: 28px;">
+<button class="stone" type="button" aria-label="打开百度空间的墓，看它的生平">
+
+<span class="s-name">百度空间</span>
+<span class="s-years">2006 — 2015</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>百度空间</h2>
+<p class="en">Baidu Space</p>
+<p class="dates">2006-07-13 — 2015-05-07 ｜ 享年 8 岁</p>
+<p class="tags">自杀区、普通碑、博客</p>
+<p class="epitaph">“它曾是中文互联网最大的 SNS 之一，死于一次自以为是的改版。”</p>
+<p class="cause"><span class="lbl">死因</span>：强推轻博客改版赶走老用户，又被 QQ 空间与新浪微博夹击，2015 年 5 月 7 日内容迁往百度云后关闭。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 QQ空间 —— QQ空间至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20060707131630/hi.baidu.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2006-07-13〔出生〕上线</li><li>2009〔巅峰〕前后用户数达到巅峰</li><li>2015-04-07〔转折〕宣布关闭，4 月 21 日起停止发文</li><li>2015-05-07〔死亡〕内容迁往百度云后关闭</li></ul></details>
+</div>
+</article>
+<article class="grave" data-zone="自杀" data-id="leeco-phone" data-name="乐视手机" data-en="LeEco Phone" style="--tilt: 3deg; --d: 180ms; --z: 0px;">
+<button class="stone" type="button" aria-label="打开乐视手机的墓，看它的生平">
+
+<span class="s-name">乐视手机</span>
+<span class="s-years">2015 — 2017</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>乐视手机</h2>
+<p class="en">LeEco Phone</p>
+<p class="dates">2015-04-14 — 2017-11 ｜ 享年 2 岁</p>
+<p class="tags">自杀区、普通碑、手机</p>
+<p class="epitaph">“它曾是最快卖出两千万台的新品牌，也是最快学会“生态化反”这个词代价的人。”</p>
+<p class="cause"><span class="lbl">死因</span>：生态补贴硬件、每台倒贴百元，乐视资金链断裂后手机业务于 2017 年停滞离场。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 小米 —— 小米至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20160103024956/le.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2015-04-14〔出生〕发布乐 1、乐 1 Pro 与乐 Max 三款旗舰</li><li>2016〔巅峰〕截至年底出货约 2000 万台，创最快破千万纪录</li><li>2017-11〔死亡〕约 2017 年 11 月，乐视资金链断裂后手机业务停滞离场</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>“生态化反”的商业教训</li></ul></details>
+</div>
+</article>
+<article class="grave" data-zone="自杀" data-id="duomi" data-name="多米音乐" data-en="Duomi Music" style="--tilt: -2deg; --d: 240ms; --z: 14px;">
+<button class="stone cenotaph" type="button" aria-label="打开多米音乐的墓，看它的生平">
+<span class="mark cenotaph" aria-hidden="true"></span>
+<span class="s-name">多米音乐</span>
+<span class="s-years">2009 — 2018</span>
+</button>
+<div class="grave-detail" hidden>
+<h2><span class="mark cenotaph" aria-hidden="true"></span>多米音乐</h2>
+<p class="en">Duomi Music</p>
+<p class="dates">2009-01 — 2018-02-28 ｜ 享年 9 岁</p>
+<p class="tags">自杀区、衣冠冢、音乐</p>
+<p class="epitaph">“它曾是安卓手机里的音乐霸主，死的时候，连一句正式的再见都没有。”</p>
+<p class="cause"><span class="lbl">死因</span>：版权大战中拿不到版权、连年亏损，2018 年 2 月 28 日服务器下架，无限期停止音乐服务。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 QQ音乐 —— QQ音乐至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20120103090329/duomi.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2009-01〔出生〕约 2009 年成立</li><li>2012〔巅峰〕市占率一度过半</li><li>2016〔转折〕挂牌新三板，被称“新三板音乐第一股”</li><li>2018-02-28〔死亡〕服务器下架，无限期停止音乐服务</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>业内首个安卓与苹果版音乐客户端</li></ul></details>
+</div>
+</article>
+<article class="grave" data-zone="自杀" data-id="gionee" data-name="金立手机" data-en="Gionee" style="--tilt: 0deg; --d: 300ms; --z: 28px;">
+<button class="stone" type="button" aria-label="打开金立手机的墓，看它的生平">
+
+<span class="s-name">金立手机</span>
+<span class="s-years">2002 — 2018</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>金立手机</h2>
+<p class="en">Gionee</p>
+<p class="dates">2002-09-16 — 2018-12-10 ｜ 享年 16 岁</p>
+<p class="tags">自杀区、普通碑、手机</p>
+<p class="epitaph">““金品质，立天下”——可惜品质立得住，牌桌立不住。”</p>
+<p class="cause"><span class="lbl">死因</span>：资金链断裂、负债近 211 亿元，2018 年 12 月 10 日法院受理破产清算申请。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 小米 —— 小米至今仍在运营，仍是国内主流手机品牌。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20150509231043/gionee.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2002-09-16〔出生〕创立</li><li>2016〔巅峰〕出货量 4000 万部，居国产第三</li><li>2018〔转折〕资金链断裂、负债近 211 亿元</li><li>2018-12-10〔死亡〕法院受理破产清算申请</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>“金品质，立天下”的广告语</li></ul></details>
+<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果金立活到 2026，金品质立天下的广告大概会换成新面孔，只不过再也没有人敢在发布会上提牌桌的事。</p></details>
+</div>
+</article>
+<article class="grave" data-zone="自杀" data-id="panda-tv" data-name="熊猫直播" data-en="Panda TV" style="--tilt: 2deg; --d: 360ms; --z: 0px;">
+<button class="stone" type="button" aria-label="打开熊猫直播的墓，看它的生平">
+
+<span class="s-name">熊猫直播</span>
+<span class="s-years">2015 — 2019</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>熊猫直播</h2>
+<p class="en">Panda TV</p>
+<p class="dates">2015-09-21 — 2019-03-30 ｜ 享年 3 岁</p>
+<p class="tags">自杀区、普通碑、直播</p>
+<p class="epitaph">“主站流浪计划启动了，工程师断开连接，熊猫却没有回得去的母星。”</p>
+<p class="cause"><span class="lbl">死因</span>：融资断流、主播欠薪，2019 年 3 月 30 日官网发布公告正式关站。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 斗鱼 —— 斗鱼至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20170101035419/panda.tv">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2015-09-21〔出生〕内测</li><li>2015-10-20〔巅峰〕公测首日服务器被挤爆</li><li>2019-03-08〔转折〕官方微博以“主站流浪计划”与用户告别</li><li>2019-03-30〔死亡〕官网发布公告正式关站，已运行 1286 天</li></ul></details>
+<details><summary>遗言</summary><p>最后，不说再见，因为熊猫精神一直在。告别，是为了下次更好的相见。</p></details>
+<details><summary>陪葬品</summary><ul><li>“主站流浪计划”的告别梗</li></ul></details>
+<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果熊猫直播活到 2026，流浪计划大概真流浪成了现实：主播们在虚拟直播间里接着播，熊猫标志还在角落里亮着。</p></details>
+</div>
+</article>
+<article class="grave" data-zone="自杀" data-id="google-plus" data-name="Google+" data-en="Google+" style="--tilt: -3deg; --d: 420ms; --z: 14px;">
+<button class="stone" type="button" aria-label="打开Google+的墓，看它的生平">
+
+<span class="s-name">Google+</span>
+<span class="s-years">2011 — 2019</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>Google+</h2>
+<p class="en">Google+</p>
+<p class="dates">2011-06-28 — 2019-04-02 ｜ 享年 7 岁</p>
+<p class="tags">自杀区、普通碑、社交</p>
+<p class="epitaph">“圈子画得再圆，也圈不住一个愿意每天回来的人。”</p>
+<p class="cause"><span class="lbl">死因</span>：想打败 Facebook 的社交豪赌无人问津，九成用户停留不足五秒，数据泄露加速了它的关闭。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 Facebook —— Facebook 至今仍在运营，仍是全球用户最多的社交平台之一。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20120215235515/plus.google.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2011-06-28〔出生〕发布，主打“圈子”分组与多人视频群聊 Hangout</li><li>2018-10-08〔转折〕Google 宣布关闭个人版：数据漏洞波及约 50 万个账号，九成用户停留不足五秒</li><li>2019-04-02〔死亡〕个人版停止运营</li></ul></details>
+<details><summary>遗言</summary><p>90 percent of Google+ user sessions are less than five seconds.</p></details>
+<details><summary>陪葬品</summary><ul><li>“圈子”分组的社交想法</li><li>Hangout 多人视频群聊</li></ul></details>
+<details><summary>前世今生</summary><p>Google+ → Google Currents（企业版，2019 年更名，2023 年亦停运）</p></details>
+</div>
+</article>
+<article class="grave" data-zone="自杀" data-id="smartisan" data-name="锤子手机 / 坚果手机" data-en="Smartisan" style="--tilt: -1deg; --d: 480ms; --z: 28px;">
+<button class="stone" type="button" aria-label="打开锤子手机 / 坚果手机的墓，看它的生平">
+
+<span class="s-name">锤子手机 / 坚果手机</span>
+<span class="s-years">2014 — 2019</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>锤子手机 / 坚果手机</h2>
+<p class="en">Smartisan</p>
+<p class="dates">2014-05-20 — 2019-10-31 ｜ 享年 5 岁</p>
+<p class="tags">自杀区、普通碑、手机</p>
+<p class="epitaph">““天生骄傲”——它骄傲过，也为骄傲付过账，账单很长，情怀很贵。”</p>
+<p class="cause"><span class="lbl">死因</span>：资金断裂，团队于 2019 年初并入字节跳动，锤子时代随坚果 Pro3 发布而终结。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 小米 —— 小米至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20160103101916/smartisan.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2014-05-20〔出生〕发布首款手机 Smartisan T1，获 iF 设计金奖</li><li>2019〔转折〕团队并入字节跳动</li><li>2019-10-31〔死亡〕坚果 Pro3 发布，标志锤子时代终结</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>Smartisan T1 的 iF 设计金奖</li><li>锤子 OS 的大爆炸、一步等交互设计</li></ul></details>
+<details><summary>前世今生</summary><p>锤子手机 / 坚果手机 → 坚果手机（字节跳动旗下）</p></details>
+<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果锤子手机活到 2026，大爆炸和一步大概会长成一套完整的效率系统，而罗永浩会在发布会上说：这次我们不骄傲了，只认真。</p></details>
+</div>
+</article>
+<article class="grave" data-zone="自杀" data-id="ofo" data-name="ofo小黄车" data-en="ofo" style="--tilt: 1deg; --d: 540ms; --z: 0px;">
+<button class="stone cenotaph" type="button" aria-label="打开ofo小黄车的墓，看它的生平">
+<span class="mark cenotaph" aria-hidden="true"></span>
+<span class="s-name">ofo小黄车</span>
+<span class="s-years">2014 — 2019</span>
+</button>
+<div class="grave-detail" hidden>
+<h2><span class="mark cenotaph" aria-hidden="true"></span>ofo小黄车</h2>
+<p class="en">ofo</p>
+<p class="dates">2014-06 — 2019-12 ｜ 享年 5 岁</p>
+<p class="tags">自杀区、衣冠冢、出行</p>
+<p class="epitaph">“它教会全中国人骑车，也教会全中国人：押金不是存款，是赌注。”</p>
+<p class="cause"><span class="lbl">死因</span>：补贴大战烧光现金，押金退不回，2019 年底业务基本停摆，2020 年官网与 App 已无法使用。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 美团单车 —— 美团单车至今仍在运营，街上还能扫到。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20170511140731/ofo.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2014-06〔出生〕由北大同学创立，是无桩共享单车的开创者</li><li>2018-12〔转折〕线上退押金排队人数过千万</li><li>2019-12〔死亡〕约 2019 年 12 月，业务基本停摆</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>无桩共享单车的开创模式</li><li>线上退押金排队人数过千万的纪录</li></ul></details>
+<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果 ofo 活到 2026，小黄车大概会换上新锁、还清押金，在某个城市的角落里重新出现，像什么都没发生过一样。</p></details>
+</div>
+</article>
+<article class="grave" data-zone="自杀" data-id="chushou" data-name="触手直播" data-en="Chushou TV" style="--tilt: 3deg; --d: 600ms; --z: 14px;">
+<button class="stone" type="button" aria-label="打开触手直播的墓，看它的生平">
+
+<span class="s-name">触手直播</span>
+<span class="s-years">2015 — 2020</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>触手直播</h2>
+<p class="en">Chushou TV</p>
+<p class="dates">2015-07 — 2020-07-03 ｜ 享年 5 岁</p>
+<p class="tags">自杀区、普通碑、直播</p>
+<p class="epitaph">““触手不倒，陪你到老”——这句话，成了它最后的弹幕。”</p>
+<p class="cause"><span class="lbl">死因</span>：资金链断裂、主播欠薪，2020 年 7 月 3 日 0 点服务器关闭，官网与 App 无法打开。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 虎牙 —— 虎牙至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20180921052546/chushou.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2015-07〔出生〕上线，国内最早的手游直播平台</li><li>2015-11〔巅峰〕上线四个月注册用户达 200 万</li><li>2020-03〔转折〕停服前四个月，活跃用户规模仍排游戏直播第三</li><li>2020-07-03〔死亡〕0 点服务器关闭，官网与 App 无法打开</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>手游直播的开创模式</li></ul></details>
+</div>
+</article>
+<article class="grave" data-zone="自杀" data-id="kaixin001" data-name="开心网" data-en="Kaixin001" style="--tilt: -2deg; --d: 660ms; --z: 28px;">
+<button class="stone" type="button" aria-label="打开开心网的墓，看它的生平">
+
+<span class="s-name">开心网</span>
+<span class="s-years">2008 — 2023</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>开心网</h2>
+<p class="en">Kaixin001</p>
+<p class="dates">2008-03 — 2023-11-18 ｜ 享年 15 岁</p>
+<p class="tags">自杀区、普通碑、社交</p>
+<p class="epitaph">“偷来的菜早吃完了，争来的车位也空了，只剩一句：今天，你开心吗？”</p>
+<p class="cause"><span class="lbl">死因</span>：成也偷菜，败也偷菜；社交游戏热潮退去后用户流失，2023 年 11 月社交游戏停运、网站无法访问。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 微信 —— 微信至今仍在运营，游戏与社交早已合流。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20100103003252/kaixin001.com">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2008-03〔出生〕开心网上线</li><li>2010〔巅峰〕凭“开心农场偷菜”“抢车位”红遍白领圈子，注册用户超 8600 万</li><li>2023-09-18〔转折〕公告称因 Flash 停更，将于 11 月 18 日停运社交游戏</li><li>2023-11-18〔死亡〕社交游戏停运，网站无法访问</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>“开心农场偷菜”“抢车位”的社交游戏玩法</li></ul></details>
+<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果开心网活到 2026，开心农场大概会变成一款种菜养老游戏：偷菜的人老了，菜还在长，争车位的人已经不开车了。</p></details>
+</div>
+</article></div></section>
+<section class="zone-plot" data-zone="夭折" style="--zc: #7FB8DE;" aria-label="夭折区"><div class="zone-head"><h2>夭折区</h2><span class="zone-count">共 1 座</span></div><p class="zone-flavor">夭折——还没来得及长大，就先走了。</p><div class="stones"><article class="grave" data-zone="夭折" data-id="liaotianbao" data-name="聊天宝" data-en="Bullet Messenger / ChatBao" style="--tilt: -3deg; --d: 0ms; --z: 0px;">
+<button class="stone" type="button" aria-label="打开聊天宝的墓，看它的生平">
+
+<span class="s-name">聊天宝</span>
+<span class="s-years">2018 — 2019</span>
+</button>
+<div class="grave-detail" hidden>
+<h2>聊天宝</h2>
+<p class="en">Bullet Messenger / ChatBao</p>
+<p class="dates">2018-08-20 — 2019-03-05 ｜ 享年 不满 1 岁</p>
+<p class="tags">夭折区、普通碑、通讯</p>
+<p class="epitaph">“它飞得像子弹，落地却像烟花——亮了七个月，够了。”</p>
+<p class="cause"><span class="lbl">死因</span>：子弹短信改名聊天宝后烧钱拉新难续，团队于 2019 年 3 月 5 日就地解散。</p>
+<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 微信 —— 微信至今仍在运营。</p>
+<p class="wayback"><a href="https://web.archive.org/web/20190727204114/liaotianbao.cn">遗体瞻仰（时光机）</a></p>
+<details><summary>生平时间线</summary><ul><li>2018-08-20〔出生〕前身子弹短信发布，上线 7 天获 150 万美元融资传闻</li><li>2019-01-15〔转折〕罗永浩为聊天宝站台发布</li><li>2019-03-05〔死亡〕团队就地解散</li></ul></details>
+<details><summary>陪葬品</summary><ul><li>子弹短信的语音转文字交互（语音识别率可达 97%）</li><li>全局悬浮球快捷发送</li></ul></details>
+<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：如果聊天宝活到 2026，子弹短信的语音转文字会变成 AI 会议纪要的祖师爷，悬浮球还在屏幕边上，等着人随手一点。</p></details>
+</div>
+</article></div></section>
 </main>
 <p id="empty">没有找到这座墓，换个名字或者换个墓区试试。</p>
 <footer>赛博墓场 · 数据来源 data/graves.json ｜ 墓志铭为原创写作 ｜ 招魂内容纯属虚构 ｜ 时光机链接指向 web.archive.org</footer>
+<div id="sheet-backdrop" hidden></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="墓碑详情" hidden>
+<div class="sheet-card">
+<button id="sheet-close" type="button" aria-label="关闭">×</button>
+<div id="sheet-body"></div>
+<div class="sheet-foot">
+<button id="sheet-prev" type="button">← 上一座</button>
+<button id="incense-btn" type="button"><span class="flame-dot" aria-hidden="true"></span>上香 <span id="incense-count">0</span></button>
+<button id="sheet-next" type="button">下一座 →</button>
+</div>
+</div>
+</div>
 <script>
 (function () {
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- 星空：分层星 + 银河带 + 星云 + 流星 + 萤火虫 ---------- */
+  var sky = document.getElementById('sky');
+  var ctx = sky.getContext('2d');
+  var W = 0, H = 0;
+  var mouse = { x: -9999, y: -9999 };
+  var scrollY = 0;
+  var layers = [];
+  var nebulae = [];
+  var fireflies = [];
+  var meteors = [];
+  var raf = null;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function makeStars(count, sizeMin, sizeMax, alphaMin, alphaMax, twMin, twMax, par) {
+    var arr = [];
+    for (var i = 0; i < count; i++) {
+      arr.push({
+        x: Math.random(), y: Math.random(),
+        r: rand(sizeMin, sizeMax),
+        a: rand(alphaMin, alphaMax),
+        tw: rand(twMin, twMax),
+        ph: rand(0, Math.PI * 2),
+        par: par,
+        warm: Math.random() < 0.22
+      });
+    }
+    return arr;
+  }
+
+  function initSky() {
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    sky.width = Math.floor(W * DPR);
+    sky.height = Math.floor(H * DPR);
+    sky.style.width = W + 'px';
+    sky.style.height = H + 'px';
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    var density = (W * H) / 14000;
+    layers = [
+      makeStars(Math.floor(density * 2.2), 0.4, 1.0, 0.12, 0.4, 0.0006, 0.002, 0.006),
+      makeStars(Math.floor(density * 1.0), 0.8, 1.7, 0.3, 0.65, 0.001, 0.0035, 0.016),
+      makeStars(Math.floor(density * 0.42), 1.5, 2.6, 0.5, 0.95, 0.002, 0.005, 0.038)
+    ];
+    var milky = [];
+    var mi;
+    for (mi = 0; mi < Math.floor(density * 2.6); mi++) {
+      var t = Math.random();
+      milky.push({
+        x: t + rand(-0.06, 0.06),
+        y: t * 0.72 + rand(-0.05, 0.05),
+        r: rand(0.3, 0.9), a: rand(0.05, 0.22),
+        tw: rand(0.0004, 0.0012), ph: rand(0, Math.PI * 2), par: 0.01, warm: false
+      });
+    }
+    layers.push(milky);
+    nebulae = [
+      { x: 0.22, y: 0.24, r: 0.42, hue: '88, 60, 160', a: 0.05, drift: 0.00004, ph: 0 },
+      { x: 0.78, y: 0.62, r: 0.5, hue: '40, 90, 130', a: 0.045, drift: -0.00003, ph: 2 },
+      { x: 0.55, y: 0.12, r: 0.36, hue: '150, 70, 90', a: 0.04, drift: 0.00005, ph: 4 }
+    ];
+    fireflies = [];
+    var n = Math.max(10, Math.min(22, Math.floor(W / 70)));
+    var j;
+    for (j = 0; j < n; j++) {
+      fireflies.push({
+        x: Math.random(), y: rand(0.45, 0.98),
+        vx: rand(-0.00012, 0.00012), vy: rand(-0.00008, 0.00008),
+        ph: rand(0, Math.PI * 2), tw: rand(0.001, 0.0028),
+        r: rand(1.4, 2.6), hue: Math.random() < 0.7 ? '255, 201, 120' : '190, 224, 138'
+      });
+    }
+  }
+
+  function drawStar(s, t) {
+    var px = (mouse.x - W / 2) * s.par;
+    var py = (mouse.y - H / 2) * s.par + scrollY * s.par * 0.6;
+    var x = s.x * W + px;
+    var y = s.y * H + py;
+    var a = s.a * (0.55 + 0.45 * Math.sin(t * s.tw + s.ph));
+    if (a <= 0.02) return;
+    ctx.beginPath();
+    ctx.arc(x, y, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = s.warm ? 'rgba(255, 224, 178, ' + a + ')' : 'rgba(226, 233, 255, ' + a + ')';
+    ctx.fill();
+    if (s.r >= 1.6) {
+      var g = ctx.createRadialGradient(x, y, 0, x, y, s.r * 4);
+      g.addColorStop(0, 'rgba(255, 255, 255, ' + (a * 0.28) + ')');
+      g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(x, y, s.r * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawFrame(t) {
+    ctx.clearRect(0, 0, W, H);
+    var i, j;
+    for (i = 0; i < nebulae.length; i++) {
+      var nb = nebulae[i];
+      var nx = (nb.x + Math.sin(t * nb.drift + nb.ph) * 0.02) * W;
+      var ny = nb.y * H;
+      var nr = nb.r * Math.max(W, H) * (0.92 + 0.08 * Math.sin(t * 0.00012 + nb.ph));
+      var ng = ctx.createRadialGradient(nx, ny, 0, nx, ny, nr);
+      ng.addColorStop(0, 'rgba(' + nb.hue + ', ' + nb.a + ')');
+      ng.addColorStop(1, 'rgba(' + nb.hue + ', 0)');
+      ctx.fillStyle = ng;
+      ctx.fillRect(nx - nr, ny - nr, nr * 2, nr * 2);
+    }
+    for (i = 0; i < layers.length; i++) {
+      for (j = 0; j < layers[i].length; j++) drawStar(layers[i][j], t);
+    }
+    if (meteors.length === 0 && Math.random() < 0.006) {
+      meteors.push({ x: rand(0.1, 0.75) * W, y: rand(0.02, 0.3) * H, vx: rand(5, 8), vy: rand(2.4, 3.6), life: 1 });
+    }
+    for (i = meteors.length - 1; i >= 0; i--) {
+      var m = meteors[i];
+      var grad = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 16, m.y - m.vy * 16);
+      grad.addColorStop(0, 'rgba(255, 255, 255, ' + (0.9 * m.life) + ')');
+      grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(m.x, m.y);
+      ctx.lineTo(m.x - m.vx * 16, m.y - m.vy * 16);
+      ctx.stroke();
+      m.x += m.vx; m.y += m.vy; m.life -= 0.016;
+      if (m.life <= 0 || m.x > W + 200) meteors.splice(i, 1);
+    }
+    for (i = 0; i < fireflies.length; i++) {
+      var f = fireflies[i];
+      f.x += f.vx + Math.sin(t * 0.0004 + f.ph) * 0.00006;
+      f.y += f.vy + Math.cos(t * 0.0005 + f.ph) * 0.00005;
+      if (f.x < -0.02) f.x = 1.02; if (f.x > 1.02) f.x = -0.02;
+      if (f.y < 0.4) f.y = 0.4; if (f.y > 1.0) f.y = 1.0;
+      var fa = 0.35 + 0.65 * Math.abs(Math.sin(t * f.tw + f.ph));
+      var fx = f.x * W + (mouse.x - W / 2) * 0.012;
+      var fy = f.y * H + (mouse.y - H / 2) * 0.012;
+      var fg = ctx.createRadialGradient(fx, fy, 0, fx, fy, f.r * 5);
+      fg.addColorStop(0, 'rgba(' + f.hue + ', ' + (0.85 * fa) + ')');
+      fg.addColorStop(0.4, 'rgba(' + f.hue + ', ' + (0.25 * fa) + ')');
+      fg.addColorStop(1, 'rgba(' + f.hue + ', 0)');
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.arc(fx, fy, f.r * 5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function loop(t) {
+    drawFrame(t);
+    raf = requestAnimationFrame(loop);
+  }
+
+  function startSky() {
+    if (reduceMotion) { drawFrame(1200); return; }
+    if (raf === null) raf = requestAnimationFrame(loop);
+  }
+  function stopSky() {
+    if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+  }
+
+  initSky();
+  startSky();
+  window.addEventListener('resize', function () { initSky(); if (reduceMotion) drawFrame(1200); });
+  window.addEventListener('mousemove', function (e) { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('scroll', function () { scrollY = window.scrollY || 0; }, { passive: true });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopSky(); else startSky();
+  });
+
+  /* ---------- 守墓人老钟：每天换一句 ---------- */
+  var keeperLines = [
+    '今晚月色正好，慢慢逛，别急着走。',
+    '人来看墓，都是来看自己的青春。',
+    '这儿的墓碑，点一下就能听它讲故事。',
+    '香火不用多，一炷心意就够了。',
+    '有的墓看着小，生前可红过。',
+    '夜深了，萤火虫出来，就说明墓场醒了。'
+  ];
+  var keeperEl = document.getElementById('keeper-line');
+  if (keeperEl) {
+    var dayNo = Math.floor(Date.now() / 86400000);
+    keeperEl.textContent = '守墓人老钟：' + keeperLines[dayNo % keeperLines.length];
+  }
+
+  /* ---------- 墓碑入场：滚到哪亮到哪 ---------- */
+  var graves = Array.prototype.slice.call(document.querySelectorAll('.grave'));
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.15 });
+    graves.forEach(function (g) { io.observe(g); });
+  } else {
+    graves.forEach(function (g) { g.classList.add('in'); });
+  }
+
+  /* ---------- 点碑开卷：详情卷轴 ---------- */
+  var sheet = document.getElementById('sheet');
+  var sheetBody = document.getElementById('sheet-body');
+  var backdrop = document.getElementById('sheet-backdrop');
+  var current = null;
+
+  function visibleGraves() {
+    return graves.filter(function (g) { return !g.classList.contains('hide'); });
+  }
+
+  var incenseMemory = {};
+  function readIncense(id) {
+    return incenseMemory[id] || 0;
+  }
+  function writeIncense(id, n) {
+    incenseMemory[id] = n;
+  }
+
+  function openSheet(article) {
+    current = article;
+    var detail = article.querySelector('.grave-detail');
+    sheetBody.innerHTML = detail ? detail.innerHTML : '';
+    var countEl = document.getElementById('incense-count');
+    if (countEl) countEl.textContent = String(readIncense(article.dataset.id || article.dataset.name));
+    graves.forEach(function (g) {
+      var b = g.querySelector('.stone');
+      if (b) b.classList.toggle('open', g === article);
+    });
+    backdrop.hidden = false;
+    sheet.hidden = false;
+    document.body.style.overflow = 'hidden';
+    var closeBtn = document.getElementById('sheet-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeSheet() {
+    current = null;
+    backdrop.hidden = true;
+    sheet.hidden = true;
+    document.body.style.overflow = '';
+    graves.forEach(function (g) {
+      var b = g.querySelector('.stone');
+      if (b) b.classList.remove('open');
+    });
+  }
+
+  function stepSheet(dir) {
+    if (!current) return;
+    var list = visibleGraves();
+    var i = list.indexOf(current);
+    if (i === -1) return;
+    var next = list[(i + dir + list.length) % list.length];
+    if (next) openSheet(next);
+  }
+
+  graves.forEach(function (article) {
+    var btn = article.querySelector('.stone');
+    if (btn) btn.addEventListener('click', function () { openSheet(article); });
+  });
+  document.getElementById('sheet-close').addEventListener('click', closeSheet);
+  backdrop.addEventListener('click', closeSheet);
+  document.getElementById('sheet-prev').addEventListener('click', function () { stepSheet(-1); });
+  document.getElementById('sheet-next').addEventListener('click', function () { stepSheet(1); });
+  document.getElementById('incense-btn').addEventListener('click', function () {
+    if (!current) return;
+    var id = current.dataset.id || current.dataset.name;
+    var n = readIncense(id) + 1;
+    writeIncense(id, n);
+    var countEl = document.getElementById('incense-count');
+    if (countEl) countEl.textContent = String(n);
+    var pop = document.createElement('span');
+    pop.className = 'incense-pop';
+    pop.textContent = '+1 炷香';
+    this.appendChild(pop);
+    setTimeout(function () { if (pop.parentNode) pop.parentNode.removeChild(pop); }, 1300);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !sheet.hidden) closeSheet();
+  });
+
+  /* ---------- 搜索 + 墓区筛选 ---------- */
   var activeZone = '全部';
   var query = '';
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.grave'));
   var empty = document.getElementById('empty');
+  var resultCount = document.getElementById('result-count');
+  var plots = Array.prototype.slice.call(document.querySelectorAll('.zone-plot'));
+
   function applyFilter() {
     var shown = 0;
-    rows.forEach(function (row) {
+    graves.forEach(function (row) {
       var okZone = activeZone === '全部' || row.dataset.zone === activeZone;
       var okQuery = !query || row.dataset.name.indexOf(query) !== -1 || row.dataset.en.toLowerCase().indexOf(query.toLowerCase()) !== -1;
       row.classList.toggle('hide', !(okZone && okQuery));
+      row.classList.toggle('hit', !!query && okZone && okQuery);
       if (okZone && okQuery) shown++;
     });
+    plots.forEach(function (plot) {
+      var zone = plot.dataset.zone;
+      plot.classList.toggle('hide', activeZone !== '全部' && zone !== activeZone);
+    });
     empty.classList.toggle('show', shown === 0);
+    if (resultCount) {
+      resultCount.textContent = (query || activeZone !== '全部') ? '找到 ' + shown + ' 座墓' : '';
+    }
   }
-  function applyFilterSmooth() {
-    rows.forEach(function (row) { row.classList.add('fading'); });
-    setTimeout(function () {
-      applyFilter();
-      rows.forEach(function (row) { row.classList.remove('fading'); });
-    }, 180);
-  }
+
   document.getElementById('search').addEventListener('input', function (e) {
     query = e.target.value.trim();
     applyFilter();
@@ -739,10 +1236,15 @@ footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(-
       document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
       activeZone = btn.dataset.zone;
-      applyFilterSmooth();
+      applyFilter();
+      if (activeZone !== '全部' && !reduceMotion) {
+        var plot = document.querySelector('.zone-plot[data-zone="' + activeZone + '"]');
+        if (plot) plot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     });
   });
 })();
 </script>
+<noscript><style>.grave { opacity: 1 !important; transform: none !important; }</style></noscript>
 </body>
 </html>
