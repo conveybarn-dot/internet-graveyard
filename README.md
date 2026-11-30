@@ -1,6 +1,7 @@
 ![赛博墓场](assets/banner.png)
 
 # 🪦 赛博墓场 · Internet Graveyard
+🌐 在线体验：https://conveybarn-dot.github.io/internet-graveyard/
 
 > 这里安葬着那些曾经红极一时、如今只剩回忆的互联网产品。
 > 每一座墓，都是一段中国互联网史。
