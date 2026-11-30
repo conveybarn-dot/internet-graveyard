@@ -1032,87 +1032,97 @@ def cmd_tombstone(args: argparse.Namespace) -> int:
 
 HTML_CSS = """
 * { box-sizing: border-box; }
-body { margin: 0; background: #0b1020; color: #e8e6df; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; overflow-x: hidden; }
-#fireflies { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-.firefly { position: absolute; border-radius: 50%; background: #ffe9a3; box-shadow: 0 0 8px 2px rgba(255, 233, 163, .55); animation: drift linear infinite, blink ease-in-out infinite alternate; opacity: .7; }
-@keyframes drift { from { transform: translateY(0); } to { transform: translateY(-70px); } }
-@keyframes blink { from { opacity: .15; } to { opacity: .9; } }
-.hero { position: relative; z-index: 2; text-align: center; padding: 56px 20px 30px; background: linear-gradient(180deg, #101a33 0%, #0b1020 100%); }
-.moon { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffbe8, #e8dfae 60%, #c9bd7f); box-shadow: 0 0 46px 12px rgba(255, 248, 210, .28); }
-.candle { display: inline-block; margin-top: 6px; }
-.candle .stick { width: 10px; height: 34px; margin: 0 auto; background: linear-gradient(90deg, #f3ead2, #d8c9a3); border-radius: 3px; }
-.candle .flame { display: block; width: 12px; height: 20px; margin: 0 auto 2px; background: radial-gradient(ellipse at 50% 80%, #fff3b0, #ff9d2e 65%, rgba(255, 80, 20, 0)); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; transform-origin: 50% 100%; animation: flicker 1.6s ease-in-out infinite; }
-@keyframes flicker { 0%, 100% { transform: scale(1) rotate(-2deg); opacity: .95; } 30% { transform: scale(1.08, 1.15) rotate(2deg); opacity: 1; } 60% { transform: scale(.94, .9) rotate(-3deg); opacity: .8; } }
-.hero h1 { margin: 8px 0 4px; font-size: 2.2rem; letter-spacing: .12em; }
-.hero .sub { color: #b9c0d4; margin: 4px 0 12px; }
-.today-banner { display: inline-block; background: rgba(255, 233, 163, .1); border: 1px solid rgba(255, 233, 163, .4); color: #ffe9a3; border-radius: 999px; padding: 6px 16px; font-size: .95rem; margin: 6px 0; }
-.stats { color: #8b93ad; font-size: .9rem; }
-.controls { position: sticky; top: 0; z-index: 5; background: rgba(11, 16, 32, .92); backdrop-filter: blur(6px); padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; border-bottom: 1px solid #232c49; }
-#search { flex: 1 1 220px; max-width: 340px; padding: 9px 14px; border-radius: 999px; border: 1px solid #33406b; background: #151d33; color: #e8e6df; font-size: 1rem; outline: none; }
-#search:focus { border-color: #ffe9a3; }
-.filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.filter-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid #33406b; background: transparent; color: #c6cede; cursor: pointer; font-size: .95rem; transition: background .25s, color .25s, border-color .25s; }
-.filter-btn:hover { border-color: #ffe9a3; }
-.filter-btn.active { background: #ffe9a3; color: #1a2036; border-color: #ffe9a3; }
-#grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; padding: 26px 20px 40px; max-width: 1200px; margin: 0 auto; }
-.card { background: linear-gradient(180deg, #1a2340, #141b31); border: 1px solid #2a355c; border-radius: 14px 14px 6px 6px; padding: 20px 18px 16px; position: relative; transition: transform .3s ease, box-shadow .3s ease, opacity .3s ease; }
-.card::before { content: ""; display: block; width: 56px; height: 6px; margin: 0 auto 12px; border-radius: 3px; background: linear-gradient(90deg, #3a466e, #57648f, #3a466e); }
-.card:hover { transform: translateY(-6px); box-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 233, 163, .35); }
-.card.fading { opacity: 0; transform: scale(.97); }
-.card.hide { display: none; }
-.card h2 { margin: 0 0 2px; font-size: 1.25rem; }
-.card .en { color: #8b93ad; font-size: .85rem; margin: 0 0 8px; }
-.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-.badge { font-size: .78rem; padding: 2px 9px; border-radius: 999px; border: 1px solid #4a587f; color: #c6cede; }
-.badge.zone { border-color: #8a6d9e; color: #d9c2ec; }
-.badge.tier { border-color: #9e8a5a; color: #ffe9a3; }
-.card .dates { color: #aab2cc; font-size: .92rem; margin: 0 0 8px; }
-.card .epitaph { font-style: italic; color: #f0ead2; margin: 0 0 8px; }
-.card .cause { color: #b9c0d4; font-size: .92rem; margin: 0 0 8px; }
-.card .rival { color: #e8a0a0; font-size: .92rem; margin: 0 0 8px; }
-.card .wayback a { color: #9ec5ff; font-size: .9rem; }
-.card details { margin-top: 10px; border-top: 1px dashed #2a355c; padding-top: 8px; font-size: .92rem; color: #c6cede; }
-.card summary { cursor: pointer; color: #ffe9a3; }
-.card details ul { margin: 6px 0; padding-left: 18px; }
-.reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-footer { position: relative; z-index: 2; text-align: center; color: #8b93ad; font-size: .85rem; padding: 10px 16px 34px; }
+:root {
+  --paper: #F3EDE0;
+  --ink: #221E19;
+  --seal: #A63A28;
+  --amber: #A97B1F;
+  --stone: #6E675C;
+  --hairline: #D9CFBB;
+  --serif: "Songti SC", "Noto Serif CJK SC", "STSong", serif;
+  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); line-height: 1.7; }
+:focus-visible { outline: 2px solid var(--seal); outline-offset: 2px; }
+.masthead { max-width: 880px; margin: 0 auto; padding: 56px 24px 0; }
+.masthead-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; border-top: 3px solid var(--ink); padding-top: 22px; }
+.masthead h1 { font-family: var(--serif); font-size: 3rem; line-height: 1.15; margin: 0; letter-spacing: .06em; font-weight: 700; }
+.masthead .sub { font-family: var(--serif); font-size: 1.05rem; color: var(--stone); margin: 12px 0 0; }
+.seal { flex: none; width: 84px; height: 84px; border: 3px solid var(--seal); border-radius: 6px; color: var(--seal); display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 3rem; font-weight: 700; transform: rotate(-4deg); margin-top: 4px; animation: stamp .5s ease-out both; }
+@keyframes stamp { from { opacity: 0; transform: rotate(-4deg) scale(1.14); } to { opacity: 1; transform: rotate(-4deg) scale(1); } }
+.notice { max-width: 880px; margin: 30px auto 0; padding: 0 24px; }
+.today-banner { border-left: 3px solid var(--seal); padding: 2px 0 2px 14px; font-family: var(--serif); font-size: 1.05rem; margin: 0; }
+.today-banner.anniversary { border-left-color: var(--amber); }
+.stats { max-width: 880px; margin: 12px auto 0; padding: 0 24px; color: var(--stone); font-size: .95rem; }
+.controls { max-width: 880px; margin: 26px auto 0; padding: 0 24px 18px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; border-bottom: 1px solid var(--hairline); }
+.search-wrap { flex: 1 1 260px; }
+.search-wrap label { display: block; font-size: .85rem; color: var(--stone); margin-bottom: 2px; }
+#search { width: 100%; border: none; border-bottom: 1px solid var(--ink); background: transparent; color: var(--ink); font-family: var(--serif); font-size: 1.1rem; padding: 6px 2px; outline: none; border-radius: 0; }
+#search:focus { border-bottom-color: var(--seal); }
+#search::placeholder { color: #A39A89; }
+.filters { display: flex; gap: 20px; flex-wrap: wrap; padding-bottom: 8px; }
+.filter-btn { background: none; border: none; padding: 0 0 2px; font-family: var(--serif); font-size: 1.05rem; color: var(--stone); cursor: pointer; border-bottom: 2px solid transparent; }
+.filter-btn:hover { color: var(--ink); }
+.filter-btn.active { color: var(--seal); border-bottom-color: var(--seal); }
+#register { max-width: 880px; margin: 0 auto; padding: 0 24px 40px; }
+.grave { display: grid; grid-template-columns: 230px 1fr; gap: 8px 32px; padding: 26px 0; border-bottom: 1px solid var(--hairline); transition: opacity .25s ease; }
+.grave.hide { display: none; }
+.grave.fading { opacity: 0; }
+.grave h2 { font-family: var(--serif); font-size: 1.6rem; line-height: 1.3; margin: 0 0 4px; font-weight: 700; }
+.grave h2 .mark { display: inline-block; width: 10px; height: 10px; margin-right: 9px; vertical-align: 2px; }
+.grave h2 .mark.martyr { background: var(--seal); }
+.grave h2 .mark.cenotaph { border: 1.5px solid var(--seal); background: transparent; }
+.grave .en { color: var(--stone); font-size: .85rem; margin: 0 0 6px; }
+.grave .dates { font-family: var(--serif); font-size: .98rem; margin: 0 0 6px; }
+.grave .tags { font-size: .85rem; color: var(--stone); margin: 0; }
+.grave .epitaph { font-family: var(--serif); font-size: 1.25rem; line-height: 1.7; margin: 2px 0 10px; }
+.grave .cause { margin: 0 0 8px; font-size: .98rem; }
+.grave .rival { margin: 0 0 8px; font-size: .98rem; }
+.grave .lbl { color: var(--seal); font-family: var(--serif); }
+.grave .wayback { margin: 0; }
+.grave .wayback a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; font-size: .92rem; }
+.grave .wayback a:hover { color: var(--seal); }
+.grave details { margin-top: 12px; font-size: .95rem; }
+.grave summary { cursor: pointer; font-family: var(--serif); color: var(--seal); }
+.grave details ul { margin: 8px 0; padding-left: 20px; }
+.grave details p { margin: 8px 0; }
+#empty { display: none; max-width: 880px; margin: 0 auto; padding: 44px 24px; font-family: var(--serif); font-size: 1.1rem; color: var(--stone); }
+#empty.show { display: block; }
+footer { max-width: 880px; margin: 0 auto; padding: 14px 24px 48px; color: var(--stone); font-size: .85rem; border-top: 3px solid var(--ink); }
+@media (max-width: 640px) {
+  .masthead { padding-top: 36px; }
+  .masthead h1 { font-size: 2.2rem; }
+  .seal { width: 64px; height: 64px; font-size: 2.2rem; border-width: 2px; }
+  .grave { grid-template-columns: 1fr; gap: 2px; padding: 22px 0; }
+  .grave .epitaph { font-size: 1.15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal { animation: none; }
+  .grave { transition: none; }
+}
 """
 
 HTML_JS = """
 (function () {
-  var box = document.getElementById('fireflies');
-  for (var i = 0; i < 24; i++) {
-    var f = document.createElement('span');
-    f.className = 'firefly';
-    var size = 3 + Math.random() * 4;
-    f.style.width = size + 'px';
-    f.style.height = size + 'px';
-    f.style.left = (Math.random() * 100) + 'vw';
-    f.style.top = (20 + Math.random() * 80) + 'vh';
-    f.style.animationDuration = (7 + Math.random() * 9) + 's, ' + (1.4 + Math.random() * 2) + 's';
-    f.style.animationDelay = (-Math.random() * 10) + 's, ' + (-Math.random() * 2) + 's';
-    box.appendChild(f);
-  }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   var activeZone = '全部';
   var query = '';
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.grave'));
+  var empty = document.getElementById('empty');
   function applyFilter() {
-    cards.forEach(function (card) {
-      var okZone = activeZone === '全部' || card.dataset.zone === activeZone;
-      var okQuery = !query || card.dataset.name.indexOf(query) !== -1 || card.dataset.en.toLowerCase().indexOf(query.toLowerCase()) !== -1;
-      card.classList.toggle('hide', !(okZone && okQuery));
+    var shown = 0;
+    rows.forEach(function (row) {
+      var okZone = activeZone === '全部' || row.dataset.zone === activeZone;
+      var okQuery = !query || row.dataset.name.indexOf(query) !== -1 || row.dataset.en.toLowerCase().indexOf(query.toLowerCase()) !== -1;
+      row.classList.toggle('hide', !(okZone && okQuery));
+      if (okZone && okQuery) shown++;
     });
+    empty.classList.toggle('show', shown === 0);
   }
   function applyFilterSmooth() {
-    cards.forEach(function (card) { card.classList.add('fading'); });
+    rows.forEach(function (row) { row.classList.add('fading'); });
     setTimeout(function () {
       applyFilter();
-      cards.forEach(function (card) { card.classList.remove('fading'); });
+      rows.forEach(function (row) { row.classList.remove('fading'); });
     }, 180);
   }
   document.getElementById('search').addEventListener('input', function (e) {
@@ -1135,21 +1145,28 @@ def _grave_card_html(grave: dict) -> str:
     esc = _html.escape
     name = esc(grave["name"])
     name_en = esc(grave["name_en"])
+    tier = grave.get("tier", "")
+    if tier == "烈士碑":
+        mark = '<span class="mark martyr" aria-hidden="true"></span>'
+    elif tier == "衣冠冢":
+        mark = '<span class="mark cenotaph" aria-hidden="true"></span>'
+    else:
+        mark = ""
     lines = [
-        f'<article class="card reveal" data-zone="{esc(grave.get("zone", ""))}" '
+        f'<article class="grave" data-zone="{esc(grave.get("zone", ""))}" '
         f'data-name="{name}" data-en="{name_en}">',
-        f"<h2>🪦 {name}</h2>",
+        '<div class="grave-side">',
+        f"<h2>{mark}{name}</h2>",
         f'<p class="en">{name_en}</p>',
-        '<div class="badges">'
-        f'<span class="badge zone">{esc(grave.get("zone", ""))}区</span>'
-        f'<span class="badge tier">{esc(grave.get("tier", ""))}</span>'
-        f'<span class="badge">{esc(grave["category"])}</span></div>',
         f'<p class="dates">{esc(grave["born"])} — {esc(grave["died"])} ｜ 享年 {age_text(grave["age_years"])}</p>',
+        f'<p class="tags">{esc(grave.get("zone", ""))}区、{esc(tier)}、{esc(grave["category"])}</p>',
+        "</div>",
+        '<div class="grave-main">',
         f'<p class="epitaph">“{esc(grave["epitaph"])}”</p>',
-        f'<p class="cause">死因：{esc(grave["cause_of_death"])}</p>',
+        f'<p class="cause"><span class="lbl">死因</span>：{esc(grave["cause_of_death"])}</p>',
     ]
     if grave.get("rival"):
-        lines.append(f'<p class="rival">扎心对照：活着的对手是 {esc(grave["rival"]["name"])} —— {esc(grave["rival"]["note"])}</p>')
+        lines.append(f'<p class="rival"><span class="lbl">扎心对照</span>：活着的对手是 {esc(grave["rival"]["name"])} —— {esc(grave["rival"]["note"])}</p>')
     if grave.get("wayback"):
         url = esc(grave["wayback"], quote=True)
         lines.append(f'<p class="wayback"><a href="{url}">遗体瞻仰（时光机）</a></p>')
@@ -1170,6 +1187,7 @@ def _grave_card_html(grave: dict) -> str:
     if grave.get("what_if"):
         details.append(f"<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：{esc(grave['what_if'])}</p></details>")
     lines.extend(details)
+    lines.append("</div>")
     lines.append("</article>")
     return "\n".join(lines)
 
@@ -1181,10 +1199,13 @@ def render_html(graves: list[dict], day: date | None = None) -> str:
     if anniversaries:
         banner = "今日忌日：" + "、".join(
             f"{g['name']}（去世 {n} 周年）" for g, n in anniversaries)
+        banner_class = "today-banner anniversary"
     else:
         banner = "今日无产品忌日，墓场清静。"
+        banner_class = "today-banner"
     by_zone = Counter(g.get("zone", "？") for g in graves)
-    zone_text = " ｜ ".join(f"{zone}{by_zone.get(zone, 0)}座" for zone in ZONES)
+    zone_text = "、".join(f"{zone}{by_zone.get(zone, 0)}座" for zone in ZONES)
+    stats_text = f"共 {len(graves)} 座墓，其中{zone_text}。"
     cards = "\n".join(_grave_card_html(g) for g in sorted(graves, key=lambda g: g["died"]))
     filter_buttons = "".join(
         f'<button class="filter-btn{" active" if z == "全部" else ""}" data-zone="{z}">{z}</button>'
@@ -1199,22 +1220,29 @@ def render_html(graves: list[dict], day: date | None = None) -> str:
         "<style>" + HTML_CSS + "</style>",
         "</head>",
         "<body>",
-        '<div id="fireflies" aria-hidden="true"></div>',
-        '<header class="hero">',
-        '<div class="moon"></div>',
-        '<div class="candle"><span class="flame"></span><div class="stick"></div></div>',
-        "<h1>🪦 赛博墓场</h1>",
+        '<header class="masthead">',
+        '<div class="masthead-top">',
+        "<div>",
+        "<h1>赛博墓场</h1>",
         '<p class="sub">这里安葬着那些曾经红极一时、如今只剩回忆的互联网产品。</p>',
-        f'<p class="today-banner">{_html.escape(banner)}</p>',
-        f'<p class="stats">共 {len(graves)} 座墓 ｜ {zone_text}</p>',
+        "</div>",
+        '<div class="seal" aria-hidden="true">墓</div>',
+        "</div>",
         "</header>",
+        '<div class="notice">',
+        f'<p class="{banner_class}">{_html.escape(banner)}</p>',
+        "</div>",
+        f'<p class="stats">{stats_text}</p>',
         '<div class="controls">',
-        '<input id="search" type="search" placeholder="搜索产品名，如：虾米">',
+        '<div class="search-wrap"><label for="search">搜索产品名</label>',
+        '<input id="search" type="search" placeholder="如：虾米">',
+        "</div>",
         f'<div class="filters">{filter_buttons}</div>',
         "</div>",
-        '<main id="grid">',
+        '<main id="register">',
         cards,
         "</main>",
+        '<p id="empty">没有找到这座墓，换个名字或者换个墓区试试。</p>',
         "<footer>赛博墓场 · 数据来源 data/graves.json ｜ 墓志铭为原创写作 ｜ 招魂内容纯属虚构 ｜ 时光机链接指向 web.archive.org</footer>",
         "<script>" + HTML_JS + "</script>",
         "</body>",

@@ -1,6 +1,7 @@
 ![赛博墓场](assets/banner.png)
 
 # 🪦 赛博墓场 · Internet Graveyard
+
 🌐 在线体验：https://conveybarn-dot.github.io/internet-graveyard/
 
 > 这里安葬着那些曾经红极一时、如今只剩回忆的互联网产品。
@@ -308,9 +309,9 @@ python graveyard.py export --html
 
 生成 `docs/graveyard.html`：一个**自包含**的静态页面——所有样式和脚本都内联，不依赖任何 CDN，**离线能打开，手机上也能看**。双击 `docs/graveyard.html` 即可打开。
 
-页面是深色高级墓园风：深蓝黑底、月光、石碑质感。动效克制不花哨：漂浮萤火虫、烛光摇曳、墓碑卡片悬停浮起、滚动淡入；顶部有**今日忌日横幅**；**分区筛选按钮**（全部 / 寿终正寝 / 他杀 / 自杀 / 夭折）切换时有平滑过渡；**搜索框**可实时搜产品名；每张卡片展示墓志铭、生卒年、墓区、碑级，点击可展开时间线、遗言、陪葬品、转世和招魂。36 座墓一座不少。页面里唯一的外部链接是时光机 Wayback 链接。
+页面是宣纸祭文风：暖米纸底、刻字宋体、发丝线分隔的碑林名录，不用卡片墙；右上角有一方朱砂印章（“墓”字），打开时落印一次；顶部是**今日忌日讣告条**；**墓区筛选**（全部 / 寿终正寝 / 他杀 / 自杀 / 夭折）是文字链接，激活态朱砂下划线，切换时平滑过渡；**搜索框**可实时搜产品名；每座墓一行展示墓志铭、生卒年、墓区、碑级，烈士碑墓名前有朱砂印记，点击可展开时间线、遗言、陪葬品、转世和招魂。36 座墓一座不少。页面里唯一的外部链接是时光机 Wayback 链接。
 
-*An HTML graveyard page (`export --html`, default `docs/graveyard.html`): fully self-contained — all CSS/JS inline, no CDN, opens offline by double-clicking, mobile-friendly. Dark moonlit style with restrained effects: drifting fireflies, a flickering candle, cards that lift on hover, fade-in on scroll, a today-in-history banner, zone filter buttons with smooth transitions, live search, and expandable timelines per grave. All 36 graves included; the only external links are the Wayback snapshots.*
+*An HTML graveyard page (`export --html`, default `docs/graveyard.html`): fully self-contained — all CSS/JS inline, no CDN, opens offline by double-clicking, mobile-friendly. Rice-paper memorial style: warm paper background, engraved Songti type, a stele register separated by hairlines instead of a card grid, a vermilion seal stamp that lands once on load, a today-in-history notice strip, zone filters as text links with a vermilion underline, live search, and expandable timelines per grave. All 36 graves included; the only external links are the Wayback snapshots.*
 
 ## 如何添一座墓
 
