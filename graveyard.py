@@ -1,0 +1,1368 @@
+#!/usr/bin/env python3
+"""赛博墓场 · Internet Graveyard — CLI（第三版：守墓人/夜游/招魂/验尸/成就/转世图谱/节日版/墓碑 DIY/HTML 导出）。
+
+仅使用 Python 标准库，零依赖。
+上香/献花/扫墓成就计数只存在本地（默认 ~/.internet-graveyard/incense.json，
+可用环境变量 GRAVEYARD_STATE_FILE 或 GRAVEYARD_INCENSE_FILE 改位置），
+绝不写进 data/graves.json。
+"""
+
+from __future__ import annotations
+
+import argparse
+import calendar as _calendar
+import html as _html
+import json
+import os
+import random as _random
+import sys
+from collections import Counter
+from datetime import date
+from pathlib import Path
+
+DATA_PATH = Path(__file__).resolve().parent / "data" / "graves.json"
+TODAY = date.today()
+
+ZONES = ["寿终正寝", "他杀", "自杀", "夭折"]
+ZONE_DESC = {
+    "寿终正寝": "寿终正寝：活够了年头，自然落幕",
+    "他杀": "他杀：被收购后雪藏，或被政策、对手终结",
+    "自杀": "自杀：死于自己的坏决策",
+    "夭折": "夭折：不满 1 岁就没了",
+}
+TIERS = ["烈士碑", "普通碑", "衣冠冢"]
+TIER_DESC = {
+    "烈士碑": "烈士碑：改变过行业，值得立碑纪念",
+    "普通碑": "普通碑：来过，红过，走了",
+    "衣冠冢": "衣冠冢：什么都没留下，连遗物都找不着",
+}
+TIMELINE_LABELS = {"出生", "巅峰", "转折", "死亡", "身后", "告别"}
+
+# 阴间日报「今日宜忌」：原创幽默，按日期轮换。
+DAILY_TABOOS = [
+    "宜：给老产品上柱香；忌：立 flag 说“这个产品肯定不会死”。",
+    "宜：导出你的聊天记录和歌单；忌：把押金当存款，把会员当传家宝。",
+    "宜：怀念 RSS 时代；忌：给新产品写墓志铭——它还活着呢。",
+    "宜：翻一翻十年前的相册；忌：在停服公告下面问“什么时候恢复”。",
+    "宜：给还在世的产品充个会员；忌：同时开三个同类 App，迟早要死两个。",
+    "宜：学一学烈士碑的死法；忌：学一学自杀区的死法。",
+    "宜：把今天的忌日讲给朋友听；忌：说“爷青回”，爷一般回不来。",
+]
+
+# ---------------------------------------------------------------- 守墓人
+
+KEEPER_NAME = "老钟"
+KEEPER_GREETINGS = [
+    "来啦？墓场刚打扫过，碑都擦亮了，随便看，别客气。",
+    "夜里风大，香自己点，碑自己读，我老钟就在门口坐着。",
+    "又来一个活人。别急，慢慢逛，墓场里的故事比活人的多。",
+    "今天碑上的字格外清楚，是个适合听故事的日子。",
+    "进来吧，脚步轻一点——不是怕吵醒它们，是怕吵醒你自己的回忆。",
+    "守墓第三十年，我发现一个规律：人来看墓，都是来看自己的青春。",
+]
+KEEPER_ZONE_COMMENTS = {
+    "他杀": "这座是他杀。守墓这些年我看明白了：被别人杀死的，死前往往还挺体面。",
+    "自杀": "这座是自杀。唉，自己作的死，碑都立得比别人沉一点。",
+    "寿终正寝": "这座是寿终正寝。能活到寿终正寝的，都是有福气的，墓场里不多。",
+    "夭折": "这座是夭折。来得快，去得也快，香要多上两柱。",
+}
+KEEPER_FESTIVAL_GREETINGS = {
+    "清明节": "清明到了，墓场今天最忙，也最热闹。香多备一柱，话少说一句，都是体面人。",
+    "中元节": "中元节，鬼门大开——别怕，今晚开的是墓场的大门，不是你家的大门。",
+}
+
+# ---------------------------------------------------------------- 夜游
+
+NIGHT_ENCOUNTERS = [
+    "一朵新鲜的花，不知被谁放在了「{name}」的碑前。没有脚步声，没有人影。",
+    "风里飘来一句墓志铭，像是「{name}」在复读碑上的那行字：{quote}",
+    "「{name}」碑前的烛火晃了三下，又自己稳住了。",
+    "萤火虫在「{name}」的碑顶上停了一会儿，像在读碑文。",
+    "远处传来一声轻响，像是「{name}」的时间线被人轻轻翻了一页。",
+    "月光正好落在「{name}」的墓志铭上，那行字今晚看起来格外清楚。",
+    "一只猫从「{name}」的碑后绕出来，看了你一眼，又慢悠悠地走了。",
+    "「{name}」的碑前多了一枚硬币，正面朝上，像是有人刚许过愿。",
+]
+
+# ---------------------------------------------------------------- 节日
+
+# 清明节（节气，公历 4 月 4 日或 5 日）：已核对 2026-2028 年。
+QINGMING_DATES = {2026: (4, 5), 2027: (4, 5), 2028: (4, 4)}
+# 中元节（农历七月十五）：已核对 2026-2028 年对应的公历日期。
+ZHONGYUAN_DATES = {2026: (8, 27), 2027: (8, 16), 2028: (9, 3)}
+FESTIVAL_YEARS = "2026-2028"
+
+
+def festival_on(day: date) -> str | None:
+    """某一天是不是清明节 / 中元节（只覆盖 2026-2028 年，其余年份返回 None）。"""
+    if QINGMING_DATES.get(day.year) == (day.month, day.day):
+        return "清明节"
+    if ZHONGYUAN_DATES.get(day.year) == (day.month, day.day):
+        return "中元节"
+    return None
+
+
+def death_anniversaries_on(graves: list[dict], day: date) -> list[tuple[dict, int]]:
+    """某一天是哪些墓的忌日周年：[(墓， 周年数）]，只算确切卒日。"""
+    result = []
+    for grave in graves:
+        if len(grave["died"]) != 10:
+            continue
+        d = parse_date(grave["died"])
+        if d.month == day.month and d.day == day.day and day.year > d.year:
+            result.append((grave, day.year - d.year))
+    result.sort(key=lambda item: item[0]["died"])
+    return result
+
+
+# ---------------------------------------------------------------- 墓碑 DIY
+
+TOMBSTONE_TEMPLATES = [
+    "它来过，红过一阵，如今碑立在这里，路过的人都说：哦，是{name}啊。",
+    "{name}这一生，教会我们一件事：再红的产品，也怕人不再回来。",
+    "这里埋着{name}。它曾经以为自己不会死，墓场里每一座碑都这么以为过。",
+    "{name}走了，留下一句没说完的话，和一群还在等更新的用户。",
+    "生于想象，卒于现实——{name}的故事，墓场里每天都在重演。",
+]
+TOMBSTONE_JOKE_DISCLAIMER = "玩笑而已，诅咒无效，请勿当真"
+
+
+def parse_date(text: str) -> date:
+    """解析 YYYY-MM-DD / YYYY-MM / YYYY 三种写法，缺失部分补 1 日。"""
+    parts = text.split("-")
+    year = int(parts[0])
+    month = int(parts[1]) if len(parts) > 1 else 1
+    day = int(parts[2]) if len(parts) > 2 else 1
+    return date(year, month, day)
+
+
+def load_graves() -> list[dict]:
+    with open(DATA_PATH, encoding="utf-8") as fh:
+        data = json.load(fh)
+    return data["graves"]
+
+
+def fmt_date(text: str, approximate: bool = False) -> str:
+    """只有缺失日/月的日期（YYYY-MM）才标“约”；确切日期不标。"""
+    prefix = "约 " if len(text) < 10 else ""
+    return prefix + text
+
+
+def age_text(years: int) -> str:
+    return "不满 1 岁" if years == 0 else f"{years} 岁"
+
+
+def tombstone(grave: dict) -> str:
+    """一座墓的墓碑文本。"""
+    approx = bool(grave.get("approximate"))
+    lines = [
+        "🪦 " + grave["name"] + f"（{grave['name_en']}）",
+        f"   生于 {fmt_date(grave['born'], approx)} ｜ 卒于 {fmt_date(grave['died'], approx)} ｜ 享年 {age_text(grave['age_years'])}",
+        f"   分类：{grave['category']} ｜ 东家：{grave['company']}",
+        f"   墓区：{grave.get('zone', '？')} ｜ 碑级：{grave.get('tier', '？')}",
+        f"   死因：{grave['cause_of_death']}",
+        f"   墓志铭：{grave['epitaph']}",
+    ]
+    if grave.get("date_note"):
+        lines.append(f"   备注：{grave['date_note']}")
+    if grave.get("zone_note"):
+        lines.append(f"   墓区备注：{grave['zone_note']}")
+    return "\n".join(lines)
+
+
+def show_grave(grave: dict) -> str:
+    """一座墓的完整生平：墓碑 + 时间线 + 遗言 + 陪葬品 + 转世 + 对照 + 时光机 + 香火。"""
+    lines = [tombstone(grave), ""]
+    counts = load_incense()
+    incense = counts["incense"].get(grave["id"], 0)
+    flowers = counts["flowers"].get(grave["id"], 0)
+    if incense or flowers:
+        lines.append(f"🕯️ 香火：上香 {incense} 柱 ｜ 献花 {flowers} 朵")
+        lines.append("")
+    timeline = grave.get("timeline") or []
+    if timeline:
+        lines.append("📜 生平时间线：")
+        for point in timeline:
+            lines.append(f"   {fmt_date(point['date'])}〔{point['label']}〕{point['text']}")
+        lines.append("")
+    if grave.get("last_words"):
+        lines.append(f"💬 遗言：{grave['last_words']}")
+        lines.append("")
+    if grave.get("relics"):
+        lines.append("⚰️ 陪葬品：")
+        for relic in grave["relics"]:
+            lines.append(f"   · {relic}")
+        lines.append("")
+    if grave.get("reincarnated_as"):
+        lines.append(f"🔄 前世今生：{grave['name']} → {grave['reincarnated_as']}")
+        lines.append("")
+    if grave.get("rival"):
+        rival = grave["rival"]
+        lines.append(f"💔 扎心对照：活着的对手是 {rival['name']} —— {rival['note']}")
+        lines.append("")
+    if grave.get("wayback"):
+        lines.append(f"🕰️ 遗体瞻仰（时光机）：{grave['wayback']}")
+        lines.append("")
+    if grave.get("what_if"):
+        lines.append(f"🔮 招魂：想看它如果活到 2026 会怎样？运行 summon {grave['name']}")
+        lines.append("")
+    return "\n".join(lines).rstrip("\n")
+
+
+def find_grave(graves: list[dict], query: str) -> dict | None:
+    """按 id / 中文名 / 英文名精确匹配，找不到再试唯一子串匹配。"""
+    q = query.strip()
+    q_lower = q.lower()
+    for grave in graves:
+        if q == grave["id"] or q == grave["name"] or q_lower == grave["name_en"].lower():
+            return grave
+    matches = [g for g in graves
+               if q in g["name"] or q_lower in g["name_en"].lower()]
+    if len(matches) == 1:
+        return matches[0]
+    return None
+
+
+def find_grave_or_report(graves: list[dict], query: str) -> dict | None:
+    grave = find_grave(graves, query)
+    if grave is not None:
+        return grave
+    matches = [g for g in graves
+               if query in g["name"] or query.lower() in g["name_en"].lower()]
+    if matches:
+        names = "、".join(g["name"] for g in matches)
+        print(f"“{query}”有多个匹配：{names}。请写全名字。")
+    else:
+        print(f"墓场里没有叫“{query}”的产品。是不是还没死？活着的我们不收。")
+    return None
+
+
+# ---------------------------------------------------------------- 本地状态：上香 / 献花 / 扫墓 / 夜游
+
+def state_path() -> Path:
+    override = os.environ.get("GRAVEYARD_STATE_FILE") or os.environ.get("GRAVEYARD_INCENSE_FILE")
+    if override:
+        return Path(override)
+    return Path.home() / ".internet-graveyard" / "incense.json"
+
+
+def load_incense() -> dict:
+    """本地状态：上香、献花、扫墓到访、夜游次数。缺失字段补默认值，坏文件返回空状态。"""
+    path = state_path()
+    if not path.exists():
+        return {"incense": {}, "flowers": {}, "visits": {}, "nights": 0}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return {
+            "incense": dict(data.get("incense", {})),
+            "flowers": dict(data.get("flowers", {})),
+            "visits": dict(data.get("visits", {})),
+            "nights": int(data.get("nights", 0)),
+        }
+    except (json.JSONDecodeError, OSError, ValueError, TypeError):
+        return {"incense": {}, "flowers": {}, "visits": {}, "nights": 0}
+
+
+def save_incense(data: dict) -> None:
+    path = state_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8")
+
+
+def record_visit(grave_id: str) -> None:
+    """记一次扫墓到访（show / worship / flower / night 都会记）。"""
+    data = load_incense()
+    data["visits"][grave_id] = data["visits"].get(grave_id, 0) + 1
+    save_incense(data)
+
+
+def record_night(grave_ids: list[str]) -> None:
+    """记一次夜游，并把夜遇里提到的墓也记为到访。"""
+    data = load_incense()
+    data["nights"] = data.get("nights", 0) + 1
+    for grave_id in grave_ids:
+        data["visits"][grave_id] = data["visits"].get(grave_id, 0) + 1
+    save_incense(data)
+
+
+def worship_counts(grave_id: str) -> tuple[int, int]:
+    data = load_incense()
+    return data["incense"].get(grave_id, 0), data["flowers"].get(grave_id, 0)
+
+
+def total_worship(grave_id: str) -> int:
+    incense, flowers = worship_counts(grave_id)
+    return incense + flowers
+
+
+def ranked_worship(graves: list[dict]) -> list[tuple[dict, int, int, int]]:
+    """按香火总数倒序：(墓， 香总数， 上香， 献花）。"""
+    ranked = []
+    for grave in graves:
+        incense, flowers = worship_counts(grave["id"])
+        total = incense + flowers
+        if total > 0:
+            ranked.append((grave, total, incense, flowers))
+    ranked.sort(key=lambda item: (-item[1], -item[2], item[0]["name"]))
+    return ranked
+
+
+# ---------------------------------------------------------------- 守墓人 / 夜游 / 招魂 / 验尸 / 成就 / 转世
+
+def keeper_text(grave: dict, day: date | None = None) -> str:
+    """守墓人讲一座墓的故事：问候 + 墓志铭 + 一个时间线亮点 + 守墓人点评。"""
+    day = day or TODAY
+    festival = festival_on(day)
+    if festival and festival in KEEPER_FESTIVAL_GREETINGS:
+        greeting = KEEPER_FESTIVAL_GREETINGS[festival]
+    else:
+        greeting = KEEPER_GREETINGS[day.toordinal() % len(KEEPER_GREETINGS)]
+    timeline = grave.get("timeline") or []
+    highlight = None
+    for point in timeline:
+        if point["label"] in ("巅峰", "转折", "告别"):
+            highlight = point
+            break
+    if highlight is None and timeline:
+        highlight = timeline[-1]
+    comment = KEEPER_ZONE_COMMENTS.get(grave.get("zone", ""), "这座墓，我守了很久，故事都在碑上写着呢。")
+    lines = [
+        f"守墓人{KEEPER_NAME}：{greeting}",
+        "",
+        f"今晚给你讲讲「{grave['name']}」吧。",
+        f"墓志铭上写着：{grave['epitaph']}",
+    ]
+    if highlight is not None:
+        lines.append(f"它一生里最值得说的一段，是 {fmt_date(highlight['date'])}：{highlight['text']}。")
+    lines += ["", f"{KEEPER_NAME}说：{comment}"]
+    if festival:
+        lines.append(f"（今天是{festival}，墓场特别版。）")
+    return "\n".join(lines)
+
+
+def night_text(graves: list[dict], day: date | None = None) -> tuple[str, list[str]]:
+    """夜游文本 + 夜遇里提到的墓 id（供记到访用）。三则夜遇均为虚构氛围彩蛋。"""
+    day = day or TODAY
+    picked = _random.sample(graves, 3)
+    templates = _random.sample(NIGHT_ENCOUNTERS, 3)
+    lines = [
+        "🌕 墓场夜游",
+        "",
+        "        🌕",
+        "    .  *  .   *  .",
+        "  *   🪦  🪦  🪦   *",
+        "    .  *  .   *  .",
+        "   萤火虫三三两两地亮着，烛火在碑前轻轻晃。",
+        "",
+        "以下三则夜遇纯属氛围彩蛋、虚构想象，今晚墓场什么也没真的发生：",
+        "",
+    ]
+    ids: list[str] = []
+    for grave, template in zip(picked, templates):
+        quote = grave.get("last_words") or grave["epitaph"]
+        lines.append(f"  [氛围彩蛋/虚构] {template.format(name=grave['name'], quote=quote)}")
+        ids.append(grave["id"])
+    lines += ["", "夜游结束，天快亮了，守墓人老钟送你到门口。"]
+    return "\n".join(lines), ids
+
+
+def summon_text(grave: dict) -> str:
+    """招魂：一句纯属虚构的 2026 年平行人生，带醒目标签。"""
+    lines = [
+        "以下纯属虚构，如有雷同，纯属巧合",
+        "",
+        f"🔮 招魂：{grave['name']} 如果活到 2026",
+        "",
+        grave["what_if"],
+    ]
+    return "\n".join(lines)
+
+
+def autopsy_text(grave: dict) -> str:
+    """验尸报告：致命伤与主治医师取自已核实的数据；抢救记录未核实则写不详，绝不编。"""
+    autopsy = grave.get("autopsy") or {}
+    fatal = autopsy.get("fatal_wound") or grave["cause_of_death"]
+    rescue = autopsy.get("rescue") or "抢救记录不详"
+    doctor = autopsy.get("doctor") or grave["company"]
+    verdict = autopsy.get("verdict") or "死因见墓志铭，抢救记录不详，结论就是：别问了，问就是时代变的。"
+    lines = [
+        "验尸报告",
+        "",
+        f"死者：{grave['name']}（{grave['name_en']}）",
+        f"死亡时间：{fmt_date(grave['died'])}",
+        f"致命伤：{fatal}",
+        f"抢救记录：{rescue}",
+        f"主治医师：{doctor}",
+        "",
+        f"验尸官结论（个人意见）：{verdict}",
+    ]
+    return "\n".join(lines)
+
+
+def achievement_status(state: dict, graves: list[dict]) -> list[dict]:
+    """六项扫墓成就：标题、是否获得、进度文案。只读本地状态，不动墓场数据。"""
+    visits = state.get("visits", {})
+    visited = {gid for gid, count in visits.items() if count > 0}
+    incense_total = sum(state.get("incense", {}).values())
+    nights = state.get("nights", 0)
+    by_id = {g["id"]: g for g in graves}
+    zone_progress = []
+    zone_full = False
+    for zone in ZONES:
+        members = [g for g in graves if g.get("zone") == zone]
+        count = sum(1 for g in members if g["id"] in visited)
+        zone_progress.append((zone, count, len(members)))
+        if members and count == len(members):
+            zone_full = True
+    best_zone = max(zone_progress, key=lambda item: (item[1] / item[2] if item[2] else 0, item[1]))
+    return [
+        {"title": "第一炷香", "earned": incense_total >= 1,
+         "progress": f"已上香 {incense_total} 柱"},
+        {"title": "初级守墓人", "earned": len(visited) >= 10,
+         "progress": f"已访 {len(visited)}/10 座墓"},
+        {"title": "一区扫遍", "earned": zone_full,
+         "progress": f"进度最好：{best_zone[0]}区 {best_zone[1]}/{best_zone[2]} 座"},
+        {"title": "夭折区集齐", "earned": "liaotianbao" in visited,
+         "progress": "聊天宝：" + ("已访" if "liaotianbao" in visited else "未访")},
+        {"title": "夜游者", "earned": nights >= 1,
+         "progress": f"已夜游 {nights} 次"},
+        {"title": "全墓扫遍", "earned": len(visited) >= len(graves) and len(graves) > 0,
+         "progress": f"已访 {len(visited)}/{len(graves)} 座墓"},
+    ]
+
+
+def lineage_pairs(graves: list[dict]) -> list[tuple[str, str]]:
+    """已核实的转世链接：[(前世， 今生）]。"""
+    return [(g["name"], g["reincarnated_as"]) for g in graves if g.get("reincarnated_as")]
+
+
+def lineage_ascii(graves: list[dict]) -> str:
+    pairs = lineage_pairs(graves)
+    lines = ["转世图谱：前世今生", "", f"共 {len(pairs)} 条已核实的转世链接：", ""]
+    for old, new in pairs:
+        lines.append(f"  {old} → {new}")
+    return "\n".join(lines)
+
+
+def lineage_mermaid(graves: list[dict]) -> str:
+    """转世图谱的 Mermaid 流程图（供 export 嵌入 Markdown）。"""
+    pairs = lineage_pairs(graves)
+    lines = ["flowchart TD"]
+    for i, (old, new) in enumerate(pairs):
+        lines.append(f'    a{i}["{old}"] --> b{i}["{new}"]')
+    return "\n".join(lines)
+
+
+def tombstone_diy_text(name: str, born: str | None, died: str | None, cause: str | None) -> str:
+    """给任意产品现编一块玩笑墓碑：每次都印玩笑声明，绝不进 graves.json。"""
+    born_text = born or "不详"
+    died_text = died or "2026"
+    cause_text = cause or "死因未明（玩笑碑，不考证）"
+    index = sum(ord(ch) for ch in name) % len(TOMBSTONE_TEMPLATES)
+    epitaph = TOMBSTONE_TEMPLATES[index].format(name=name)
+    lines = [
+        f"{TOMBSTONE_JOKE_DISCLAIMER}：这块碑是现编的玩笑，{name}就算还活着，也与本碑无关。",
+        "",
+        "  _______",
+        " /       \\",
+        f"|  {name}  |",
+        f"| 生于 {born_text} ｜ 卒于 {died_text} |",
+        f"| 死因：{cause_text} |",
+        f"| 墓志铭：{epitaph} |",
+        " \\_______/",
+        "",
+        f"{TOMBSTONE_JOKE_DISCLAIMER}。",
+    ]
+    return "\n".join(lines)
+
+
+def cmd_list(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    if args.category:
+        graves = [g for g in graves if g["category"] == args.category]
+    if args.year:
+        graves = [g for g in graves if parse_date(g["died"]).year == args.year]
+    if args.zone:
+        graves = [g for g in graves if g.get("zone") == args.zone]
+    if args.tier:
+        graves = [g for g in graves if g.get("tier") == args.tier]
+    if not graves:
+        print("没有找到符合条件的墓。换个分类、年份、墓区或碑级试试。")
+        return 0
+    graves.sort(key=lambda g: g["died"])
+    print(f"共 {len(graves)} 座墓（按卒年排序）：\n")
+    for grave in graves:
+        print(tombstone(grave))
+        print()
+    return 0
+
+
+def cmd_search(args: argparse.Namespace) -> int:
+    keyword = args.keyword
+    graves = [
+        g for g in load_graves()
+        if keyword in g["name"] or keyword in g["name_en"].lower()
+        or keyword.lower() in g["name_en"].lower()
+        or keyword in g["company"] or keyword in g["category"]
+        or keyword in g["cause_of_death"] or keyword in g["epitaph"]
+        or keyword in g.get("zone", "") or keyword in g.get("tier", "")
+    ]
+    if not graves:
+        print(f"没有找到与“{keyword}”有关的墓。")
+        return 0
+    print(f"找到 {len(graves)} 座墓：\n")
+    for grave in graves:
+        print(tombstone(grave))
+        print()
+    return 0
+
+
+def cmd_show(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    grave = find_grave_or_report(graves, args.name)
+    if grave is None:
+        return 1
+    record_visit(grave["id"])
+    print(show_grave(grave))
+    return 0
+
+
+def cmd_random(args: argparse.Namespace) -> int:
+    grave = _random.choice(load_graves())
+    print("今夜随机挖开的一座墓：\n")
+    print(show_grave(grave))
+    return 0
+
+
+def cmd_today(args: argparse.Namespace) -> int:
+    """今日忌日：卒于今天这个月日的产品（不限年份）。"""
+    month, day = TODAY.month, TODAY.day
+    graves = [
+        g for g in load_graves()
+        if len(g["died"]) == 10  # 只有确切卒日才算忌日，约到月份的不算
+        and (d := parse_date(g["died"])) and d.month == month and d.day == day
+    ]
+    print(f"今日是 {TODAY:%Y 年 %m 月 %d 日}，今日忌日：")
+    if not graves:
+        print("今天没有产品忌日。墓场难得清静，去给别的墓上柱香吧。")
+        return 0
+    print(f"历史上的今天，有 {len(graves)} 个产品离开了我们：\n")
+    for grave in graves:
+        print(tombstone(grave))
+        print()
+    return 0
+
+
+def cmd_stats(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    by_category = Counter(g["category"] for g in graves)
+    by_year = Counter(parse_date(g["died"]).year for g in graves)
+    by_zone = Counter(g.get("zone", "？") for g in graves)
+    by_tier = Counter(g.get("tier", "？") for g in graves)
+    shortest = min(graves, key=lambda g: g["age_years"])
+    longest = max(graves, key=lambda g: g["age_years"])
+    worst_year, worst_count = by_year.most_common(1)[0]
+    print(f"赛博墓场统计：共安葬 {len(graves)} 个产品。\n")
+    print("按墓区（死因分区）：")
+    for zone in ZONES:
+        print(f"  {zone}：{by_zone.get(zone, 0)} 个")
+    print("\n按碑级：")
+    for tier in TIERS:
+        print(f"  {tier}：{by_tier.get(tier, 0)} 个")
+    print("\n按分类：")
+    for category, count in by_category.most_common():
+        print(f"  {category}：{count} 个")
+    print("\n按卒年：")
+    for year in sorted(by_year):
+        print(f"  {year} 年：{by_year[year]} 个")
+    print(f"\n最短命：{shortest['name']}（{age_text(shortest['age_years'])}，{shortest['born']}—{shortest['died']}）")
+    print(f"最长寿：{longest['name']}（{age_text(longest['age_years'])}，{longest['born']}—{longest['died']}）")
+    print(f"死亡最多的一年：{worst_year} 年，共 {worst_count} 个产品离世。")
+    return 0
+
+
+def cmd_worship(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    grave = find_grave_or_report(graves, args.name)
+    if grave is None:
+        return 1
+    data = load_incense()
+    data["incense"][grave["id"]] = data["incense"].get(grave["id"], 0) + 1
+    data["visits"][grave["id"]] = data["visits"].get(grave["id"], 0) + 1
+    save_incense(data)
+    total = data["incense"][grave["id"]]
+    print(f"🕯️ 已为 {grave['name']} 上了一炷香（累计 {total} 柱）。")
+    print(f"香火记在本地 {state_path()}，不进墓场数据。")
+    return 0
+
+
+def cmd_flower(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    grave = find_grave_or_report(graves, args.name)
+    if grave is None:
+        return 1
+    data = load_incense()
+    data["flowers"][grave["id"]] = data["flowers"].get(grave["id"], 0) + 1
+    data["visits"][grave["id"]] = data["visits"].get(grave["id"], 0) + 1
+    save_incense(data)
+    total = data["flowers"][grave["id"]]
+    print(f"🌸 已为 {grave['name']} 献了一朵花（累计 {total} 朵）。")
+    print(f"花数记在本地 {state_path()}，不进墓场数据。")
+    return 0
+
+
+def cmd_top(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    ranked = ranked_worship(graves)
+    print("🕯️ 香火排行榜：\n")
+    if not ranked:
+        print("还没有人上过香、献过花。墓场冷冷清清，快去给喜欢的产品上柱香吧：")
+        print("  python graveyard.py worship 虾米音乐")
+        return 0
+    for i, (grave, total, incense, flowers) in enumerate(ranked, 1):
+        print(f"  {i}. {grave['name']}：{total}（上香 {incense} 柱，献花 {flowers} 朵）")
+    return 0
+
+
+def death_anniversaries(graves: list[dict], month: int) -> list[tuple[int, dict]]:
+    """某个月的忌日：(日， 墓）。只有确切卒日（YYYY-MM-DD）才算。"""
+    result = []
+    for grave in graves:
+        if len(grave["died"]) != 10:
+            continue
+        d = parse_date(grave["died"])
+        if d.month == month:
+            result.append((d.day, grave))
+    result.sort(key=lambda item: (item[0], item[1]["died"]))
+    return result
+
+
+def cmd_calendar(args: argparse.Namespace) -> int:
+    month = args.month if args.month is not None else TODAY.month
+    if not 1 <= month <= 12:
+        print("月份不对：请输入 1–12。")
+        return 1
+    year = TODAY.year
+    graves = load_graves()
+    anniversaries = death_anniversaries(graves, month)
+    marked = {day for day, _ in anniversaries}
+    print(f"🗓️ 忌日日历：{year} 年 {month} 月（* 号那天有产品忌日）\n")
+    print(" 日  一  二  三  四  五  六")
+    for week in _calendar.monthcalendar(year, month):
+        cells = []
+        for day in week:
+            if day == 0:
+                cells.append("   ")
+            elif day in marked:
+                cells.append(f"{day:2d}*")
+            else:
+                cells.append(f"{day:2d} ")
+        print(" ".join(cells))
+    print()
+    if not anniversaries:
+        print(f"{month} 月没有产品忌日。这个月，墓场放假。")
+        return 0
+    print(f"{month} 月共有 {len(anniversaries)} 个忌日：")
+    for day, grave in anniversaries:
+        d = parse_date(grave["died"])
+        print(f"  {month} 月 {day} 日 · {grave['name']}（享年 {age_text(grave['age_years'])}，{d.year} 年卒）")
+    return 0
+
+
+def certificate_text(grave: dict) -> str:
+    lines = [
+        "死亡证明",
+        "",
+        "兹证明：",
+        "",
+        f"  {grave['name']}（{grave['name_en']}），{grave['company']} 旗下产品，",
+        f"  生于 {fmt_date(grave['born'])}，于 {fmt_date(grave['died'])} 逝世，享年 {age_text(grave['age_years'])}。",
+        f"  死因：{grave['cause_of_death']}",
+        f"  墓区：{grave.get('zone', '？')}；碑级：{grave.get('tier', '？')}。",
+        f"  墓志铭：{grave['epitaph']}",
+        "",
+        "特此证明。该产品已确认死亡，请勿再向其发送验证码。",
+        "",
+        "  赛博墓场管理处（盖章）",
+        f"  {TODAY:%Y 年 %m 月 %d 日}",
+    ]
+    return "\n".join(lines)
+
+
+def certificate_markdown(grave: dict) -> str:
+    lines = [
+        "# 死亡证明",
+        "",
+        "兹证明：",
+        "",
+        f"**{grave['name']}**（{grave['name_en']}），{grave['company']} 旗下产品，",
+        f"生于 {fmt_date(grave['born'])}，于 {fmt_date(grave['died'])} 逝世，享年 {age_text(grave['age_years'])}。",
+        "",
+        f"- 死因：{grave['cause_of_death']}",
+        f"- 墓区：{grave.get('zone', '？')}；碑级：{grave.get('tier', '？')}",
+        f"- 墓志铭：{grave['epitaph']}",
+    ]
+    if grave.get("last_words"):
+        lines.append(f"- 遗言：{grave['last_words']}")
+    if grave.get("reincarnated_as"):
+        lines.append(f"- 前世今生：{grave['name']} → {grave['reincarnated_as']}")
+    lines += [
+        "",
+        "特此证明。该产品已确认死亡，请勿再向其发送验证码。",
+        "",
+        "赛博墓场管理处（盖章）",
+        "",
+        f"{TODAY:%Y 年 %m 月 %d 日}",
+    ]
+    return "\n".join(lines)
+
+
+def cmd_certificate(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    grave = find_grave_or_report(graves, args.name)
+    if grave is None:
+        return 1
+    if args.out:
+        output = Path(args.out)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(certificate_markdown(grave), encoding="utf-8")
+        print(f"死亡证明已写出：{output}")
+        return 0
+    print(certificate_text(grave))
+    return 0
+
+
+def cmd_rankings(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    print("🏆 阴间排行榜：\n")
+    shortest = sorted(graves, key=lambda g: (g["age_years"], g["died"]))[:5]
+    print("最短命（英年早逝组）：")
+    for i, grave in enumerate(shortest, 1):
+        print(f"  {i}. {grave['name']}：{age_text(grave['age_years'])}（{grave['born']}—{grave['died']}）")
+    print("\n最长寿（寿终正寝组）：")
+    longest = sorted(graves, key=lambda g: (-g["age_years"], g["died"]))[:5]
+    for i, grave in enumerate(longest, 1):
+        print(f"  {i}. {grave['name']}：{age_text(grave['age_years'])}（{grave['born']}—{grave['died']}）")
+    print("\n香火最旺（人气组）：")
+    ranked = ranked_worship(graves)
+    if not ranked:
+        print("  暂无香火——还没有人上过香、献过花。")
+    else:
+        for i, (grave, total, incense, flowers) in enumerate(ranked[:5], 1):
+            print(f"  {i}. {grave['name']}：{total}（上香 {incense} 柱，献花 {flowers} 朵）")
+    print("\n死因分区之最：")
+    by_zone = Counter(g.get("zone", "？") for g in graves)
+    for zone, count in by_zone.most_common():
+        print(f"  {zone}区：{count} 座墓")
+    top_zone, top_count = by_zone.most_common(1)[0]
+    print(f"  → 墓场里 {top_zone}的最多，共 {top_count} 座。")
+    return 0
+
+
+def daily_markdown(graves: list[dict], day: date | None = None) -> str:
+    day = day or TODAY
+    month, day_num = day.month, day.day
+    today_graves = [
+        g for g in graves
+        if len(g["died"]) == 10 and (d := parse_date(g["died"]))
+        and d.month == month and d.day == day_num
+    ]
+    recent = sorted(graves, key=lambda g: g["died"], reverse=True)[:5]
+    ranked = ranked_worship(graves)[:5]
+    taboo = DAILY_TABOOS[day.toordinal() % len(DAILY_TABOOS)]
+    festival = festival_on(day)
+    anniversaries = death_anniversaries_on(graves, day)
+    lines = [
+        f"# 📰 阴间日报 · {day:%Y 年 %m 月 %d 日}",
+        "",
+        "赛博墓场每日简报：今天谁忌日、最近谁入土、谁家香火最旺。",
+        "",
+    ]
+    if festival == "清明节":
+        lines += [
+            "## 清明节特别版",
+            "",
+            "今天是清明节，墓场一年里最忙的一天：香多备一柱，话少说一句，都是体面人。",
+            "",
+        ]
+    elif festival == "中元节":
+        lines += [
+            "## 中元节特别版",
+            "",
+            "今天是中元节，传说中鬼门大开的日子——别怕，今晚开的是墓场的大门，不是你家的大门。",
+            "",
+        ]
+    if anniversaries:
+        lines += ["## 忌日周年", ""]
+        for grave, years in anniversaries:
+            lines.append(f"- 今年是{grave['name']}去世{years}周年（{grave['died']} 卒，享年 {age_text(grave['age_years'])}）。")
+        lines.append("")
+    lines += ["## 今日忌日", ""]
+    if today_graves:
+        for grave in today_graves:
+            lines.append(f"- {grave['name']}（{grave['name_en']}）：{grave['born']}—{grave['died']}，"
+                         f"享年 {age_text(grave['age_years'])}。{grave['epitaph']}")
+    else:
+        lines.append("今天没有产品忌日。墓场难得清静。")
+    lines += ["", "## 最近入土", ""]
+    for grave in recent:
+        lines.append(f"- {grave['name']}：卒于 {grave['died']}，享年 {age_text(grave['age_years'])}，"
+                     f"墓区 {grave.get('zone', '？')}，碑级 {grave.get('tier', '？')}。")
+    lines += ["", "## 香火排行前 5", ""]
+    if ranked:
+        for i, (grave, total, incense, flowers) in enumerate(ranked, 1):
+            lines.append(f"{i}. {grave['name']}：{total}（上香 {incense} 柱，献花 {flowers} 朵）")
+    else:
+        lines.append("暂无香火——还没有人上过香、献过花。")
+    lines += ["", "## 今日宜忌", "", taboo, ""]
+    return "\n".join(lines)
+
+
+def cmd_daily(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    text = daily_markdown(graves)
+    if args.out:
+        output = Path(args.out)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(text, encoding="utf-8")
+        print(f"阴间日报已写出：{output}")
+        return 0
+    print(text)
+    return 0
+
+
+def render_map(graves: list[dict]) -> str:
+    """墓园地图：四个墓区 + 每区墓数与名单。"""
+    by_zone: dict[str, list[dict]] = {zone: [] for zone in ZONES}
+    for grave in graves:
+        by_zone.setdefault(grave.get("zone", "？"), []).append(grave)
+    lines = [
+        "墓园地图",
+        "",
+        "                    北",
+        "              +----------+",
+        "              | 寿终正寝区 |",
+        "              +-----+----+",
+        "        +-----------+-----------+",
+        "   +----+----+ +----+----+ +----+----+",
+        "   |  他杀区  | |  自杀区  | |  夭折区  |",
+        "   +----+----+ +----+----+ +----+----+",
+        "        +-----------+-----------+",
+        "              +-----+-----+",
+        "              |  入口 ^  |",
+        "              +-----------+",
+        "",
+        f"共 {len(graves)} 座墓，分四个墓区安葬：",
+        "",
+    ]
+    for zone in ZONES:
+        members = sorted(by_zone.get(zone, []), key=lambda g: g["died"])
+        names = "、".join(g["name"] for g in members)
+        lines.append(f"[{zone}区] {len(members)} 座 -- {ZONE_DESC[zone]}")
+        lines.append(f"  {names}")
+        lines.append("")
+    return "\n".join(lines).rstrip("\n")
+
+
+def cmd_map(args: argparse.Namespace) -> int:
+    print(render_map(load_graves()))
+    return 0
+
+
+def render_markdown(graves: list[dict]) -> str:
+    """把全部墓志渲染为 Markdown 墓场页。"""
+    lines = [
+        "# 🪦 赛博墓场",
+        "",
+        "这里安葬着那些曾经红极一时、如今只剩回忆的互联网产品。",
+        "生卒日期均已对照公开资料核实，约数已标注“约”，来源见每座墓的数据文件。",
+        "",
+        f"共 {len(graves)} 座墓，最后更新：{TODAY:%Y-%m-%d}。",
+        "",
+        "## 墓区与碑级",
+        "",
+        "每座墓按死因分进四个墓区，按分量立三种碑：",
+        "",
+    ]
+    by_zone = Counter(g.get("zone", "？") for g in graves)
+    for zone in ZONES:
+        lines.append(f"- **{zone}区**（{by_zone.get(zone, 0)} 座）：{ZONE_DESC[zone]}")
+    by_tier = Counter(g.get("tier", "？") for g in graves)
+    for tier in TIERS:
+        lines.append(f"- **{tier}**（{by_tier.get(tier, 0)} 座）：{TIER_DESC[tier]}")
+    lines += [
+        "",
+        "## 墓园地图",
+        "",
+        "```",
+        render_map(graves),
+        "```",
+        "",
+        "## 转世图谱",
+        "",
+        "以下转世链接均为已核实的真实延续（12 条）：",
+        "",
+        "```mermaid",
+        lineage_mermaid(graves),
+        "```",
+        "",
+        "```",
+        lineage_ascii(graves),
+        "```",
+        "",
+        "## 今日忌日",
+        "",
+        "每天来看看：历史上的今天，有哪些产品离开了我们。",
+        "在命令行运行 `python graveyard.py today` 即可查看当天的忌日。",
+        "",
+        "## 墓志",
+        "",
+    ]
+    for grave in sorted(graves, key=lambda g: g["died"]):
+        approx = "（约）" if grave.get("approximate") else ""
+        lines.append(f"### {grave['name']}（{grave['name_en']}）{approx}")
+        lines.append("")
+        lines.append(f"- 生卒：{grave['born']} — {grave['died']}，享年 {age_text(grave['age_years'])}")
+        lines.append(f"- 分类：{grave['category']} ｜ 东家：{grave['company']}")
+        lines.append(f"- 墓区：{grave.get('zone', '？')} ｜ 碑级：{grave.get('tier', '？')}")
+        lines.append(f"- 死因：{grave['cause_of_death']}")
+        lines.append(f"- 墓志铭：{grave['epitaph']}")
+        if grave.get("date_note"):
+            lines.append(f"- 备注：{grave['date_note']}")
+        if grave.get("zone_note"):
+            lines.append(f"- 墓区备注：{grave['zone_note']}")
+        if grave.get("timeline"):
+            lines.append("- 生平时间线：")
+            for point in grave["timeline"]:
+                lines.append(f"  - {point['date']}〔{point['label']}〕{point['text']}")
+        if grave.get("last_words"):
+            lines.append(f"- 遗言：{grave['last_words']}")
+        if grave.get("relics"):
+            lines.append("- 陪葬品：" + "；".join(grave["relics"]))
+        if grave.get("reincarnated_as"):
+            lines.append(f"- 前世今生：{grave['name']} → {grave['reincarnated_as']}")
+        if grave.get("rival"):
+            lines.append(f"- 扎心对照：活着的对手是 {grave['rival']['name']} —— {grave['rival']['note']}")
+        if grave.get("wayback"):
+            lines.append(f"- 遗体瞻仰（时光机）：{grave['wayback']}")
+        if grave.get("notable"):
+            lines.append("- 事迹：" + "；".join(grave["notable"]))
+        lines.append("")
+    lines.append("---")
+    lines.append("")
+    lines.append("数据来源：`data/graves.json`，每条均附来源链接。")
+    lines.append("想添一座墓？见 README 的“如何添一座墓”。")
+    return "\n".join(lines)
+
+
+def cmd_keeper(args: argparse.Namespace) -> int:
+    grave = _random.choice(load_graves())
+    print(keeper_text(grave))
+    return 0
+
+
+def cmd_night(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    text, ids = night_text(graves)
+    record_night(ids)
+    print(text)
+    return 0
+
+
+def cmd_summon(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    grave = find_grave_or_report(graves, args.name)
+    if grave is None:
+        return 1
+    if not grave.get("what_if"):
+        print(f"「{grave['name']}」没有招魂剧本：没给它编过 2026 年的平行人生。")
+        return 0
+    print(summon_text(grave))
+    return 0
+
+
+def cmd_autopsy(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    grave = find_grave_or_report(graves, args.name)
+    if grave is None:
+        return 1
+    print(autopsy_text(grave))
+    return 0
+
+
+def cmd_relics(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    with_relics = [g for g in graves if g.get("relics")]
+    total = sum(len(g["relics"]) for g in with_relics)
+    print(f"⚰️ 遗物陈列馆：共 {total} 件遗物，分藏于 {len(with_relics)} 座墓中。\n")
+    for grave in sorted(with_relics, key=lambda g: g["died"]):
+        print(f"「{grave['name']}」：")
+        for relic in grave["relics"]:
+            print(f"   · {relic}")
+        print()
+    return 0
+
+
+def cmd_achievements(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    state = load_incense()
+    items = achievement_status(state, graves)
+    earned = sum(1 for item in items if item["earned"])
+    print(f"🏆 扫墓成就：已获得 {earned}/{len(items)} 项（只记本地 {state_path()}，不进墓场数据）。\n")
+    for item in items:
+        mark = "已获得" if item["earned"] else "未获得"
+        print(f"  [{mark}] {item['title']} —— {item['progress']}")
+    return 0
+
+
+def cmd_lineage(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    print(lineage_ascii(graves))
+    print("\n同一张图谱的 Mermaid 流程图已写入导出的 Markdown 墓场页（见 export 的“转世图谱”一节）。")
+    return 0
+
+
+def cmd_tombstone(args: argparse.Namespace) -> int:
+    print(tombstone_diy_text(args.name, args.born, args.died, args.cause))
+    return 0
+
+
+# ---------------------------------------------------------------- HTML 导出（自包含静态页）
+
+HTML_CSS = """
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1020; color: #e8e6df; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; line-height: 1.6; overflow-x: hidden; }
+#fireflies { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.firefly { position: absolute; border-radius: 50%; background: #ffe9a3; box-shadow: 0 0 8px 2px rgba(255, 233, 163, .55); animation: drift linear infinite, blink ease-in-out infinite alternate; opacity: .7; }
+@keyframes drift { from { transform: translateY(0); } to { transform: translateY(-70px); } }
+@keyframes blink { from { opacity: .15; } to { opacity: .9; } }
+.hero { position: relative; z-index: 2; text-align: center; padding: 56px 20px 30px; background: linear-gradient(180deg, #101a33 0%, #0b1020 100%); }
+.moon { width: 84px; height: 84px; margin: 0 auto 12px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffbe8, #e8dfae 60%, #c9bd7f); box-shadow: 0 0 46px 12px rgba(255, 248, 210, .28); }
+.candle { display: inline-block; margin-top: 6px; }
+.candle .stick { width: 10px; height: 34px; margin: 0 auto; background: linear-gradient(90deg, #f3ead2, #d8c9a3); border-radius: 3px; }
+.candle .flame { display: block; width: 12px; height: 20px; margin: 0 auto 2px; background: radial-gradient(ellipse at 50% 80%, #fff3b0, #ff9d2e 65%, rgba(255, 80, 20, 0)); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; transform-origin: 50% 100%; animation: flicker 1.6s ease-in-out infinite; }
+@keyframes flicker { 0%, 100% { transform: scale(1) rotate(-2deg); opacity: .95; } 30% { transform: scale(1.08, 1.15) rotate(2deg); opacity: 1; } 60% { transform: scale(.94, .9) rotate(-3deg); opacity: .8; } }
+.hero h1 { margin: 8px 0 4px; font-size: 2.2rem; letter-spacing: .12em; }
+.hero .sub { color: #b9c0d4; margin: 4px 0 12px; }
+.today-banner { display: inline-block; background: rgba(255, 233, 163, .1); border: 1px solid rgba(255, 233, 163, .4); color: #ffe9a3; border-radius: 999px; padding: 6px 16px; font-size: .95rem; margin: 6px 0; }
+.stats { color: #8b93ad; font-size: .9rem; }
+.controls { position: sticky; top: 0; z-index: 5; background: rgba(11, 16, 32, .92); backdrop-filter: blur(6px); padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; border-bottom: 1px solid #232c49; }
+#search { flex: 1 1 220px; max-width: 340px; padding: 9px 14px; border-radius: 999px; border: 1px solid #33406b; background: #151d33; color: #e8e6df; font-size: 1rem; outline: none; }
+#search:focus { border-color: #ffe9a3; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.filter-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid #33406b; background: transparent; color: #c6cede; cursor: pointer; font-size: .95rem; transition: background .25s, color .25s, border-color .25s; }
+.filter-btn:hover { border-color: #ffe9a3; }
+.filter-btn.active { background: #ffe9a3; color: #1a2036; border-color: #ffe9a3; }
+#grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; padding: 26px 20px 40px; max-width: 1200px; margin: 0 auto; }
+.card { background: linear-gradient(180deg, #1a2340, #141b31); border: 1px solid #2a355c; border-radius: 14px 14px 6px 6px; padding: 20px 18px 16px; position: relative; transition: transform .3s ease, box-shadow .3s ease, opacity .3s ease; }
+.card::before { content: ""; display: block; width: 56px; height: 6px; margin: 0 auto 12px; border-radius: 3px; background: linear-gradient(90deg, #3a466e, #57648f, #3a466e); }
+.card:hover { transform: translateY(-6px); box-shadow: 0 14px 34px rgba(0, 0, 0, .55), 0 0 0 1px rgba(255, 233, 163, .35); }
+.card.fading { opacity: 0; transform: scale(.97); }
+.card.hide { display: none; }
+.card h2 { margin: 0 0 2px; font-size: 1.25rem; }
+.card .en { color: #8b93ad; font-size: .85rem; margin: 0 0 8px; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.badge { font-size: .78rem; padding: 2px 9px; border-radius: 999px; border: 1px solid #4a587f; color: #c6cede; }
+.badge.zone { border-color: #8a6d9e; color: #d9c2ec; }
+.badge.tier { border-color: #9e8a5a; color: #ffe9a3; }
+.card .dates { color: #aab2cc; font-size: .92rem; margin: 0 0 8px; }
+.card .epitaph { font-style: italic; color: #f0ead2; margin: 0 0 8px; }
+.card .cause { color: #b9c0d4; font-size: .92rem; margin: 0 0 8px; }
+.card .rival { color: #e8a0a0; font-size: .92rem; margin: 0 0 8px; }
+.card .wayback a { color: #9ec5ff; font-size: .9rem; }
+.card details { margin-top: 10px; border-top: 1px dashed #2a355c; padding-top: 8px; font-size: .92rem; color: #c6cede; }
+.card summary { cursor: pointer; color: #ffe9a3; }
+.card details ul { margin: 6px 0; padding-left: 18px; }
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+footer { position: relative; z-index: 2; text-align: center; color: #8b93ad; font-size: .85rem; padding: 10px 16px 34px; }
+"""
+
+HTML_JS = """
+(function () {
+  var box = document.getElementById('fireflies');
+  for (var i = 0; i < 24; i++) {
+    var f = document.createElement('span');
+    f.className = 'firefly';
+    var size = 3 + Math.random() * 4;
+    f.style.width = size + 'px';
+    f.style.height = size + 'px';
+    f.style.left = (Math.random() * 100) + 'vw';
+    f.style.top = (20 + Math.random() * 80) + 'vh';
+    f.style.animationDuration = (7 + Math.random() * 9) + 's, ' + (1.4 + Math.random() * 2) + 's';
+    f.style.animationDelay = (-Math.random() * 10) + 's, ' + (-Math.random() * 2) + 's';
+    box.appendChild(f);
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  var activeZone = '全部';
+  var query = '';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  function applyFilter() {
+    cards.forEach(function (card) {
+      var okZone = activeZone === '全部' || card.dataset.zone === activeZone;
+      var okQuery = !query || card.dataset.name.indexOf(query) !== -1 || card.dataset.en.toLowerCase().indexOf(query.toLowerCase()) !== -1;
+      card.classList.toggle('hide', !(okZone && okQuery));
+    });
+  }
+  function applyFilterSmooth() {
+    cards.forEach(function (card) { card.classList.add('fading'); });
+    setTimeout(function () {
+      applyFilter();
+      cards.forEach(function (card) { card.classList.remove('fading'); });
+    }, 180);
+  }
+  document.getElementById('search').addEventListener('input', function (e) {
+    query = e.target.value.trim();
+    applyFilter();
+  });
+  document.querySelectorAll('.filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeZone = btn.dataset.zone;
+      applyFilterSmooth();
+    });
+  });
+})();
+"""
+
+
+def _grave_card_html(grave: dict) -> str:
+    esc = _html.escape
+    name = esc(grave["name"])
+    name_en = esc(grave["name_en"])
+    lines = [
+        f'<article class="card reveal" data-zone="{esc(grave.get("zone", ""))}" '
+        f'data-name="{name}" data-en="{name_en}">',
+        f"<h2>🪦 {name}</h2>",
+        f'<p class="en">{name_en}</p>',
+        '<div class="badges">'
+        f'<span class="badge zone">{esc(grave.get("zone", ""))}区</span>'
+        f'<span class="badge tier">{esc(grave.get("tier", ""))}</span>'
+        f'<span class="badge">{esc(grave["category"])}</span></div>',
+        f'<p class="dates">{esc(grave["born"])} — {esc(grave["died"])} ｜ 享年 {age_text(grave["age_years"])}</p>',
+        f'<p class="epitaph">“{esc(grave["epitaph"])}”</p>',
+        f'<p class="cause">死因：{esc(grave["cause_of_death"])}</p>',
+    ]
+    if grave.get("rival"):
+        lines.append(f'<p class="rival">扎心对照：活着的对手是 {esc(grave["rival"]["name"])} —— {esc(grave["rival"]["note"])}</p>')
+    if grave.get("wayback"):
+        url = esc(grave["wayback"], quote=True)
+        lines.append(f'<p class="wayback"><a href="{url}">遗体瞻仰（时光机）</a></p>')
+    details = []
+    timeline = grave.get("timeline") or []
+    if timeline:
+        items = "".join(
+            f"<li>{esc(point['date'])}〔{esc(point['label'])}〕{esc(point['text'])}</li>"
+            for point in timeline)
+        details.append(f"<details><summary>生平时间线</summary><ul>{items}</ul></details>")
+    if grave.get("last_words"):
+        details.append(f"<details><summary>遗言</summary><p>{esc(grave['last_words'])}</p></details>")
+    if grave.get("relics"):
+        items = "".join(f"<li>{esc(r)}</li>" for r in grave["relics"])
+        details.append(f"<details><summary>陪葬品</summary><ul>{items}</ul></details>")
+    if grave.get("reincarnated_as"):
+        details.append(f"<details><summary>前世今生</summary><p>{name} → {esc(grave['reincarnated_as'])}</p></details>")
+    if grave.get("what_if"):
+        details.append(f"<details><summary>招魂（纯属虚构）</summary><p>以下纯属虚构，如有雷同，纯属巧合：{esc(grave['what_if'])}</p></details>")
+    lines.extend(details)
+    lines.append("</article>")
+    return "\n".join(lines)
+
+
+def render_html(graves: list[dict], day: date | None = None) -> str:
+    """自包含静态墓场页：样式与脚本全部内联，离线可打开；外部链接只有时光机 Wayback 链接。"""
+    day = day or TODAY
+    anniversaries = death_anniversaries_on(graves, day)
+    if anniversaries:
+        banner = "今日忌日：" + "、".join(
+            f"{g['name']}（去世 {n} 周年）" for g, n in anniversaries)
+    else:
+        banner = "今日无产品忌日，墓场清静。"
+    by_zone = Counter(g.get("zone", "？") for g in graves)
+    zone_text = " ｜ ".join(f"{zone}{by_zone.get(zone, 0)}座" for zone in ZONES)
+    cards = "\n".join(_grave_card_html(g) for g in sorted(graves, key=lambda g: g["died"]))
+    filter_buttons = "".join(
+        f'<button class="filter-btn{" active" if z == "全部" else ""}" data-zone="{z}">{z}</button>'
+        for z in ["全部"] + ZONES)
+    parts = [
+        "<!DOCTYPE html>",
+        '<html lang="zh-CN">',
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        "<title>赛博墓场 · Internet Graveyard</title>",
+        "<style>" + HTML_CSS + "</style>",
+        "</head>",
+        "<body>",
+        '<div id="fireflies" aria-hidden="true"></div>',
+        '<header class="hero">',
+        '<div class="moon"></div>',
+        '<div class="candle"><span class="flame"></span><div class="stick"></div></div>',
+        "<h1>🪦 赛博墓场</h1>",
+        '<p class="sub">这里安葬着那些曾经红极一时、如今只剩回忆的互联网产品。</p>',
+        f'<p class="today-banner">{_html.escape(banner)}</p>',
+        f'<p class="stats">共 {len(graves)} 座墓 ｜ {zone_text}</p>',
+        "</header>",
+        '<div class="controls">',
+        '<input id="search" type="search" placeholder="搜索产品名，如：虾米">',
+        f'<div class="filters">{filter_buttons}</div>',
+        "</div>",
+        '<main id="grid">',
+        cards,
+        "</main>",
+        "<footer>赛博墓场 · 数据来源 data/graves.json ｜ 墓志铭为原创写作 ｜ 招魂内容纯属虚构 ｜ 时光机链接指向 web.archive.org</footer>",
+        "<script>" + HTML_JS + "</script>",
+        "</body>",
+        "</html>",
+    ]
+    return "\n".join(parts)
+
+
+def cmd_export(args: argparse.Namespace) -> int:
+    graves = load_graves()
+    if args.html:
+        output = Path(args.output) if args.output else Path("docs/graveyard.html")
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(render_html(graves), encoding="utf-8")
+        print(f"墓场 HTML 页已生成：{output}（共 {len(graves)} 座墓，自包含，离线可打开）")
+        return 0
+    output = Path(args.output) if args.output else Path("docs/graveyard.md")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(render_markdown(graves), encoding="utf-8")
+    print(f"墓场页面已生成：{output}（共 {len(graves)} 座墓）")
+    return 0
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="graveyard.py",
+        description="赛博墓场：浏览已故互联网产品的墓志铭。",
+    )
+    sub = parser.add_subparsers(dest="command")
+
+    p_list = sub.add_parser("list", help="列出所有墓，可按分类、卒年、墓区或碑级筛选。")
+    p_list.add_argument("--category", help="只看某一分类，如：音乐、社交、直播。")
+    p_list.add_argument("--year", type=int, help="只看某一年去世的产品，如：2019。")
+    p_list.add_argument("--zone", choices=ZONES, help="只看某一墓区，如：他杀。")
+    p_list.add_argument("--tier", choices=TIERS, help="只看某一碑级，如：烈士碑。")
+    p_list.set_defaults(func=cmd_list)
+
+    p_search = sub.add_parser("search", help="按关键词搜索墓志铭。")
+    p_search.add_argument("keyword", nargs="+", help="关键词，如：虾米、直播、腾讯。")
+    p_search.set_defaults(func=cmd_search)
+
+    p_show = sub.add_parser("show", help="看一座墓的完整生平：时间线、遗言、陪葬品、转世、对照、时光机。")
+    p_show.add_argument("name", nargs="+", help="产品名，如：虾米音乐。")
+    p_show.set_defaults(func=cmd_show)
+
+    p_random = sub.add_parser("random", help="随机挖开一座墓。")
+    p_random.set_defaults(func=cmd_random)
+
+    p_today = sub.add_parser("today", help="今日忌日：历史上的今天去世的产品。")
+    p_today.set_defaults(func=cmd_today)
+
+    p_stats = sub.add_parser("stats", help="统计：墓区、碑级、分类、卒年、最短命与最长寿。")
+    p_stats.set_defaults(func=cmd_stats)
+
+    p_worship = sub.add_parser("worship", help="上香 +1（只记本地，不进墓场数据）。")
+    p_worship.add_argument("name", nargs="+", help="产品名，如：虾米音乐。")
+    p_worship.set_defaults(func=cmd_worship)
+
+    p_flower = sub.add_parser("flower", help="献花 +1（只记本地，不进墓场数据）。")
+    p_flower.add_argument("name", nargs="+", help="产品名，如：虾米音乐。")
+    p_flower.set_defaults(func=cmd_flower)
+
+    p_top = sub.add_parser("top", help="香火排行榜：谁家香火最旺。")
+    p_top.set_defaults(func=cmd_top)
+
+    p_calendar = sub.add_parser("calendar", help="忌日日历：标出某个月每天的忌日。")
+    p_calendar.add_argument("--month", type=int, default=None,
+                            help="月份 1–12，默认当月。")
+    p_calendar.set_defaults(func=cmd_calendar)
+
+    p_cert = sub.add_parser("certificate", help="开一张死亡证明。")
+    p_cert.add_argument("name", nargs="+", help="产品名，如：虾米音乐。")
+    p_cert.add_argument("--out", default=None, help="写成 Markdown 文件，如：docs/cert-xiami.md。")
+    p_cert.set_defaults(func=cmd_certificate)
+
+    p_rank = sub.add_parser("rankings", help="阴间排行榜：最短命 / 最长寿 / 香火最旺 / 死因分区之最。")
+    p_rank.set_defaults(func=cmd_rankings)
+
+    p_daily = sub.add_parser("daily", help="阴间日报：今日忌日 + 最近入土 + 香火排行 + 今日宜忌。")
+    p_daily.add_argument("--out", default=None, help="写成 Markdown 文件。")
+    p_daily.set_defaults(func=cmd_daily)
+
+    p_map = sub.add_parser("map", help="墓园地图：四个墓区与每区墓数。")
+    p_map.set_defaults(func=cmd_map)
+
+    p_export = sub.add_parser("export", help="生成 Markdown 墓场页面，或加 --html 生成自包含 HTML 页。")
+    p_export.add_argument("--output", default=None,
+                          help="输出路径，默认 Markdown 为 docs/graveyard.md，HTML 为 docs/graveyard.html。")
+    p_export.add_argument("--html", action="store_true", help="生成自包含 HTML 页（离线可打开）。")
+    p_export.set_defaults(func=cmd_export)
+
+    p_keeper = sub.add_parser("keeper", help="守墓人老钟讲一座墓的故事。")
+    p_keeper.set_defaults(func=cmd_keeper)
+
+    p_night = sub.add_parser("night", help="夜游模式：月夜墓场 + 三则虚构氛围彩蛋。")
+    p_night.set_defaults(func=cmd_night)
+
+    p_summon = sub.add_parser("summon", help="招魂：看某产品如果活到 2026 会怎样（纯属虚构）。")
+    p_summon.add_argument("name", nargs="+", help="产品名，如：虾米音乐。")
+    p_summon.set_defaults(func=cmd_summon)
+
+    p_autopsy = sub.add_parser("autopsy", help="验尸报告：致命伤、抢救记录、死亡时间、主治医师。")
+    p_autopsy.add_argument("name", nargs="+", help="产品名，如：Google Reader。")
+    p_autopsy.set_defaults(func=cmd_autopsy)
+
+    p_relics = sub.add_parser("relics", help="遗物陈列馆：列出全部陪葬品，按墓分组。")
+    p_relics.set_defaults(func=cmd_relics)
+
+    p_ach = sub.add_parser("achievements", help="扫墓成就：已获得的称号与进度（只记本地）。")
+    p_ach.set_defaults(func=cmd_achievements)
+
+    p_lineage = sub.add_parser("lineage", help="转世图谱：前世今生的 ASCII 图与 Mermaid 流程图。")
+    p_lineage.set_defaults(func=cmd_lineage)
+
+    p_tomb = sub.add_parser("tombstone", help="墓碑 DIY：给任意产品现编一块玩笑墓碑（不进数据）。")
+    p_tomb.add_argument("--name", required=True, help="产品名，如：某 App。")
+    p_tomb.add_argument("--born", default=None, help="生年，如：2019。")
+    p_tomb.add_argument("--died", default=None, help="卒年，如：2026。")
+    p_tomb.add_argument("--cause", default=None, help="死因，如：死于内卷。")
+    p_tomb.set_defaults(func=cmd_tombstone)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    # 名字/关键词支持多词（如 Google Reader）：nargs="+" 收到的是
+    # 列表，这里拼回一个字符串再分发。
+    for field in ("name", "keyword"):
+        value = getattr(args, field, None)
+        if isinstance(value, list):
+            setattr(args, field, " ".join(value))
+    try:
+        if not getattr(args, "func", None):
+            parser.print_help()
+            sys.stdout.flush()
+            return 0
+        code = args.func(args)
+        # 在 try 内主动 flush：输出若已被 head 截断，BrokenPipeError
+        # 必须在这里抛出来（而不是等解释器退出时才刷缓冲，那时
+        # 的报错会变成 "Exception ignored" 且拦不住，时灵时不灵）。
+        sys.stdout.flush()
+        return code
+    except BrokenPipeError:
+        # 输出被 head 等命令提前截断时，安静退出，不打印堆栈。
+        devnull = os.open(os.devnull, os.O_WRONLY)
+        os.dup2(devnull, sys.stdout.fileno())
+        return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
