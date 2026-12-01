@@ -1178,7 +1178,138 @@ footer { max-width: 1080px; margin: 0 auto; padding: 20px 20px 56px; color: var(
   .controls { padding: 10px 12px; }
   #sheet-body h2 { font-size: 1.6rem; }
   #sheet-body .epitaph { font-size: 1.2rem; }
+  .keeper-btn { right: 12px; bottom: 12px; padding: 9px 14px; }
 }
+/* ---------- 墓园鸟瞰图 ---------- */
+.overview { max-width: 1080px; margin: 8px auto 0; padding: 0 20px; position: relative; z-index: 4; text-align: center; }
+.overview h2 { font-family: var(--serif); font-size: 1.3rem; margin: 0; color: var(--paper); }
+.overview-hint { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+.overview svg { width: 100%; max-width: 920px; height: auto; display: block; margin: 6px auto 0; }
+.ov-zone { cursor: pointer; }
+.ov-zone ellipse { transition: opacity .25s ease; }
+.ov-zone:hover ellipse, .ov-zone:focus ellipse { opacity: 1; }
+.ov-zone text { font-family: var(--serif); fill: var(--paper); text-anchor: middle; pointer-events: none; }
+.ov-zone .ov-name { font-size: 17px; font-weight: 700; }
+.ov-zone .ov-count { font-size: 13px; fill: var(--paper-dim); }
+
+/* ---------- 章节标题 ---------- */
+.section-title { font-family: var(--serif); font-size: 1.5rem; text-align: center; margin: 0 0 6px; color: #F6EFDB; }
+.section-sub { text-align: center; color: var(--muted); font-size: .92rem; margin: 0 0 18px; }
+
+/* ---------- 竖向时间轴（卷轴里） ---------- */
+#sheet-body .timeline { list-style: none; margin: 10px 0 0; padding: 0 0 0 16px; border-left: 2px solid rgba(232, 179, 75, .45); }
+#sheet-body .timeline li { position: relative; margin: 0 0 14px; padding-left: 10px; line-height: 1.65; }
+#sheet-body .timeline li::before { content: ""; position: absolute; left: -22px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 10px rgba(232, 179, 75, .8); }
+#sheet-body details[open] .timeline li { animation: tlIn .45s ease both; }
+#sheet-body details[open] .timeline li:nth-child(2) { animation-delay: .08s; }
+#sheet-body details[open] .timeline li:nth-child(3) { animation-delay: .16s; }
+#sheet-body details[open] .timeline li:nth-child(4) { animation-delay: .24s; }
+@keyframes tlIn { from { opacity: 0; transform: translateX(12px); } to { opacity: 1; transform: none; } }
+.tl-date { font-family: var(--serif); color: var(--amber); margin-right: 6px; }
+.tl-label { color: var(--paper-dim); margin-right: 6px; }
+
+/* ---------- 烈士碑：金边 + 烛光 ---------- */
+.stone.martyr { border: 2px solid rgba(232, 179, 75, .85); }
+.stone.martyr::before { content: ""; position: absolute; top: -16px; left: 50%; width: 12px; height: 18px; margin-left: -6px; background: radial-gradient(circle at 50% 78%, #FFF3CF 0%, #FFC978 45%, #E8862E 75%, transparent 78%); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; box-shadow: 0 0 16px 4px rgba(255, 201, 120, .55); animation: flicker 2.2s ease-in-out infinite; pointer-events: none; }
+
+/* ---------- 节日飘落：白花 / 纸钱 ---------- */
+.petals { position: fixed; inset: 0; z-index: 2; overflow: hidden; pointer-events: none; display: none; }
+body.festival-qingming .petals, body.festival-zhongyuan .petals { display: block; }
+.petal { position: absolute; top: -30px; animation: petalFall linear infinite; }
+body.festival-qingming .petal { width: 12px; height: 12px; background: rgba(255, 255, 255, .85); border-radius: 60% 0 60% 0; }
+body.festival-zhongyuan .petal { width: 10px; height: 14px; background: rgba(232, 179, 75, .9); border-radius: 2px; }
+@keyframes petalFall { 0% { transform: translateY(-30px) rotate(0deg); opacity: 0; } 8% { opacity: .9; } 92% { opacity: .85; } 100% { transform: translateY(105vh) rotate(340deg); opacity: 0; } }
+
+/* ---------- 年份筛选 ---------- */
+.year-filters { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.year-btn { background: transparent; border: 1px solid rgba(255, 255, 255, .14); border-radius: 999px; padding: 6px 11px; font-size: .85rem; color: var(--muted); cursor: pointer; }
+.year-btn:hover { color: var(--paper); border-color: rgba(255, 255, 255, .35); }
+.year-btn.active { color: #0A0E1C; background: var(--amber); border-color: var(--amber); font-weight: 700; }
+
+/* ---------- 扫墓成就 ---------- */
+.achievements { max-width: 720px; margin: 30px auto 0; padding: 0 20px; position: relative; z-index: 4; }
+.ach-progress { text-align: center; color: var(--paper-dim); margin: 0 0 10px; font-family: var(--serif); }
+.ach-bar { height: 8px; border-radius: 99px; background: rgba(255, 255, 255, .1); overflow: hidden; }
+#ach-bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, #E8B34B, #FFC978); border-radius: 99px; transition: width .5s ease; }
+.ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 16px; }
+.ach { border: 1px solid rgba(255, 255, 255, .1); border-radius: 12px; padding: 12px 14px; background: rgba(255, 255, 255, .03); opacity: .55; }
+.ach.earned { opacity: 1; border-color: rgba(232, 179, 75, .6); background: rgba(232, 179, 75, .08); box-shadow: 0 0 20px rgba(232, 179, 75, .1); }
+.ach-name { font-family: var(--serif); font-weight: 700; display: block; }
+.ach.earned .ach-name::before { content: "✓ "; color: var(--amber); }
+.ach-desc { font-size: .85rem; color: var(--muted); display: block; margin-top: 2px; }
+.ach-note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 14px; }
+
+/* ---------- 忌日日历 ---------- */
+.calendar-sec { max-width: 720px; margin: 40px auto 0; padding: 0 20px; position: relative; z-index: 4; }
+.cal-head { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 12px; }
+.cal-head button { background: rgba(255, 255, 255, .07); color: var(--paper); border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; padding: 7px 14px; cursor: pointer; font-size: .9rem; }
+.cal-head button:hover { border-color: var(--amber); color: var(--candle); }
+#cal-title { font-family: var(--serif); font-size: 1.1rem; min-width: 110px; text-align: center; }
+.calendar { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.calendar th { color: var(--muted); font-size: .85rem; padding: 6px 0; font-weight: 400; }
+.calendar td { text-align: center; padding: 0; height: 44px; border: 1px solid rgba(255, 255, 255, .06); }
+.cal-day { width: 100%; height: 100%; background: transparent; border: none; color: var(--paper-dim); font-size: .95rem; cursor: pointer; font-family: inherit; }
+.cal-day:hover { background: rgba(255, 255, 255, .06); }
+.cal-day.today { color: var(--amber); font-weight: 700; box-shadow: inset 0 0 0 1px var(--amber); }
+.cal-day.has { color: #F6EFDB; font-weight: 700; position: relative; }
+.cal-day.has::after { content: ""; position: absolute; left: 50%; bottom: 6px; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 8px rgba(232, 179, 75, .9); }
+.cal-day.selected { background: rgba(232, 179, 75, .2); }
+.cal-detail { margin-top: 14px; font-size: .95rem; text-align: center; min-height: 1.7em; }
+.cal-detail button { background: none; border: none; color: var(--candle); font-family: var(--serif); font-size: 1rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 2px 6px; }
+.cal-note { text-align: center; color: var(--muted); font-size: .85rem; }
+
+/* ---------- 墓志铭生成器 ---------- */
+.diy { max-width: 720px; margin: 40px auto 0; padding: 0 20px; position: relative; z-index: 4; }
+.diy-form { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.diy-form input { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; color: var(--paper); font-family: var(--serif); font-size: .95rem; padding: 9px 16px; outline: none; }
+.diy-form input:focus { border-color: var(--amber); }
+#diy-name { flex: 1 1 200px; max-width: 260px; }
+.diy-form input:not(#diy-name) { flex: 0 1 110px; }
+#diy-btn { background: var(--amber); color: #0A0E1C; border: none; border-radius: 999px; padding: 9px 20px; font-size: .95rem; font-weight: 700; cursor: pointer; }
+.diy-result { margin-top: 18px; }
+.diy-result[hidden] { display: none; }
+.diy-stone { max-width: 420px; margin: 0 auto; border: 1px solid rgba(0, 0, 0, .35); border-radius: 46% 46% 10px 10px / 30% 30% 10px 10px; background: linear-gradient(180deg, #D8D2BE, #A9A28C 70%, #7E7767); color: #2A2418; padding: 26px 22px 18px; text-align: center; font-family: var(--serif); box-shadow: 0 14px 30px rgba(0, 0, 0, .55); }
+.diy-stone .diy-name { font-size: 1.3rem; font-weight: 700; }
+.diy-stone .diy-dates { font-size: .9rem; color: #5C5546; margin-top: 4px; }
+.diy-stone .diy-epitaph { font-size: 1.05rem; line-height: 1.7; margin: 12px 0 0; }
+.diy-disclaimer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 12px; }
+
+/* ---------- 守墓人聊天 ---------- */
+.keeper-btn { position: fixed; right: 18px; bottom: 18px; z-index: 30; background: rgba(13, 19, 34, .92); color: var(--candle); border: 1px solid rgba(232, 179, 75, .55); border-radius: 999px; padding: 11px 18px; font-family: var(--serif); font-size: .98rem; cursor: pointer; box-shadow: 0 8px 26px rgba(0, 0, 0, .5), 0 0 20px rgba(232, 179, 75, .15); }
+.keeper-btn:hover { border-color: var(--amber); }
+#keeper-chat { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(2, 4, 10, .66); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+#keeper-chat[hidden] { display: none; }
+.keeper-card { position: relative; width: min(520px, 100%); background: linear-gradient(180deg, #1A2138, #0D1322 70%); border: 1px solid rgba(255, 255, 255, .12); border-radius: 20px; padding: 26px 24px 20px; box-shadow: 0 18px 60px rgba(0, 0, 0, .6); }
+.keeper-card h3 { font-family: var(--serif); margin: 0 0 4px; font-size: 1.4rem; }
+.keeper-hello { color: var(--paper-dim); margin: 0 0 14px; font-size: .95rem; }
+.keeper-qa { display: flex; flex-direction: column; gap: 8px; }
+.keeper-qa button { text-align: left; background: rgba(255, 255, 255, .05); color: var(--paper); border: 1px solid rgba(255, 255, 255, .14); border-radius: 10px; padding: 10px 14px; font-family: var(--serif); font-size: .98rem; cursor: pointer; }
+.keeper-qa button:hover { border-color: var(--amber); color: var(--candle); }
+.keeper-answer { margin-top: 14px; padding: 12px 14px; background: rgba(232, 179, 75, .08); border: 1px solid rgba(232, 179, 75, .3); border-radius: 10px; font-family: var(--serif); line-height: 1.8; min-height: 3em; }
+.keeper-answer:empty { display: none; }
+#keeper-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255, 255, 255, .08); color: var(--paper); border: 1px solid rgba(255, 255, 255, .2); font-size: 1.2rem; cursor: pointer; }
+
+/* ---------- 午夜彩蛋：飘过的遗言 ---------- */
+.midnight-quote { position: fixed; z-index: 5; left: 0; white-space: nowrap; font-family: var(--serif); font-size: 1.05rem; color: rgba(246, 239, 219, .85); text-shadow: 0 0 18px rgba(255, 201, 120, .5); pointer-events: none; animation: quoteDrift 10s linear forwards; }
+@keyframes quoteDrift { from { transform: translateX(105vw); opacity: 0; } 8% { opacity: 1; } 88% { opacity: 1; } to { transform: translateX(-110%); opacity: 0; } }
+
+/* ---------- 分享卡 ---------- */
+.sheet-foot { flex-wrap: wrap; }
+.sheet-foot .share-btn { border-color: rgba(232, 179, 75, .5); color: var(--candle); }
+.share-panel { margin-top: 18px; border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 16px; text-align: center; }
+.share-panel[hidden] { display: none; }
+#share-canvas { width: 100%; max-width: 420px; height: auto; border-radius: 12px; box-shadow: 0 12px 34px rgba(0, 0, 0, .55); }
+.share-actions { display: flex; gap: 10px; justify-content: center; margin-top: 12px; }
+.share-actions a, .share-actions button { background: rgba(255, 255, 255, .07); color: var(--paper); border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; padding: 9px 16px; font-size: .95rem; cursor: pointer; text-decoration: none; }
+.share-actions a:hover, .share-actions button:hover { border-color: var(--amber); color: var(--candle); }
+
+/* ---------- 留言 ---------- */
+.comments { max-width: 720px; margin: 40px auto 0; padding: 0 20px 10px; position: relative; z-index: 4; }
+.sheet-comments { margin-top: 20px; border-top: 1px solid rgba(255, 255, 255, .1); padding-top: 16px; }
+.sheet-comments[hidden] { display: none; }
+.sheet-comments h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 4px; }
+.comments-note { color: var(--muted); font-size: .95rem; text-align: center; padding: 18px 0; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -1188,6 +1319,25 @@ footer { max-width: 1080px; margin: 0 auto; padding: 20px 20px 56px; color: var(
 
 HTML_JS = """
 (function () {
+  /* ---------- 评论系统 giscus 配置（集中在此一处） ----------
+     giscus 用 GitHub Discussions 存评论。需要在 GitHub 仓库里先开启
+     Discussions 并安装 giscus 应用，然后把下面三个占位符换成真实值：
+     repoId：仓库 ID；category：讨论分类名；categoryId：该分类的 ID。
+     换好后留言区自动生效；占位符状态下只显示一行友好提示。 */
+  var GISCUS = {
+    repo: 'conveybarn-dot/internet-graveyard',
+    repoId: 'R_kgDOWBW8iw',
+    category: 'General',
+    categoryId: 'DIC_kwDOWBW8i84DMXDr',
+    mapping: 'specific',
+    strict: '0',
+    reactionsEnabled: '1',
+    emitMetadata: '0',
+    inputPosition: 'top',
+    theme: 'dark',
+    lang: 'zh-CN'
+  };
+
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- 星空：分层星 + 银河带 + 星云 + 流星 + 萤火虫 ---------- */
@@ -1200,6 +1350,7 @@ HTML_JS = """
   var nebulae = [];
   var fireflies = [];
   var meteors = [];
+  var meteorRate = 0.006;
   var raf = null;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
@@ -1303,7 +1454,7 @@ HTML_JS = """
     for (i = 0; i < layers.length; i++) {
       for (j = 0; j < layers[i].length; j++) drawStar(layers[i][j], t);
     }
-    if (meteors.length === 0 && Math.random() < 0.006) {
+    if (meteors.length === 0 && Math.random() < meteorRate) {
       meteors.push({ x: rand(0.1, 0.75) * W, y: rand(0.02, 0.3) * H, vx: rand(5, 8), vy: rand(2.4, 3.6), life: 1 });
     }
     for (i = meteors.length - 1; i >= 0; i--) {
@@ -1400,12 +1551,38 @@ HTML_JS = """
     return graves.filter(function (g) { return !g.classList.contains('hide'); });
   }
 
-  var incenseMemory = {};
-  function readIncense(id) {
-    return incenseMemory[id] || 0;
+  /* ---------- 本地状态：到访 / 上香 / 夜游（只记在浏览器里） ---------- */
+  var WEB_STORE_KEY = 'graveyard-web-v1';
+  function loadWebStore() {
+    try {
+      var raw = window.localStorage.getItem(WEB_STORE_KEY);
+      if (!raw) return { visits: {}, incense: {}, nights: 0, lastNight: '' };
+      var data = JSON.parse(raw);
+      data.visits = data.visits || {};
+      data.incense = data.incense || {};
+      data.nights = data.nights || 0;
+      data.lastNight = data.lastNight || '';
+      return data;
+    } catch (e) { return { visits: {}, incense: {}, nights: 0, lastNight: '' }; }
   }
-  function writeIncense(id, n) {
-    incenseMemory[id] = n;
+  var webStore = loadWebStore();
+  function saveWebStore() {
+    try { window.localStorage.setItem(WEB_STORE_KEY, JSON.stringify(webStore)); } catch (e) {}
+  }
+  function readIncense(id) { return webStore.incense[id] || 0; }
+  function writeIncense(id, n) { webStore.incense[id] = n; saveWebStore(); }
+  function recordVisit(id) {
+    if (!webStore.visits[id]) { webStore.visits[id] = 1; saveWebStore(); }
+  }
+  function totalIncense() {
+    var sum = 0;
+    for (var k in webStore.incense) sum += webStore.incense[k];
+    return sum;
+  }
+  function topIncense() {
+    var best = null, bestN = 0;
+    for (var k in webStore.incense) { if (webStore.incense[k] > bestN) { best = k; bestN = webStore.incense[k]; } }
+    return best ? { id: best, n: bestN } : null;
   }
 
   function openSheet(article) {
@@ -1414,6 +1591,14 @@ HTML_JS = """
     sheetBody.innerHTML = detail ? detail.innerHTML : '';
     var countEl = document.getElementById('incense-count');
     if (countEl) countEl.textContent = String(readIncense(article.dataset.id || article.dataset.name));
+    recordVisit(article.dataset.id || article.dataset.name);
+    renderAchievements();
+    var sheetComments = document.getElementById('sheet-comments');
+    if (sheetComments) {
+      sheetComments.hidden = false;
+      loadGiscus(document.getElementById('grave-comments'), 'grave-' + (article.dataset.id || article.dataset.name));
+    }
+    if (sharePanel) sharePanel.hidden = true;
     graves.forEach(function (g) {
       var b = g.querySelector('.stone');
       if (b) b.classList.toggle('open', g === article);
@@ -1430,6 +1615,13 @@ HTML_JS = """
     backdrop.hidden = true;
     sheet.hidden = true;
     document.body.style.overflow = '';
+    var sheetComments = document.getElementById('sheet-comments');
+    if (sheetComments) {
+      sheetComments.hidden = true;
+      var gc = document.getElementById('grave-comments');
+      if (gc) gc.innerHTML = '';
+    }
+    if (sharePanel) sharePanel.hidden = true;
     graves.forEach(function (g) {
       var b = g.querySelector('.stone');
       if (b) b.classList.remove('open');
@@ -1460,6 +1652,7 @@ HTML_JS = """
     writeIncense(id, n);
     var countEl = document.getElementById('incense-count');
     if (countEl) countEl.textContent = String(n);
+    renderAchievements();
     var pop = document.createElement('span');
     pop.className = 'incense-pop';
     pop.textContent = '+1 炷香';
@@ -1481,10 +1674,12 @@ HTML_JS = """
     var shown = 0;
     graves.forEach(function (row) {
       var okZone = activeZone === '全部' || row.dataset.zone === activeZone;
+      var okYear = !activeYear || row.dataset.year === activeYear;
       var okQuery = !query || row.dataset.name.indexOf(query) !== -1 || row.dataset.en.toLowerCase().indexOf(query.toLowerCase()) !== -1;
-      row.classList.toggle('hide', !(okZone && okQuery));
-      row.classList.toggle('hit', !!query && okZone && okQuery);
-      if (okZone && okQuery) shown++;
+      var ok = okZone && okYear && okQuery;
+      row.classList.toggle('hide', !ok);
+      row.classList.toggle('hit', !!query && ok);
+      if (ok) shown++;
     });
     plots.forEach(function (plot) {
       var zone = plot.dataset.zone;
@@ -1492,7 +1687,7 @@ HTML_JS = """
     });
     empty.classList.toggle('show', shown === 0);
     if (resultCount) {
-      resultCount.textContent = (query || activeZone !== '全部') ? '找到 ' + shown + ' 座墓' : '';
+      resultCount.textContent = (query || activeZone !== '全部' || activeYear) ? '找到 ' + shown + ' 座墓' : '';
     }
   }
 
@@ -1500,18 +1695,377 @@ HTML_JS = """
     query = e.target.value.trim();
     applyFilter();
   });
+  /* ---------- 墓区选择（筛选按钮 + 鸟瞰图共用） ---------- */
+  function selectZone(zone, scroll) {
+    document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.zone === zone); });
+    activeZone = zone;
+    applyFilter();
+    if (scroll && zone !== '全部' && !reduceMotion) {
+      var plot = document.querySelector('.zone-plot[data-zone="' + zone + '"]');
+      if (plot) plot.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
   document.querySelectorAll('.filter-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
-      btn.classList.add('active');
-      activeZone = btn.dataset.zone;
-      applyFilter();
-      if (activeZone !== '全部' && !reduceMotion) {
-        var plot = document.querySelector('.zone-plot[data-zone="' + activeZone + '"]');
-        if (plot) plot.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+    btn.addEventListener('click', function () { selectZone(btn.dataset.zone, true); });
+  });
+  document.querySelectorAll('.ov-zone').forEach(function (zoneEl) {
+    zoneEl.addEventListener('click', function () { selectZone(zoneEl.dataset.zone, true); });
+    zoneEl.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectZone(zoneEl.dataset.zone, true); }
     });
   });
+
+  /* ---------- 年份筛选 ---------- */
+  var activeYear = '';
+  document.querySelectorAll('.year-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.year-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      activeYear = btn.dataset.year || '';
+      applyFilter();
+    });
+  });
+
+  /* ---------- 扫墓成就 ---------- */
+  var ACH_DEFS = [
+    { key: 'first-incense', name: '第一炷香', desc: '上过一炷香' },
+    { key: 'junior-keeper', name: '初级守墓人', desc: '逛过 10 座墓' },
+    { key: 'one-zone', name: '一区扫遍', desc: '集齐任意一个墓区' },
+    { key: 'baby-zone', name: '夭折区集齐', desc: '看过聊天宝' },
+    { key: 'night-owl', name: '夜游者', desc: '半夜来过墓场' },
+    { key: 'all-graves', name: '全墓扫遍', desc: '逛过全部 36 座墓' }
+  ];
+  function achievementState() {
+    var visited = Object.keys(webStore.visits);
+    var zoneFull = false;
+    var zones = GRAVEYARD_DATA.zoneMembers;
+    for (var z in zones) {
+      var members = zones[z];
+      var done = members.length > 0 && members.every(function (id) { return !!webStore.visits[id]; });
+      if (done) zoneFull = true;
+    }
+    return {
+      visited: visited.length,
+      earned: {
+        'first-incense': totalIncense() >= 1,
+        'junior-keeper': visited.length >= 10,
+        'one-zone': zoneFull,
+        'baby-zone': !!webStore.visits['liaotianbao'],
+        'night-owl': webStore.nights >= 1,
+        'all-graves': visited.length >= GRAVEYARD_DATA.total && GRAVEYARD_DATA.total > 0
+      }
+    };
+  }
+  function renderAchievements() {
+    var grid = document.getElementById('ach-grid');
+    var countEl = document.getElementById('ach-count');
+    var barFill = document.getElementById('ach-bar-fill');
+    if (!grid) return;
+    var state = achievementState();
+    if (countEl) countEl.textContent = '已扫 ' + state.visited + '/' + GRAVEYARD_DATA.total + ' 座';
+    if (barFill) barFill.style.width = Math.round(state.visited / GRAVEYARD_DATA.total * 100) + '%';
+    grid.querySelectorAll('.ach').forEach(function (el) {
+      var key = el.dataset.ach;
+      el.classList.toggle('earned', !!state.earned[key]);
+      if (state.earned[key]) {
+        var desc = el.querySelector('.ach-desc');
+        if (desc) desc.textContent = '已获得';
+      }
+    });
+  }
+
+  /* ---------- 忌日日历 ---------- */
+  var calYear = new Date().getFullYear();
+  var calMonth = new Date().getMonth() + 1;
+  var calSelected = null;
+  function calAnniversaries(m) {
+    var map = {};
+    GRAVEYARD_DATA.dates.forEach(function (d) {
+      var parts = d.died.split('-');
+      if (parseInt(parts[1], 10) === m) {
+        var day = parseInt(parts[2], 10);
+        if (!map[day]) map[day] = [];
+        map[day].push(d);
+      }
+    });
+    return map;
+  }
+  function showCalDetail(day) {
+    var detail = document.getElementById('cal-detail');
+    if (!detail) return;
+    var map = calAnniversaries(calMonth);
+    var list = map[day] || [];
+    if (!list.length) { detail.textContent = calMonth + ' 月 ' + day + ' 日没有产品忌日。'; return; }
+    detail.innerHTML = '';
+    var label = document.createElement('span');
+    label.textContent = calMonth + ' 月 ' + day + ' 日忌日：';
+    detail.appendChild(label);
+    list.forEach(function (g, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = g.name;
+      b.addEventListener('click', function () {
+        var article = document.querySelector('.grave[data-id="' + g.id + '"]');
+        if (article) openSheet(article);
+      });
+      detail.appendChild(b);
+      if (i < list.length - 1) detail.appendChild(document.createTextNode('、'));
+    });
+  }
+  function renderCalendar() {
+    var title = document.getElementById('cal-title');
+    var table = document.getElementById('calendar-table');
+    var detail = document.getElementById('cal-detail');
+    if (!title || !table) return;
+    title.textContent = calYear + ' 年 ' + calMonth + ' 月';
+    var map = calAnniversaries(calMonth);
+    var first = new Date(calYear, calMonth - 1, 1).getDay();
+    var days = new Date(calYear, calMonth, 0).getDate();
+    var today = new Date();
+    var html = '<thead><tr><th>日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th></tr></thead><tbody>';
+    var day = 1;
+    for (var w = 0; w < 6 && day <= days; w++) {
+      html += '<tr>';
+      for (var d = 0; d < 7; d++) {
+        if ((w === 0 && d < first) || day > days) { html += '<td></td>'; continue; }
+        var cls = 'cal-day';
+        if (map[day]) cls += ' has';
+        if (today.getFullYear() === calYear && today.getMonth() + 1 === calMonth && today.getDate() === day) cls += ' today';
+        if (calSelected === day) cls += ' selected';
+        html += '<td><button type="button" class="' + cls + '" data-day="' + day + '">' + day + '</button></td>';
+        day++;
+      }
+      html += '</tr>';
+    }
+    html += '</tbody>';
+    table.innerHTML = html;
+    table.querySelectorAll('.cal-day').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        calSelected = parseInt(btn.dataset.day, 10);
+        renderCalendar();
+        showCalDetail(calSelected);
+      });
+    });
+    if (calSelected && map[calSelected]) showCalDetail(calSelected);
+    else if (detail && !calSelected) detail.textContent = '';
+  }
+  document.getElementById('cal-prev').addEventListener('click', function () {
+    calMonth--; if (calMonth < 1) { calMonth = 12; calYear--; } calSelected = null; renderCalendar();
+  });
+  document.getElementById('cal-next').addEventListener('click', function () {
+    calMonth++; if (calMonth > 12) { calMonth = 1; calYear++; } calSelected = null; renderCalendar();
+  });
+  renderCalendar();
+
+  /* ---------- 墓志铭生成器 ---------- */
+  document.getElementById('diy-btn').addEventListener('click', function () {
+    var name = document.getElementById('diy-name').value.trim();
+    var born = document.getElementById('diy-born').value.trim();
+    var died = document.getElementById('diy-died').value.trim();
+    var cause = document.getElementById('diy-cause').value.trim();
+    var result = document.getElementById('diy-result');
+    var esc = function (s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+    if (!name) {
+      result.hidden = false;
+      result.innerHTML = '<p class="diy-disclaimer">先写个产品名，老钟再给你立碑。</p>';
+      return;
+    }
+    var sum = 0;
+    for (var i = 0; i < name.length; i++) sum += name.charCodeAt(i);
+    var epitaph = GRAVEYARD_DATA.diyTemplates[sum % GRAVEYARD_DATA.diyTemplates.length].replace('{name}', name);
+    result.hidden = false;
+    result.innerHTML =
+      '<div class="diy-stone"><div class="diy-name">' + esc(name) + '</div>' +
+      '<div class="diy-dates">生于 ' + esc(born || '不详') + ' ｜ 卒于 ' + esc(died || '2026') + '</div>' +
+      '<div class="diy-dates">死因：' + esc(cause || '死因未明（玩笑碑，不考证）') + '</div>' +
+      '<p class="diy-epitaph">' + esc(epitaph) + '</p></div>' +
+      '<p class="diy-disclaimer">' + esc(GRAVEYARD_DATA.diyDisclaimer) + '：这块碑是现编的玩笑，生成结果不写入墓场数据。</p>';
+  });
+
+  /* ---------- 守墓人老钟对话 ---------- */
+  var keeperBtn = document.getElementById('keeper-btn');
+  var keeperChat = document.getElementById('keeper-chat');
+  var keeperAnswer = document.getElementById('keeper-answer');
+  function keeperAnswerFor(q) {
+    if (q === 'how-long') return '三十年。我发现一个规律：人来看墓，都是来看自己的青春。';
+    if (q === 'top-incense') {
+      var top = topIncense();
+      if (!top) return '还没人上过香。你来上第一柱？点开任意一座墓，卷轴下面就有上香的按钮。';
+      return '眼下香火最旺的是「' + (GRAVEYARD_DATA.names[top.id] || top.id) + '」，' + top.n + ' 柱香。';
+    }
+    if (q === 'today') {
+      var now = new Date();
+      var list = GRAVEYARD_DATA.dates.filter(function (d) {
+        var p = d.died.split('-');
+        return parseInt(p[1], 10) === now.getMonth() + 1 && parseInt(p[2], 10) === now.getDate();
+      });
+      if (!list.length) return '今天没有产品忌日，墓场清静。';
+      return '今天是 ' + list.map(function (g) {
+        return g.name + '（' + (now.getFullYear() - parseInt(g.died.split('-')[0], 10)) + ' 周年）';
+      }).join('、') + ' 的忌日。';
+    }
+    if (q === 'busiest-year') return GRAVEYARD_DATA.busiestYear + ' 年死得最多，一年走了 ' + GRAVEYARD_DATA.busiestCount + ' 座，墓场那年最忙。';
+    if (q === 'how-many') {
+      var parts = [];
+      for (var z in GRAVEYARD_DATA.zoneCounts) parts.push(z + '区 ' + GRAVEYARD_DATA.zoneCounts[z] + ' 座');
+      return '一共 ' + GRAVEYARD_DATA.total + ' 座墓：' + parts.join('、') + '。';
+    }
+    return '';
+  }
+  document.querySelectorAll('#keeper-qa button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      keeperAnswer.textContent = '老钟：' + keeperAnswerFor(btn.dataset.q);
+    });
+  });
+  keeperBtn.addEventListener('click', function () { keeperChat.hidden = false; });
+  document.getElementById('keeper-close').addEventListener('click', function () { keeperChat.hidden = true; });
+  keeperChat.addEventListener('click', function (e) { if (e.target === keeperChat) keeperChat.hidden = true; });
+
+  /* ---------- 节日皮肤（客户端按今天日期判断） ---------- */
+  function applyFestival() {
+    var now = new Date();
+    var key = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    var fest = GRAVEYARD_DATA.festivals[key];
+    var petals = document.getElementById('petals');
+    if (!fest) return;
+    if (fest === '清明节') document.body.classList.add('festival-qingming');
+    if (fest === '中元节') document.body.classList.add('festival-zhongyuan');
+    if (keeperEl) keeperEl.textContent = '守墓人老钟：' + (GRAVEYARD_DATA.festivalGreetings[fest] || '');
+    if (petals) {
+      var html = '';
+      for (var i = 0; i < 16; i++) {
+        var left = (Math.random() * 100).toFixed(1);
+        var dur = (9 + Math.random() * 9).toFixed(1);
+        var delay = (-Math.random() * 14).toFixed(1);
+        html += '<span class="petal" style="left:' + left + '%; animation-duration:' + dur + 's; animation-delay:' + delay + 's;"></span>';
+      }
+      petals.innerHTML = html;
+    }
+  }
+  applyFestival();
+
+  /* ---------- 午夜彩蛋（0–5 点） ---------- */
+  function applyMidnight() {
+    var h = new Date().getHours();
+    if (h >= 0 && h < 5) {
+      document.body.classList.add('midnight');
+      meteorRate = 0.02;
+      var today = new Date().toISOString().slice(0, 10);
+      if (webStore.lastNight !== today) { webStore.nights += 1; webStore.lastNight = today; saveWebStore(); }
+      renderAchievements();
+      var words = GRAVEYARD_DATA.lastWords;
+      if (words.length && !reduceMotion) {
+        var showQuote = function () {
+          var w = words[Math.floor(Math.random() * words.length)];
+          var q = document.createElement('div');
+          q.className = 'midnight-quote';
+          q.textContent = '“' + w.text + '” —— ' + w.name;
+          q.style.top = (12 + Math.random() * 55) + 'vh';
+          document.body.appendChild(q);
+          setTimeout(function () { if (q.parentNode) q.parentNode.removeChild(q); }, 10500);
+        };
+        showQuote();
+        setInterval(showQuote, 22000);
+      }
+    }
+  }
+  applyMidnight();
+
+  /* ---------- 分享卡 ---------- */
+  var sharePanel = document.getElementById('share-panel');
+  function wrapText(ctx2d, text, maxWidth) {
+    var lines = [];
+    var cur = '';
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (ctx2d.measureText(cur + ch).width > maxWidth && cur) { lines.push(cur); cur = ch; }
+      else cur += ch;
+    }
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function drawShareCard() {
+    if (!current) return;
+    var c = document.getElementById('share-canvas');
+    var x = c.getContext('2d');
+    var W2 = 900, H2 = 1125;
+    var g = x.createLinearGradient(0, 0, 0, H2);
+    g.addColorStop(0, '#0A1030'); g.addColorStop(0.55, '#0E1B30'); g.addColorStop(1, '#081A10');
+    x.fillStyle = g; x.fillRect(0, 0, W2, H2);
+    x.strokeStyle = 'rgba(232, 179, 75, .65)'; x.lineWidth = 3;
+    x.strokeRect(36, 36, W2 - 72, H2 - 72);
+    x.fillStyle = '#F6EED6';
+    x.beginPath(); x.arc(730, 150, 52, 0, Math.PI * 2); x.fill();
+    x.fillStyle = 'rgba(246, 238, 214, .25)';
+    x.beginPath(); x.arc(730, 150, 74, 0, Math.PI * 2); x.fill();
+    x.fillStyle = '#E8B34B';
+    x.font = '700 34px "Songti SC", "Noto Serif CJK SC", serif';
+    x.textAlign = 'center';
+    x.fillText('赛 博 墓 场', W2 / 2, 130);
+    var name = current.dataset.name || '';
+    var detail = current.querySelector('.grave-detail');
+    var dates = detail ? detail.querySelector('.dates') : null;
+    var epitaphEl = detail ? detail.querySelector('.epitaph') : null;
+    x.fillStyle = '#F6EFDB';
+    x.font = '700 64px "Songti SC", "Noto Serif CJK SC", serif';
+    x.fillText(name, W2 / 2, 300);
+    x.fillStyle = '#C9C2AE';
+    x.font = '30px "Songti SC", "Noto Serif CJK SC", serif';
+    if (dates) x.fillText(dates.textContent, W2 / 2, 360);
+    x.fillStyle = '#F4EDD8';
+    x.font = '36px "Songti SC", "Noto Serif CJK SC", serif';
+    var lines = wrapText(x, epitaphEl ? epitaphEl.textContent : '', 700);
+    var y = 480;
+    lines.forEach(function (ln) { x.fillText(ln, W2 / 2, y); y += 56; });
+    x.fillStyle = '#8E96AB';
+    x.font = '26px "PingFang SC", "Microsoft YaHei", sans-serif';
+    x.fillText('赛博墓场 · conveybarn-dot.github.io/internet-graveyard', W2 / 2, H2 - 90);
+    var dl = document.getElementById('share-download');
+    dl.href = c.toDataURL('image/png');
+    dl.download = 'graveyard-' + (current.dataset.id || 'card') + '.png';
+  }
+  document.getElementById('share-btn').addEventListener('click', function () {
+    if (!current) return;
+    drawShareCard();
+    sharePanel.hidden = false;
+    sharePanel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+  });
+  document.getElementById('share-close').addEventListener('click', function () { sharePanel.hidden = true; });
+
+  /* ---------- 评论：giscus ---------- */
+  function giscusConfigured() {
+    return GISCUS.repoId.indexOf('GISCUS_') !== 0 && GISCUS.categoryId.indexOf('GISCUS_') !== 0;
+  }
+  function loadGiscus(container, term) {
+    if (!container) return;
+    container.innerHTML = '';
+    if (!giscusConfigured()) {
+      var note = document.createElement('p');
+      note.className = 'comments-note';
+      note.textContent = '留言功能正在接入中，稍后再来。';
+      container.appendChild(note);
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.async = true;
+    s.setAttribute('crossorigin', 'anonymous');
+    s.setAttribute('data-repo', GISCUS.repo);
+    s.setAttribute('data-repo-id', GISCUS.repoId);
+    s.setAttribute('data-category', GISCUS.category);
+    s.setAttribute('data-category-id', GISCUS.categoryId);
+    s.setAttribute('data-mapping', GISCUS.mapping);
+    s.setAttribute('data-term', term);
+    s.setAttribute('data-strict', GISCUS.strict);
+    s.setAttribute('data-reactions-enabled', GISCUS.reactionsEnabled);
+    s.setAttribute('data-emit-metadata', GISCUS.emitMetadata);
+    s.setAttribute('data-input-position', GISCUS.inputPosition);
+    s.setAttribute('data-theme', GISCUS.theme);
+    s.setAttribute('data-lang', GISCUS.lang);
+    container.appendChild(s);
+  }
+  loadGiscus(document.getElementById('wall-comments'), 'graveyard-wall');
+  renderAchievements();
 })();
 """
 
@@ -1537,6 +2091,7 @@ def _grave_card_html(grave: dict, idx: int = 0) -> str:
     lines = [
         f'<article class="grave" data-zone="{esc(grave.get("zone", ""))}" '
         f'data-id="{esc(grave.get("id", ""))}" data-name="{name}" data-en="{name_en}" '
+        f'data-year="{esc(str(grave["died"])[:4])}" '
         f'style="--tilt: {tilt}deg; --d: {delay}ms; --z: {depth}px;">',
         f'<button class="{stone_class}" type="button" aria-label="打开{name}的墓，看它的生平">',
         mark,
@@ -1560,9 +2115,11 @@ def _grave_card_html(grave: dict, idx: int = 0) -> str:
     timeline = grave.get("timeline") or []
     if timeline:
         items = "".join(
-            f"<li>{esc(point['date'])}〔{esc(point['label'])}〕{esc(point['text'])}</li>"
+            f"<li><span class=\"tl-date\">{esc(point['date'])}</span>"
+            f"<span class=\"tl-label\">〔{esc(point['label'])}〕</span>"
+            f"<span class=\"tl-text\">{esc(point['text'])}</span></li>"
             for point in timeline)
-        details.append(f"<details><summary>生平时间线</summary><ul>{items}</ul></details>")
+        details.append(f"<details><summary>生平时间线</summary><ol class=\"timeline\">{items}</ol></details>")
     if grave.get("last_words"):
         details.append(f"<details><summary>遗言</summary><p>{esc(grave['last_words'])}</p></details>")
     if grave.get("relics"):
@@ -1579,7 +2136,7 @@ def _grave_card_html(grave: dict, idx: int = 0) -> str:
 
 
 def render_html(graves: list[dict], day: date | None = None) -> str:
-    """自包含静态墓场页：样式与脚本全部内联，离线可打开；外部链接只有时光机 Wayback 链接。"""
+    """自包含静态墓场页：样式与脚本全部内联，离线可打开；外部链接只有时光机 Wayback 链接和评论系统 giscus 的脚本（未配置时不加载）。"""
     day = day or TODAY
     anniversaries = death_anniversaries_on(graves, day)
     if anniversaries:
@@ -1599,6 +2156,114 @@ def render_html(graves: list[dict], day: date | None = None) -> str:
         "夭折": "夭折——还没来得及长大，就先走了。",
     }
     zone_color = {"寿终正寝": "#E0A83F", "他杀": "#E0705F", "自杀": "#A98BE0", "夭折": "#7FB8DE"}
+    # ---- 嵌进页面的数据（全部取自 graves.json 和已有的 CLI 常量，不新编事实）----
+    year_counts = Counter(g["died"][:4] for g in graves)
+    busiest_year, busiest_count = max(sorted(year_counts.items()), key=lambda item: item[1])
+    festivals = {}
+    for year, (m, d) in QINGMING_DATES.items():
+        festivals[f"{year}-{m:02d}-{d:02d}"] = "清明节"
+    for year, (m, d) in ZHONGYUAN_DATES.items():
+        festivals[f"{year}-{m:02d}-{d:02d}"] = "中元节"
+    data_payload = {
+        "total": len(graves),
+        "zoneCounts": {z: by_zone.get(z, 0) for z in ZONES},
+        "zoneMembers": {z: [g["id"] for g in graves if g.get("zone") == z] for z in ZONES},
+        "years": {str(y): c for y, c in sorted(year_counts.items())},
+        "busiestYear": busiest_year,
+        "busiestCount": busiest_count,
+        "dates": [{"id": g["id"], "name": g["name"], "died": g["died"]} for g in graves if len(g["died"]) == 10],
+        "lastWords": [{"name": g["name"], "text": g["last_words"]} for g in graves if g.get("last_words")],
+        "festivals": festivals,
+        "festivalGreetings": KEEPER_FESTIVAL_GREETINGS,
+        "diyTemplates": TOMBSTONE_TEMPLATES,
+        "diyDisclaimer": TOMBSTONE_JOKE_DISCLAIMER,
+        "names": {g["id"]: g["name"] for g in graves},
+    }
+    data_script = "var GRAVEYARD_DATA = " + json.dumps(data_payload, ensure_ascii=False).replace("<", "\\u003c") + ";"
+    # ---- 墓园鸟瞰图（纯内联 SVG，无外部图片）----
+    ov_positions = {"寿终正寝": 120, "他杀": 350, "自杀": 580, "夭折": 810}
+    ov_parts = ['<section class="overview" aria-label="墓园鸟瞰图">',
+                '<h2>墓园鸟瞰</h2>',
+                '<p class="overview-hint">点一块区域，直接走到那座山丘。</p>',
+                '<svg viewBox="0 0 920 240" role="group" aria-label="四个墓区示意图">',
+                '<text x="460" y="24" text-anchor="middle" fill="#8E96AB" font-size="13">墓园正门 · 沿小路走进四座山丘</text>']
+    for zone in ZONES:
+        cx = ov_positions[zone]
+        color = zone_color[zone]
+        count = by_zone.get(zone, 0)
+        stones = ""
+        for off in (-38, 0, 38):
+            stones += (f'<path d="M {cx + off - 8} 168 L {cx + off - 8} 152 '
+                       f'A 8 8 0 0 1 {cx + off + 8} 152 L {cx + off + 8} 168 Z" fill="#D8D2BE" fill-opacity="0.9"/>')
+        ov_parts.append(
+            f'<g class="ov-zone" data-zone="{zone}" tabindex="0" role="button" aria-label="{zone}区，共 {count} 座">'
+            f'<ellipse cx="{cx}" cy="172" rx="104" ry="44" fill="{color}" fill-opacity="0.22" stroke="{color}" stroke-width="1.5"/>'
+            f'{stones}'
+            f'<text class="ov-name" x="{cx}" y="206">{zone}区</text>'
+            f'<text class="ov-count" x="{cx}" y="228">{count} 座</text></g>')
+    ov_parts.append('<path d="M 40 232 Q 460 200 880 232" fill="none" stroke="rgba(239, 231, 211, .35)" stroke-width="2" stroke-dasharray="8 6"/>')
+    ov_parts.append('</svg></section>')
+    overview_html = "\n".join(ov_parts)
+    # ---- 年份筛选按钮 ----
+    year_buttons = "".join(
+        f'<button class="year-btn" data-year="{y}">{y} 年·{c}</button>'
+        for y, c in sorted(year_counts.items()))
+    year_filters = ('<div class="year-filters">'
+                    '<button class="year-btn active" data-year="">全部年份</button>'
+                    + year_buttons + '</div>')
+    # ---- 扫墓成就 ----
+    ach_defs = [
+        ("first-incense", "第一炷香", "上过一炷香"),
+        ("junior-keeper", "初级守墓人", "逛过 10 座墓"),
+        ("one-zone", "一区扫遍", "集齐任意一个墓区"),
+        ("baby-zone", "夭折区集齐", "看过聊天宝"),
+        ("night-owl", "夜游者", "半夜来过墓场"),
+        ("all-graves", "全墓扫遍", "逛过全部 36 座墓"),
+    ]
+    ach_items = "".join(
+        f'<div class="ach" data-ach="{key}"><span class="ach-name">{name}</span>'
+        f'<span class="ach-desc">{desc}</span></div>' for key, name, desc in ach_defs)
+    achievements_html = (
+        '<section class="achievements" id="achievements" aria-label="扫墓成就">'
+        '<h2 class="section-title">扫墓成就</h2>'
+        '<p class="ach-progress"><span id="ach-count">已扫 0/36 座</span></p>'
+        '<div class="ach-bar"><div id="ach-bar-fill"></div></div>'
+        f'<div class="ach-grid" id="ach-grid">{ach_items}</div>'
+        '<p class="ach-note">到访和香火只记在你的浏览器里，不会上传。</p></section>')
+    # ---- 忌日日历 ----
+    calendar_html = (
+        '<section class="calendar-sec" id="calendar-sec" aria-label="忌日日历">'
+        '<h2 class="section-title">忌日日历</h2>'
+        '<p class="section-sub">点亮的日子有产品忌日，点一下看看是谁。</p>'
+        '<div class="cal-head"><button id="cal-prev" type="button">← 上个月</button>'
+        '<span id="cal-title"></span>'
+        '<button id="cal-next" type="button">下个月 →</button></div>'
+        '<table class="calendar" id="calendar-table"></table>'
+        '<div id="cal-detail" class="cal-detail"></div>'
+        '<p class="cal-note">只有确切卒日的墓才标在日历上。</p></section>')
+    # ---- 墓志铭生成器 ----
+    diy_html = (
+        '<section class="diy" id="diy" aria-label="墓志铭生成器">'
+        '<h2 class="section-title">墓志铭生成器</h2>'
+        '<p class="section-sub">给任意产品现编一块玩笑墓碑，玩笑而已，诅咒无效。</p>'
+        '<div class="diy-form">'
+        '<label class="sr-only" for="diy-name">产品名</label>'
+        '<input id="diy-name" placeholder="产品名，如：某 App">'
+        '<label class="sr-only" for="diy-born">生年</label>'
+        '<input id="diy-born" placeholder="生年（可选）">'
+        '<label class="sr-only" for="diy-died">卒年</label>'
+        '<input id="diy-died" placeholder="卒年（可选）">'
+        '<label class="sr-only" for="diy-cause">死因</label>'
+        '<input id="diy-cause" placeholder="死因（可选）">'
+        '<button id="diy-btn" type="button">立碑</button>'
+        '</div>'
+        '<div id="diy-result" class="diy-result" hidden></div></section>')
+    # ---- 墓园留言墙 ----
+    wall_html = (
+        '<section class="comments" id="comments-wall" aria-label="墓园留言墙">'
+        '<h2 class="section-title">墓园留言墙</h2>'
+        '<p class="section-sub">来都来了，留句话再走。</p>'
+        '<div id="wall-comments"></div></section>')
     ordered = sorted(graves, key=lambda g: g["died"])
     plots = []
     for zone in ZONES:
@@ -1628,6 +2293,7 @@ def render_html(graves: list[dict], day: date | None = None) -> str:
         "<style>" + HTML_CSS + "</style>",
         "</head>",
         "<body>",
+        '<div class="petals" id="petals" aria-hidden="true"></div>',
         '<div class="backdrop" aria-hidden="true"></div>',
         '<canvas id="sky" aria-hidden="true"></canvas>',
         '<div class="moon" aria-hidden="true"></div>',
@@ -1651,13 +2317,19 @@ def render_html(graves: list[dict], day: date | None = None) -> str:
         '<input id="search" type="search" placeholder="搜索产品名，如：虾米">',
         "</div>",
         f'<div class="filters">{filter_buttons}</div>',
+        year_filters,
         '<span id="result-count" role="status"></span>',
         "</div></div>",
+        overview_html,
         '<main id="register">',
         plots_html,
         "</main>",
         '<p id="empty">没有找到这座墓，换个名字或者换个墓区试试。</p>',
-        "<footer>赛博墓场 · 数据来源 data/graves.json ｜ 墓志铭为原创写作 ｜ 招魂内容纯属虚构 ｜ 时光机链接指向 web.archive.org</footer>",
+        achievements_html,
+        calendar_html,
+        diy_html,
+        wall_html,
+        "<footer>赛博墓场 · 数据来源 data/graves.json ｜ 墓志铭为原创写作 ｜ 招魂内容纯属虚构 ｜ 时光机链接指向 web.archive.org ｜ 评论由 giscus（GitHub Discussions）提供</footer>",
         '<div id="sheet-backdrop" hidden></div>',
         '<div id="sheet" role="dialog" aria-modal="true" aria-label="墓碑详情" hidden>',
         '<div class="sheet-card">',
@@ -1666,10 +2338,39 @@ def render_html(graves: list[dict], day: date | None = None) -> str:
         '<div class="sheet-foot">',
         '<button id="sheet-prev" type="button">← 上一座</button>',
         '<button id="incense-btn" type="button"><span class="flame-dot" aria-hidden="true"></span>上香 <span id="incense-count">0</span></button>',
+        '<button id="share-btn" class="share-btn" type="button">生成分享卡</button>',
         '<button id="sheet-next" type="button">下一座 →</button>',
         "</div>",
+        '<div class="share-panel" id="share-panel" hidden>',
+        '<canvas id="share-canvas" width="900" height="1125"></canvas>',
+        '<div class="share-actions">',
+        '<a id="share-download" href="#" download="graveyard-card.png">下载分享卡</a>',
+        '<button id="share-close" type="button">关闭</button>',
+        '</div>',
+        '</div>',
+        '<div class="sheet-comments" id="sheet-comments" hidden>',
+        '<h3>祭拜留言</h3>',
+        '<div id="grave-comments"></div>',
+        '</div>',
         "</div>",
         "</div>",
+        '<button class="keeper-btn" id="keeper-btn" type="button">找老钟聊聊</button>',
+        '<div id="keeper-chat" role="dialog" aria-modal="true" aria-label="和守墓人老钟聊天" hidden>',
+        '<div class="keeper-card">',
+        '<button id="keeper-close" type="button" aria-label="关闭">×</button>',
+        '<h3>守墓人老钟</h3>',
+        '<p class="keeper-hello">在墓场守了三十年，什么问题都能答两句——答案都在碑上写着呢。</p>',
+        '<div class="keeper-qa" id="keeper-qa">'
+        '<button type="button" data-q="how-long">你在这守了多久？</button>'
+        '<button type="button" data-q="top-incense">谁的香火最旺？</button>'
+        '<button type="button" data-q="today">今天是谁的忌日？</button>'
+        '<button type="button" data-q="busiest-year">哪年死得最多？</button>'
+        '<button type="button" data-q="how-many">墓场里有多少座墓？</button>'
+        '</div>',
+        '<div class="keeper-answer" id="keeper-answer"></div>',
+        '</div>',
+        '</div>',
+        "<script>" + data_script + "</script>",
         "<script>" + HTML_JS + "</script>",
         '<noscript><style>.grave { opacity: 1 !important; transform: none !important; }</style></noscript>',
         "</body>",
