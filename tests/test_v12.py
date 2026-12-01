@@ -275,15 +275,27 @@ class TestHtmlExport(unittest.TestCase):
                            'id="register"', 'id="empty"',
                            'id="sky"', 'class="stone"', 'id="sheet"',
                            'class="zone-plot"', 'id="keeper-line"',
-                           'class="moon"', 'id="sheet-body"'):
+                           'class="moon"', 'id="sheet-body"',
+                           'class="overview"', 'class="year-btn"',
+                           'id="achievements"', 'id="ach-grid"',
+                           'id="calendar-table"', 'id="diy-result"',
+                           'id="keeper-chat"', 'id="keeper-btn"',
+                           'id="share-canvas"', 'id="wall-comments"',
+                           'id="grave-comments"', 'class="timeline"',
+                           'R_kgDOWBW8iw', 'graveyard-web-v1',
+                           'id="petals"', 'GRAVEYARD_DATA'):
                 self.assertIn(needle, text, "HTML 缺动效/交互标记：" + needle)
             self.assertEqual(text.count('class="grave"'), 36, "HTML 应正好有 36 座墓")
             self.assertEqual(text.count('class="zone-plot"'), 4, "HTML 应有 4 个墓区山丘")
             urls = set(re.findall(r"https?://[^\s\"'<>]+", text))
             self.assertTrue(urls, "HTML 应至少包含时光机链接")
             for url in urls:
-                self.assertTrue(url.startswith("https://web.archive.org/"),
-                                "HTML 有非 Wayback 外部链接：" + url)
+                self.assertTrue(
+                    url.startswith("https://web.archive.org/")
+                    or url == "https://giscus.app/client.js",
+                    "HTML 有非 Wayback、非 giscus 外部链接：" + url)
+            self.assertIn("https://giscus.app/client.js", urls,
+                          "应引用 giscus 评论脚本（未配置时不加载）")
             self.assertNotIn("<link", text)
             self.assertNotIn("src=\"http", text)
         finally:
@@ -296,6 +308,69 @@ class TestHtmlExport(unittest.TestCase):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertNotIn("\u3010", readme)
         self.assertNotIn("\u3011", readme)
+
+
+class TestHtmlUpgrades(unittest.TestCase):
+    """大升级：鸟瞰图/年份筛选/成就/日历/DIY/老钟/午夜/节日/giscus。"""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.out = Path(__file__).resolve().parent / "tmp-graveyard-upgrades.html"
+        result = run_cli("export", "--html", "--output", str(cls.out))
+        assert result.returncode == 0, result.stderr
+        cls.html = cls.out.read_text(encoding="utf-8")
+        cls.graves = json.loads(DATA_PATH.read_text(encoding="utf-8"))["graves"]
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.out.unlink(missing_ok=True)
+
+    def test_year_filter_buttons(self):
+        self.assertIn('data-year="2019"', self.html)
+        self.assertIn("2019 年·7", self.html)
+        self.assertIn('data-year="2011"', self.html)
+        self.assertIn('class="year-btn active" data-year=""', self.html)
+
+    def test_achievements_six_names(self):
+        for name in ("第一炷香", "初级守墓人", "一区扫遍", "夭折区集齐", "夜游者", "全墓扫遍"):
+            self.assertIn(name, self.html)
+
+    def test_giscus_config_in_one_place(self):
+        self.assertEqual(self.html.count("R_kgDOWBW8iw"), 1,
+                         "giscus repoId 应只出现在配置处")
+        self.assertEqual(self.html.count("DIC_kwDOWBW8i84DMXDr"), 1)
+        self.assertNotIn("GISCUS_REPO_ID", self.html)
+        self.assertNotIn("GISCUS_CATEGORY_ID", self.html)
+        self.assertIn("conveybarn-dot/internet-graveyard", self.html)
+        self.assertIn("留言功能正在接入中", self.html)
+        self.assertIn("祭拜留言", self.html)
+        self.assertIn("墓园留言墙", self.html)
+
+    def test_festival_dates_embedded(self):
+        for needle in ('"2026-04-05": "清明节"', '"2027-04-05": "清明节"',
+                       '"2028-04-04": "清明节"', '"2026-08-27": "中元节"',
+                       '"2027-08-16": "中元节"', '"2028-09-03": "中元节"'):
+            self.assertIn(needle, self.html)
+
+    def test_midnight_last_words_all_verified(self):
+        verified = [g for g in self.graves if g.get("last_words")]
+        self.assertEqual(len(verified), 11)
+        for grave in verified:
+            self.assertIn(grave["last_words"][:20], self.html,
+                          "午夜彩蛋缺遗言：" + grave["name"])
+
+    def test_diy_disclaimer_and_templates(self):
+        self.assertIn("玩笑而已，诅咒无效，请勿当真", self.html)
+        self.assertIn("它来过，红过一阵", self.html)
+
+    def test_timeline_is_vertical_list(self):
+        self.assertIn('<ol class="timeline">', self.html)
+        self.assertIn("tl-date", self.html)
+
+    def test_incense_persisted_in_local_storage(self):
+        self.assertIn("localStorage", self.html)
+        self.assertIn("graveyard-web-v1", self.html)
+        self.assertNotIn("incenseMemory", self.html)
 
 
 if __name__ == "__main__":
